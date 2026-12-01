@@ -12,14 +12,16 @@ Rút ra từ lần chạy thử W3 ngày 16/11/2026. Mọi collector đọc file
 Không thu thập số thuộc agent khác. Nếu cần làm bối cảnh, ghi "xem file của <agent>".
 
 ## 2. Thứ tự nguồn & công cụ
-1. **Nguồn có cấu trúc trước** (khi WebFetch hoạt động): FRED CSV `https://fred.stlouisfed.org/graph/fredgraph.csv?id=<SERIES>&cosd=YYYY-MM-DD&coed=YYYY-MM-DD` (DGS2, DGS10, DTWEXBGS, DCOILBRENTEU, SP500, ICSA, CPIAUCSL, PAYEMS…); trang gốc BLS/DOL/Fed/NHNN/NSO.
+> **Giới hạn môi trường (xác nhận 29/11/2026):** công cụ WebFetch của subagent KHÔNG đi qua proxy → mọi host báo `ENOTFOUND`, kể cả host đã cho phép. `curl` qua proxy thì truy cập được. Vì vậy dữ liệu có cấu trúc (FRED, Fed, bài gốc CafeF/VnEconomy) do **orchestrator lấy ở bước S2.0** bằng `scripts/fetch_fred.sh` và `curl`, ghi vào `02_raw_fred.md`. Collector: **không tốn lượt cho WebFetch**; đọc `02_raw_fred.md` trước, không tìm lại các số đã có ở đó, dùng WebSearch cho phần còn lại.
+
+1. **Nguồn có cấu trúc trước** (do orchestrator lấy ở S2.0): FRED CSV `https://fred.stlouisfed.org/graph/fredgraph.csv?id=<SERIES>&cosd=YYYY-MM-DD&coed=YYYY-MM-DD` (DGS2, DGS10, DTWEXBGS, DCOILBRENTEU, SP500, ICSA, CPIAUCSL, PAYEMS…); trang gốc BLS/DOL/Fed/NHNN/NSO.
 2. WebSearch sau, chỉ khi bước 1 thất bại. Ghi rõ "chỉ có tóm tắt tìm kiếm" → mặc định Tier C.
 3. Ghi kết quả WebFetch theo từng host (được / bị chặn) trong mục ghi chú.
 
 ## 3. Kiểm tra bắt buộc trước khi ghi một con số
 - **Năm:** nguồn phải nêu rõ năm hiện tại (trong URL, tiêu đề hoặc nội dung). Không rõ năm → không dùng.
 - **Thứ trong tuần:** ngày giao dịch phải là thứ Hai–thứ Sáu của đúng năm (ví dụ "5–9/11 là thứ Hai–thứ Sáu" chỉ đúng với năm 2018, không đúng 2026).
-- **Biên hợp lý:** so với mức gần nhất đã biết (history.csv hoặc số đã xác nhận trong run). Lệch bất thường (tỷ giá lệch > 3%, VN-Index lệch > 10%, lợi suất lệch > 50 bp so với tuần trước) → coi là nghi sai năm, cần nguồn thứ hai.
+- **Biên hợp lý:** so với mức gần nhất đã biết (history.csv hoặc số đã xác nhận trong run). Lệch bất thường (tỷ giá lệch > 3%, VN-Index lệch > 10%, lợi suất lệch > 50 bp so với tuần trước) → nghi sai năm, cần nguồn thứ hai. **Biên hợp lý chỉ để nghi vấn, không để loại:** nếu nguồn ghi rõ năm 2026 ủng hộ con số, gắn ⚠️ và giải thích, không gắn ❌. (Bài học 16/11: UST 10Y 5,15% ngày 13/11 bị loại nhầm vì nằm ngoài biên.)
 - **Bài nhận định ≠ số thực tế:** bài "nhận định/preview/dự báo" không dùng làm số đóng cửa.
 - **Kiến thức nền có thể lỗi thời:** tin số liệu tìm được có năm rõ ràng hơn trí nhớ; không "sửa" số theo trí nhớ.
 
@@ -34,6 +36,7 @@ Không thu thập số thuộc agent khác. Nếu cần làm bối cảnh, ghi "
 - **Số tự tính:** cho phép, gắn `[tự tính: công thức]`.
 
 ## 5. Ngân sách & ưu tiên
+- Hoàn thành **ít nhất 70% ngân sách** trước khi kết luận "không tìm được" cho mục P1 (bài học 29/11: market-monitor dừng sau 6/25 lượt).
 - Ngân sách mặc định: **25 lượt tool** mỗi collector (giới hạn hạn mức gói khi chạy 4 agent song song).
 - Làm theo thứ tự **P1 → P2 → P3** do orchestrator ghi trong `01_scope.md`. Hết ngân sách thì dừng và liệt kê mục chưa làm.
 - Một ngôn ngữ trước (tiếng Việt cho nguồn VN, tiếng Anh cho nguồn quốc tế); chỉ đổi ngôn ngữ khi truy vấn đầu thất bại.
