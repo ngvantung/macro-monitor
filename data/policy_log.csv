@@ -4,3 +4,7 @@ date,authority,instrument,old_value,new_value,change,note,source_url,run_id
 2026-11-06,SBV,Central rate,,25615,,reference level,https://www.sbv.gov.vn,2026-11-16_W3
 2026-11-11,SBV,Central rate,25615,25611,-4,,https://www.sbv.gov.vn,2026-11-16_W3
 2026-12-01,SBV,LDR cap (Circular 50/2026),85%,95%,+10pp,effective 01/12/2026; exempt if LCR & NSFR>=100%,https://www.sbv.gov.vn,2026-11-16_W3
+2026-11-11,SBV,Spot USD purchase facility,,25500,new,Mon & Wed; for TCTD with long USD position; no sellers as of 16/11,cafef.vn 16/11/2026,2026-11-29_W3
+2026-11-13,SBV,OMO net (week 9-13/11),,-25236 bn VND,net drain,outstanding 93977 bn,press via fact-check,2026-11-29_W3
+2026-11-14,SBV,USD/VND swap 182 days,,2 bn USD,new,fully allotted; cost 2.25%; matures ~05/2027,press via fact-check,2026-11-29_W3
+2026-11-25,US-USTR,Section 301 overcapacity proposed tariff on VN,12.5% (current),20% with ART / up to 35%,proposed,comments 05/01/2027; hearing 25/01/2027,Baker McKenzie/Wiley/EY/H&K; cafef 26/11,2026-11-29_W3
