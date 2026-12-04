@@ -70,7 +70,7 @@ CLAUDE.md           quy tắc dự án cho Claude
 3. **Lấp khoảng trống dữ liệu Việt Nam:** OMO, tín phiếu, lãi suất liên NH hằng tuần chưa có nguồn ổn định. Cần thử sbv.gov.vn và bản tin tuần của các công ty chứng khoán.
 4. **Hạn mức gói:** 4 collector song song làm chạm giới hạn 5 giờ. Cân nhắc chạy lần lượt hoặc giảm ngân sách truy vấn.
 5. **Quyền chế độ auto:** `curl` và việc khởi chạy agent có truy cập mạng từng bị bộ phân loại chặn. Cần thêm quy tắc cho phép nếu muốn chạy tự động.
-6. **Lịch tự động:** đặt scheduled task cho W2 (thứ Hai), W3 (thứ Bảy), W4 (~ngày 6).
+6. ~~**Lịch tự động**~~ – đã đặt 04/12/2026 (chạy trong phiên Claude Code đã gắn repo): W2 thứ Hai 07:21, W3 thứ Bảy 14:08, W4 ngày 6 hằng tháng 15:11 (GMT+7). W4 tự dừng nếu Cục Thống kê chưa công bố.
 7. **Chấm điểm dự báo:** ở W3 sau 13/12/2026, đối chiếu các giả thuyết trong `data/watchlist.md` (Fed +25 bp ngày 09/12; tỷ giá trung tâm 25.600–25.700; CPI VN T11 4,9–5,2%; UST 10Y 4,85–5,10%).
 
 ## Lưu ý
