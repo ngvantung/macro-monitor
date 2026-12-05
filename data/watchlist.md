@@ -24,3 +24,11 @@
 | ~10/12/2026 ⚠️ | CPI Mỹ T11 | Core ≥ 0,4% MoM → diều hâu thành cơ sở | W1 | 2026-11-29_W3 |
 | 05/01 · 25/01/2027 | Hạn góp ý · điều trần thuế quan Mục 301 | Tín hiệu ART → giảm rủi ro thuế quan | W1 | 2026-11-29_W3 |
 | Giả thuyết (chấm sau 31/12) | Cơ sở 50%: Fed +25 bp; TT 25.650–25.780; VCB 25.950–26.150; UST 10Y 4,75–5,05%; VN-Index 1.600–1.720; CPI VN T11 4,8–5,1% | Chấm điểm ở W3 cuối tháng 12 | W3 | 2026-11-29_W3 |
+| — | **Cập nhật 05/12/2026 (W3 30/11–04/12)** | Đã kích hoạt: VCB > 26.200 (26.490 ngày 03/12); UST 10Y > 5,05% (5,08%); NFP < 50K (−6K, nhưng không dịu). Không kích hoạt: Brent > 100 (đỉnh 99,91), khối ngoại > 3.000 tỷ/tuần | — | 2026-12-05_W3 |
+| Hằng ngày | TT / VCB / liên NH | VCB > 26.700 hoặc TT > 25.850 → căng thẳng; VCB < 26.200 trong 5 phiên → dịu | W1 | 2026-12-05_W3 |
+| Hằng tuần | OMO, tín phiếu, qua đêm | Tín phiếu trở lại, OMO hút ròng 2 tuần, hoặc qua đêm > 7% → NHNN đổi ưu tiên sang tỷ giá | W3 | 2026-12-05_W3 |
+| Hằng phiên | Brent futures (ghi rõ giao ngay hay futures) | > 100 trong 3 phiên → căng thẳng | W1 | 2026-12-05_W3 |
+| 10/12/2026 | FOMC + SEP; CPI Mỹ T11 | 50 bp hoặc median 2027 thêm ≥ 2 lần tăng, hoặc core ≥ 0,4% → căng thẳng; báo hiệu dừng / core ≤ 0,2% → dịu | W1 | 2026-12-05_W3 |
+| 17–18/12/2026 | ECB; BoJ (1,25→1,50 ⚠️) | BoJ tăng diều hâu → nguy cơ rút carry trade | W1 | 2026-12-05_W3 |
+| ~05–06/2027 | Đáo hạn chân kỳ hạn 2 đợt hoán đổi (~4 tỷ USD) | Theo dõi dự trữ và tỷ giá quanh thời điểm đáo hạn | W4 | 2026-12-05_W3 |
+| Giả thuyết (chấm sau 31/12) | Cơ sở 45%: Fed +25; TT 25.700–25.850; VCB 26.300–26.700; UST 10Y 4,90–5,20%; VN-Index 1.600–1.720; CPI VN T11–T12 4,8–5,3% | Chấm ở W3 cuối tháng 12 | W3 | 2026-12-05_W3 |

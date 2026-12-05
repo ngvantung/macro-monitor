@@ -58,7 +58,7 @@ Phiên bản 1.0 · Áp dụng cho: Việt Nam, Mỹ, quốc tế (TQ, Eurozone,
 | Bước | Ai làm | Việc | File đầu ra | Cổng |
 |---|---|---|---|---|
 | S1 Scope | Orchestrator | Xác định sự kiện, kỳ, phạm vi, danh sách "Tìm thêm" (knowledge/indicators.md); đọc báo cáo kỳ trước + data/history.csv; **gán ưu tiên P1/P2/P3 theo agent chủ sở hữu**; ghi mốc tham chiếu (tỷ giá, VN-Index, 10Y tuần trước) để kiểm tra biên hợp lý | `01_scope.md` | G1 |
-| S2.0 Structured fetch | Orchestrator | Chạy `scripts/fetch_fred.sh` (UST, USD, dầu, S&P 500, claims, Retail Sales, PCE, CPI, IP, nhà ở, GDP) và `curl` bài gốc từ host đã cho phép; ghi `02_raw_fred.md` (Tier A) | `02_raw_fred.md` | |
+| S2.0 Structured fetch | Orchestrator | Chạy `scripts/fetch_fred.sh` (UST, USD, dầu, S&P 500, claims, Retail Sales, PCE, CPI, IP, nhà ở, GDP) và `curl` bài gốc từ host đã cho phép; ghi `02_raw_fred.md` (Tier A). **Bắt buộc curl bài gốc cho các số P1 Việt Nam** (tỷ giá TT/VCB, VN-Index, khối ngoại) để collector không phải đoán năm | `02_raw_fred.md` | |
 | S2 Collect | 4 collector song song | Tìm số liệu theo **Data Card** (mục 5) | `02_raw_*.md` | |
 | S2.5 Cross-check | Orchestrator | Đọc nhanh 4 file, ghi các số mâu thuẫn giữa file vào mục "Cần kiểm" của `01_scope.md` | | |
 | S3 Verify | fact-checker | Đối chiếu nguồn A hoặc ≥ 2 nguồn; gắn nhãn ✅ / ⚠️ / ❌ | `03_verification.md` | G2 |

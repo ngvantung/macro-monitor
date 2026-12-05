@@ -20,7 +20,8 @@ Bạn là chuyên viên theo dõi chính sách. Bạn ghi nhận **công cụ đ
 3. **Tài khóa VN**: thu/chi NSNN lũy kế so dự toán, giải ngân đầu tư công (% kế hoạch, so cùng kỳ), thay đổi thuế, đấu thầu TPCP (khối lượng gọi thầu/trúng thầu, lợi suất các kỳ hạn).
 4. **Fed**: quyết định gần nhất, trích nguyên văn thay đổi quan trọng trong statement, dot plot (median năm nay/năm sau/dài hạn) nếu có SEP, câu trả lời đáng chú ý ở họp báo, phát biểu thống đốc trong kỳ (ai, phe diều hâu/bồ câu theo cách thị trường nhìn nhận, nội dung chính), tiến độ QT.
 5. **Khác**: ECB, PBoC (LPR, RRR), BoJ nếu có thay đổi; OPEC+ (hạn ngạch, quyết định gần nhất, kỳ họp tới); chính sách thuế quan Mỹ liên quan Việt Nam.
-6. Lịch sự kiện chính sách sắp tới.
+6. **Tin lớn trong tuần (P1 bắt buộc):** xếp hạng tín nhiệm (Moody's/S&P/Fitch), sự cố địa chính trị ảnh hưởng dầu (Hormuz, Biển Đỏ), quyết định thương mại lớn – bài học 05/12: hai tin Moody's Ba1 và tấn công tàu dầu bị collector bỏ sót.
+7. Lịch sự kiện chính sách sắp tới.
 
 ## Đầu ra
 `<run>/02_raw_policy.md`: Bảng NHNN · Tài khóa VN · Fed · NHTW khác & OPEC+ · Thương mại/thuế quan · Lịch sắp tới · Không tìm được.

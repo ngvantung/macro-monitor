@@ -8,3 +8,7 @@ date,authority,instrument,old_value,new_value,change,note,source_url,run_id
 2026-11-13,SBV,OMO net (week 9-13/11),,-25236 bn VND,net drain,outstanding 93977 bn,press via fact-check,2026-11-29_W3
 2026-11-14,SBV,USD/VND swap 182 days,,2 bn USD,new,fully allotted; cost 2.25%; matures ~05/2027,press via fact-check,2026-11-29_W3
 2026-11-25,US-USTR,Section 301 overcapacity proposed tariff on VN,12.5% (current),20% with ART / up to 35%,proposed,comments 05/01/2027; hearing 25/01/2027,Baker McKenzie/Wiley/EY/H&K; cafef 26/11,2026-11-29_W3
+2026-12-04,SBV,USD/VND swap 2nd round,,~2 bn USD (~48896 bn VND),new,value 04/12; swap points ~272 VND/USD (⚠️),press via fact-check,2026-12-05_W3
+2026-12-04,SBV,OMO net (week 30/11-04/12),+120228 bn (23-27/11),-11218 bn,net drain (⚠️ 1 source),est. net injection incl. swap ≈ +37700 bn,press,2026-12-05_W3
+2026-11-29,OPEC+,Production policy,,unchanged,0,2027 quotas deferred to meeting 06/06/2027,news (2 sources),2026-12-05_W3
+2026-11-27,Moody's,Vietnam sovereign rating,Ba2,Ba1,upgrade,⚠️ details pending; bank ratings adjusted 30/11,news,2026-12-05_W3
