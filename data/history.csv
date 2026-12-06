@@ -68,3 +68,24 @@ release_date,country,indicator,period,unit,actual,consensus,previous,revised_pre
 2026-12-04,VN,VN-Index close,2026-12-04,points,1659.55,,1654,,,cafef.vn 04/12/2026,C,✅,2026-12-05_W3
 2026-12-03,VN,VN-Index close,2026-12-03,points,1650,,1670,,,cafef.vn 03/12/2026,C,✅,2026-12-05_W3
 2026-11-20,VN,Public investment disbursement,to 2026-11-19,% of plan,77.3,,75.3,,,press (2 sources),B,✅,2026-12-05_W3
+2026-12-06,VN,CPI,2026-11,%MoM,-1.41,,0.20,,,https://www.nso.gov.vn/wp-content/uploads/2026/12/Thang-11.2026_VN-final-1.pdf,A,✅,2026-12-06_W4
+2026-12-06,VN,CPI,2026-11,%YoY,3.14,,5.09,,,https://www.nso.gov.vn/wp-content/uploads/2026/12/Thang-11.2026_VN-final-1.pdf,A,✅,2026-12-06_W4
+2026-12-06,VN,CPI average,11M 2026,%YoY,4.44,,4.57,,,https://www.nso.gov.vn/wp-content/uploads/2026/12/Thang-11.2026_VN-final-1.pdf,A,✅,2026-12-06_W4
+2026-12-06,VN,Core inflation,2026-11,%YoY,3.68,,4.04,,,press (3 sources),B,✅,2026-12-06_W4
+2026-12-06,VN,Core inflation,2026-11,%MoM,-0.11,,-0.05,,,press (3 sources),B,✅,2026-12-06_W4
+2026-12-06,VN,IIP,11M 2026 cumulative,%YoY,13.0,,12.4,,,https://www.nso.gov.vn/wp-content/uploads/2026/12/Thang-11.2026_VN-final-1.pdf,A,✅,2026-12-06_W4
+2026-12-06,VN,IIP,2026-11,%YoY,18.6,,15.0,,,press (NSO estimate; 2 sources),B,✅,2026-12-06_W4
+2026-12-06,VN,Retail sales & services,11M 2026 cumulative,%YoY,13.9,,,,,https://www.nso.gov.vn/wp-content/uploads/2026/12/Thang-11.2026_VN-final-1.pdf,A,✅,2026-12-06_W4
+2026-12-06,VN,Exports,11M 2026 cumulative,bn USD,564.68,,499.24,,,https://www.nso.gov.vn/wp-content/uploads/2026/12/Thang-11.2026_VN-final-1.pdf,A,✅,2026-12-06_W4
+2026-12-06,VN,Imports,11M 2026 cumulative,bn USD,572.49,,511.31,,,https://www.nso.gov.vn/wp-content/uploads/2026/12/Thang-11.2026_VN-final-1.pdf,A,✅,2026-12-06_W4
+2026-12-06,VN,Trade balance,11M 2026 cumulative,bn USD,-7.81,,-12.07,,,https://www.nso.gov.vn/wp-content/uploads/2026/12/Thang-11.2026_VN-final-1.pdf,A,✅,2026-12-06_W4
+2026-12-06,VN,Trade balance,2026-11,bn USD,4.24,,7.31,,,press (2-3 sources),B,✅,2026-12-06_W4
+2026-12-06,VN,FDI registered,11M 2026 cumulative,bn USD,58.11,,54.85,,,https://www.nso.gov.vn/wp-content/uploads/2026/12/Thang-11.2026_VN-final-1.pdf,A,✅,2026-12-06_W4
+2026-12-06,VN,FDI disbursed,11M 2026 cumulative,bn USD,26.80,,24.08,,,https://www.nso.gov.vn/wp-content/uploads/2026/12/Thang-11.2026_VN-final-1.pdf,A,✅,2026-12-06_W4
+2026-12-03,VN,Credit growth,to 2026-11-30,% YTD,14.4,,11.94,,,press (2 sources),B,✅,2026-12-06_W4
+2026-12-03,VN,Budget revenue,11M 2026,% of plan,105.7,,99.9,,,press (3 sources),B,✅,2026-12-06_W4
+2026-12-03,VN,Public investment disbursement,to 2026-11-30,% of plan,83.5,,77.3,,,MoF via press,B,✅,2026-12-06_W4
+2026-11-30,VN,VN-Index close,2026-11-30,points,1652.64,,1741.62,,,HOSE/press (2 sources),B,✅,2026-12-06_W4
+2026-11-30,VN,Foreign net selling HoSE,2026-11,bn VND,-10267,,,,,press (TCBS 10271 three exchanges),B,✅,2026-12-06_W4
+2026-11-30,VN,SBV central rate,2026-11-30,VND/USD,25682,,25637,,,press (2 sources),B,✅,2026-12-06_W4
+2026-11-27,VN,Moody's sovereign rating,2026-11-27,rating,Ba1,,Ba2,,,press (4 sources),B,✅,2026-12-06_W4

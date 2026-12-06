@@ -32,3 +32,10 @@
 | 17–18/12/2026 | ECB; BoJ (1,25→1,50 ⚠️) | BoJ tăng diều hâu → nguy cơ rút carry trade | W1 | 2026-12-05_W3 |
 | ~05–06/2027 | Đáo hạn chân kỳ hạn 2 đợt hoán đổi (~4 tỷ USD) | Theo dõi dự trữ và tỷ giá quanh thời điểm đáo hạn | W4 | 2026-12-05_W3 |
 | Giả thuyết (chấm sau 31/12) | Cơ sở 45%: Fed +25; TT 25.700–25.850; VCB 26.300–26.700; UST 10Y 4,90–5,20%; VN-Index 1.600–1.720; CPI VN T11–T12 4,8–5,3% | Chấm ở W3 cuối tháng 12 | W3 | 2026-12-05_W3 |
+| — | **Cập nhật 06/12/2026 (W4 tháng 11)** | CPI T11 3,14% YoY → mọi dự báo ~5% của 16/11, 29/11, 05/12 đều SAI (lệch ~−1,9 điểm %). Kích hoạt "CPI < 4,8% → dịu" (chỉ ở lạm phát). Không kích hoạt: nhập siêu > 15 tỷ (7,81) | — | 2026-12-06_W4 |
+| Thứ Năm hằng tuần | Điều hành xăng dầu | Tăng 2 kỳ liên tiếp → CPI T12 > 3,6% (dự báo cơ sở 2,7–3,2%) | W1 | 2026-12-06_W4 |
+| Hằng ngày | VCB / TT | VCB ≥ 26.900 (cách trần 26.985 < 0,5%) → chờ NHNN bán USD/tín phiếu | W1 | 2026-12-06_W4 |
+| ~06/01/2027 ⚠️ | GDP Q4/2026, CPI T12 (W4 tháng 12) | GDP Q4 < 10% → cả năm < 9,4%; CPI T12 > 3,6% → đáy lạm phát đến sớm | W4 | 2026-12-06_W4 |
+| 31/03/2027 ⚠️ | Hết hạn thuế TTĐB xăng 0% | Không gia hạn → CPI T4/2027 nhảy bậc | W4 | 2026-12-06_W4 |
+| 10/05/2027 | Đáo hạn chân kỳ hạn hoán đổi đợt 1 (2 tỷ USD) | Theo dõi dự trữ, tỷ giá | W4 | 2026-12-06_W4 |
+| Giả thuyết (chấm ở W4 tháng 12 và W5 Q1) | CPI T12 2,7–3,2% YoY; CPI 2026 ~4,3%; GDP 2026 ~9,5% (Q4 10,5–11,5%); tín dụng cả năm 16–17%; đầu tư công ~95–100% đến 31/01/2027 | Chấm ở W4 ~06/01/2027 | W4 | 2026-12-06_W4 |
