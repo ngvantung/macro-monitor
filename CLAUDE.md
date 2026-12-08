@@ -14,3 +14,6 @@ Dự án theo dõi và phân tích kinh tế vĩ mô Việt Nam, Mỹ, quốc t�
 5. Ngôn ngữ báo cáo: tiếng Việt; giữ thuật ngữ gốc tiếng Anh trong ngoặc khi cần (Nonfarm Payrolls, dot plot…).
 6. Giờ: GMT+7. Luôn ghi ngày hôm nay ở đầu báo cáo.
 7. Trước khi bắt đầu: đọc `data/watchlist.md` và báo cáo gần nhất cùng loại trong `reports/`.
+8. Dữ liệu có cấu trúc trước (S2.0): `scripts/fetch_vn.py`, `scripts/fetch_fred.sh`, PDF Cục Thống kê. Không gửi UA trình duyệt tới FRED.
+9. **Khi chạy theo lịch tự động:** sau khi push, gửi báo cáo cho người dùng (SendUserFile, render) và **gọi PushNotification** (≤ 200 ký tự, một dòng): `<Loại báo cáo> xong: <kết luận 1 câu> · ✅ x%`. Nếu dừng vì lỗi/chặn quyền: `<Loại báo cáo> LỖI: <bước> – <nguyên nhân>`.
+10. **Dashboard** (https://claude.ai/artifact/RypDdDRp2FGVgY5NKVUTnh): sau W3/W4, chạy `python3 -I scripts/export_dashboard.py <run>/dash`, tải `latest.csv` và `series.csv` lên dashboard (Artifact `asset: true`), rồi `ArtifactData update` `datasets/latest` và `datasets/series` với `source.url` mới và `updated.at` (giờ UTC hiện tại). Không sửa trang `files/index.html` trừ khi được yêu cầu.

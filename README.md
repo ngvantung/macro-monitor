@@ -70,6 +70,8 @@ CLAUDE.md           quy tắc dự án cho Claude
 | W1 ≤ 30 phút | ✅ Đạt (flash XNK Trung Quốc 08/12: ~10–15 phút) |
 | Nguồn ổn định OMO / tín phiếu / liên NH | ✅ `scripts/fetch_vn.py` – bản tin tuần NHNN (Thời báo Ngân hàng qua CafeF) |
 | Truy cập nguồn gốc | ✅ curl: FRED, PDF Cục Thống kê, **API Vietcombank (Tier A)**, **API CafeF VN-Index & khối ngoại**; ❌ sbv.gov.vn, bls.gov chặn bot |
+| `history.csv` ≥ 150 dòng (giai đoạn 2) | ✅ 262 dòng – bổ sung bằng `scripts/backfill_history.py` (FRED, Vietcombank, CafeF; chỉ Tier A/B) |
+| Dashboard (giai đoạn 4) | ✅ [Macro Monitor Dashboard](https://claude.ai/artifact/RypDdDRp2FGVgY5NKVUTnh) – dữ liệu từ `scripts/export_dashboard.py` |
 | Tỉ lệ ✅ ≥ 80% | ⏳ Chờ đo ở W3 12/12 (lần đầu dùng fetch_vn.py) – trước đó 48–74% |
 | Không còn ❌ vì sai năm | ⏳ Ngày bài CafeF lấy từ mã bài; mẹo truy vấn có số kỳ trước – chờ đo ở W3 12/12 |
 

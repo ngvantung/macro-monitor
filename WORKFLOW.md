@@ -65,7 +65,7 @@ Phiên bản 1.0 · Áp dụng cho: Việt Nam, Mỹ, quốc tế (TQ, Eurozone,
 | S4 Analyze | macro-analyst | Xu hướng → tương quan → lan truyền → kịch bản → hàm ý | `04_analysis.md` | G3 |
 | S5 Write | Orchestrator | Viết theo knowledge/report-template.md | `report.md` | G4 |
 | S6 Archive | Orchestrator | Ghi số liệu ✅ vào data/history.csv; copy report sang reports/ | | |
-| S7 Follow-up | Orchestrator | Ghi sự kiện cần theo dõi tiếp vào data/watchlist.md | | |
+| S7 Follow-up | Orchestrator | Ghi sự kiện cần theo dõi tiếp vào data/watchlist.md; commit + push; gửi file báo cáo; **thông báo đẩy** (CLAUDE.md quy tắc 9) | | |
 
 Thư mục mỗi lần chạy: `runs/YYYY-MM-DD_W#_<slug>/`
 

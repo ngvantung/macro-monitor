@@ -101,3 +101,163 @@ release_date,country,indicator,period,unit,actual,consensus,previous,revised_pre
 2026-12-07,VN,Interbank USD/VND close,2026-12-04,VND/USD,26110,,25855,,,Thời báo Ngân hàng via cafef 07/12/2026,B,✅,2026-12-08_S1
 2026-12-07,VN,SBV central rate,2026-12-04,VND/USD,25700,,25687,,,Thời báo Ngân hàng via cafef 07/12/2026,B,✅,2026-12-08_S1
 2026-12-08,VN,Foreign net (HOSE index basket),week 2026-11-30..12-04,bn VND,-2566.9,,,,,CafeF API GDKhoiNgoai [tự tính: -247.4-1510.6-973.7+164.8],B,✅,2026-12-08_S1
+backfill,US,CPI headline,2026-06,%MoM SA,-0.42,,0.47,,,https://fred.stlouisfed.org/series/CPIAUCSL,A,✅,backfill_2026-12-08
+backfill,US,CPI headline,2026-07,%MoM SA,0.07,,-0.42,,,https://fred.stlouisfed.org/series/CPIAUCSL,A,✅,backfill_2026-12-08
+backfill,US,CPI headline,2026-08,%MoM SA,0.4,,0.07,,,https://fred.stlouisfed.org/series/CPIAUCSL,A,✅,backfill_2026-12-08
+backfill,US,CPI headline,2026-09,%MoM SA,0.65,,0.4,,,https://fred.stlouisfed.org/series/CPIAUCSL,A,✅,backfill_2026-12-08
+backfill,US,Core CPI,2026-06,%MoM SA,-0.02,,0.21,,,https://fred.stlouisfed.org/series/CPILFESL,A,✅,backfill_2026-12-08
+backfill,US,Core CPI,2026-07,%MoM SA,0.22,,-0.02,,,https://fred.stlouisfed.org/series/CPILFESL,A,✅,backfill_2026-12-08
+backfill,US,Core CPI,2026-08,%MoM SA,0.29,,0.22,,,https://fred.stlouisfed.org/series/CPILFESL,A,✅,backfill_2026-12-08
+backfill,US,Core CPI,2026-09,%MoM SA,0.33,,0.29,,,https://fred.stlouisfed.org/series/CPILFESL,A,✅,backfill_2026-12-08
+backfill,US,Core PCE price index,2026-06,%YoY,3.04,,,,,https://fred.stlouisfed.org/series/PCEPILFE,A,✅,backfill_2026-12-08
+backfill,US,Core PCE price index,2026-07,%YoY,3.0,,,,,https://fred.stlouisfed.org/series/PCEPILFE,A,✅,backfill_2026-12-08
+backfill,US,Core PCE price index,2026-08,%YoY,3.05,,,,,https://fred.stlouisfed.org/series/PCEPILFE,A,✅,backfill_2026-12-08
+backfill,US,Core PCE price index,2026-09,%YoY,3.14,,,,,https://fred.stlouisfed.org/series/PCEPILFE,A,✅,backfill_2026-12-08
+backfill,US,Nonfarm payrolls,2026-06,thousand,31.0,,63.0,,,https://fred.stlouisfed.org/series/PAYEMS,A,✅,backfill_2026-12-08
+backfill,US,Nonfarm payrolls,2026-07,thousand,-10.0,,31.0,,,https://fred.stlouisfed.org/series/PAYEMS,A,✅,backfill_2026-12-08
+backfill,US,Nonfarm payrolls,2026-08,thousand,186.0,,-10.0,,,https://fred.stlouisfed.org/series/PAYEMS,A,✅,backfill_2026-12-08
+backfill,US,Nonfarm payrolls,2026-09,thousand,3.0,,186.0,,,https://fred.stlouisfed.org/series/PAYEMS,A,✅,backfill_2026-12-08
+backfill,US,Unemployment rate,2026-06,%,4.2,,4.3,,,https://fred.stlouisfed.org/series/UNRATE,A,✅,backfill_2026-12-08
+backfill,US,Unemployment rate,2026-07,%,4.1,,4.2,,,https://fred.stlouisfed.org/series/UNRATE,A,✅,backfill_2026-12-08
+backfill,US,Unemployment rate,2026-08,%,4.1,,4.1,,,https://fred.stlouisfed.org/series/UNRATE,A,✅,backfill_2026-12-08
+backfill,US,Unemployment rate,2026-09,%,4.2,,4.1,,,https://fred.stlouisfed.org/series/UNRATE,A,✅,backfill_2026-12-08
+backfill,US,Retail sales,2026-06,%MoM SA,0.2,,1.04,,,https://fred.stlouisfed.org/series/RSAFS,A,✅,backfill_2026-12-08
+backfill,US,Retail sales,2026-07,%MoM SA,-0.41,,0.2,,,https://fred.stlouisfed.org/series/RSAFS,A,✅,backfill_2026-12-08
+backfill,US,Retail sales,2026-08,%MoM SA,1.45,,-0.41,,,https://fred.stlouisfed.org/series/RSAFS,A,✅,backfill_2026-12-08
+backfill,US,Retail sales,2026-09,%MoM SA,0.83,,1.45,,,https://fred.stlouisfed.org/series/RSAFS,A,✅,backfill_2026-12-08
+backfill,US,Industrial production,2026-06,%MoM SA,0.2,,0.14,,,https://fred.stlouisfed.org/series/INDPRO,A,✅,backfill_2026-12-08
+backfill,US,Industrial production,2026-07,%MoM SA,0.22,,0.2,,,https://fred.stlouisfed.org/series/INDPRO,A,✅,backfill_2026-12-08
+backfill,US,Industrial production,2026-08,%MoM SA,-0.14,,0.22,,,https://fred.stlouisfed.org/series/INDPRO,A,✅,backfill_2026-12-08
+backfill,US,Industrial production,2026-09,%MoM SA,0.6,,-0.14,,,https://fred.stlouisfed.org/series/INDPRO,A,✅,backfill_2026-12-08
+backfill,US,UST 10Y yield,close 2026-06-05,%,4.55,,,,,https://fred.stlouisfed.org/series/DGS10,A,✅,backfill_2026-12-08
+backfill,US,UST 10Y yield,close 2026-06-12,%,4.48,,4.55,,,https://fred.stlouisfed.org/series/DGS10,A,✅,backfill_2026-12-08
+backfill,US,UST 10Y yield,close 2026-06-18,%,4.46,,4.48,,,https://fred.stlouisfed.org/series/DGS10,A,✅,backfill_2026-12-08
+backfill,US,UST 10Y yield,close 2026-06-26,%,4.38,,4.46,,,https://fred.stlouisfed.org/series/DGS10,A,✅,backfill_2026-12-08
+backfill,US,UST 10Y yield,close 2026-07-02,%,4.49,,4.38,,,https://fred.stlouisfed.org/series/DGS10,A,✅,backfill_2026-12-08
+backfill,US,UST 10Y yield,close 2026-07-10,%,4.56,,4.49,,,https://fred.stlouisfed.org/series/DGS10,A,✅,backfill_2026-12-08
+backfill,US,UST 10Y yield,close 2026-07-17,%,4.55,,4.56,,,https://fred.stlouisfed.org/series/DGS10,A,✅,backfill_2026-12-08
+backfill,US,UST 10Y yield,close 2026-07-24,%,4.69,,4.55,,,https://fred.stlouisfed.org/series/DGS10,A,✅,backfill_2026-12-08
+backfill,US,UST 10Y yield,close 2026-07-31,%,4.75,,4.69,,,https://fred.stlouisfed.org/series/DGS10,A,✅,backfill_2026-12-08
+backfill,US,UST 10Y yield,close 2026-08-07,%,4.65,,4.75,,,https://fred.stlouisfed.org/series/DGS10,A,✅,backfill_2026-12-08
+backfill,US,UST 10Y yield,close 2026-08-14,%,4.68,,4.65,,,https://fred.stlouisfed.org/series/DGS10,A,✅,backfill_2026-12-08
+backfill,US,UST 10Y yield,close 2026-08-21,%,4.74,,4.68,,,https://fred.stlouisfed.org/series/DGS10,A,✅,backfill_2026-12-08
+backfill,US,UST 10Y yield,close 2026-08-28,%,4.73,,4.74,,,https://fred.stlouisfed.org/series/DGS10,A,✅,backfill_2026-12-08
+backfill,US,UST 10Y yield,close 2026-09-04,%,4.78,,4.73,,,https://fred.stlouisfed.org/series/DGS10,A,✅,backfill_2026-12-08
+backfill,US,UST 10Y yield,close 2026-09-11,%,4.96,,4.78,,,https://fred.stlouisfed.org/series/DGS10,A,✅,backfill_2026-12-08
+backfill,US,UST 10Y yield,close 2026-09-18,%,5.01,,4.96,,,https://fred.stlouisfed.org/series/DGS10,A,✅,backfill_2026-12-08
+backfill,US,UST 10Y yield,close 2026-09-25,%,5.17,,5.01,,,https://fred.stlouisfed.org/series/DGS10,A,✅,backfill_2026-12-08
+backfill,US,UST 10Y yield,close 2026-10-02,%,5.28,,5.17,,,https://fred.stlouisfed.org/series/DGS10,A,✅,backfill_2026-12-08
+backfill,US,UST 10Y yield,close 2026-10-09,%,5.24,,5.28,,,https://fred.stlouisfed.org/series/DGS10,A,✅,backfill_2026-12-08
+backfill,US,UST 10Y yield,close 2026-10-16,%,5.09,,5.24,,,https://fred.stlouisfed.org/series/DGS10,A,✅,backfill_2026-12-08
+backfill,US,UST 10Y yield,close 2026-10-23,%,5.0,,5.09,,,https://fred.stlouisfed.org/series/DGS10,A,✅,backfill_2026-12-08
+backfill,US,UST 10Y yield,close 2026-10-30,%,4.94,,5.0,,,https://fred.stlouisfed.org/series/DGS10,A,✅,backfill_2026-12-08
+backfill,US,UST 10Y yield,close 2026-11-20,%,4.92,,5.15,,,https://fred.stlouisfed.org/series/DGS10,A,✅,backfill_2026-12-08
+backfill,US,UST 2Y yield,close 2026-06-05,%,4.17,,,,,https://fred.stlouisfed.org/series/DGS2,A,✅,backfill_2026-12-08
+backfill,US,UST 2Y yield,close 2026-06-12,%,4.09,,4.17,,,https://fred.stlouisfed.org/series/DGS2,A,✅,backfill_2026-12-08
+backfill,US,UST 2Y yield,close 2026-06-18,%,4.19,,4.09,,,https://fred.stlouisfed.org/series/DGS2,A,✅,backfill_2026-12-08
+backfill,US,UST 2Y yield,close 2026-06-26,%,4.07,,4.19,,,https://fred.stlouisfed.org/series/DGS2,A,✅,backfill_2026-12-08
+backfill,US,UST 2Y yield,close 2026-07-02,%,4.14,,4.07,,,https://fred.stlouisfed.org/series/DGS2,A,✅,backfill_2026-12-08
+backfill,US,UST 2Y yield,close 2026-07-10,%,4.21,,4.14,,,https://fred.stlouisfed.org/series/DGS2,A,✅,backfill_2026-12-08
+backfill,US,UST 2Y yield,close 2026-07-17,%,4.18,,4.21,,,https://fred.stlouisfed.org/series/DGS2,A,✅,backfill_2026-12-08
+backfill,US,UST 2Y yield,close 2026-07-24,%,4.33,,4.18,,,https://fred.stlouisfed.org/series/DGS2,A,✅,backfill_2026-12-08
+backfill,US,UST 2Y yield,close 2026-07-31,%,4.28,,4.33,,,https://fred.stlouisfed.org/series/DGS2,A,✅,backfill_2026-12-08
+backfill,US,UST 2Y yield,close 2026-08-07,%,4.19,,4.28,,,https://fred.stlouisfed.org/series/DGS2,A,✅,backfill_2026-12-08
+backfill,US,UST 2Y yield,close 2026-08-14,%,4.17,,4.19,,,https://fred.stlouisfed.org/series/DGS2,A,✅,backfill_2026-12-08
+backfill,US,UST 2Y yield,close 2026-08-21,%,4.24,,4.17,,,https://fred.stlouisfed.org/series/DGS2,A,✅,backfill_2026-12-08
+backfill,US,UST 2Y yield,close 2026-08-28,%,4.34,,4.24,,,https://fred.stlouisfed.org/series/DGS2,A,✅,backfill_2026-12-08
+backfill,US,UST 2Y yield,close 2026-09-04,%,4.37,,4.34,,,https://fred.stlouisfed.org/series/DGS2,A,✅,backfill_2026-12-08
+backfill,US,UST 2Y yield,close 2026-09-11,%,4.63,,4.37,,,https://fred.stlouisfed.org/series/DGS2,A,✅,backfill_2026-12-08
+backfill,US,UST 2Y yield,close 2026-09-18,%,4.76,,4.63,,,https://fred.stlouisfed.org/series/DGS2,A,✅,backfill_2026-12-08
+backfill,US,UST 2Y yield,close 2026-09-25,%,4.81,,4.76,,,https://fred.stlouisfed.org/series/DGS2,A,✅,backfill_2026-12-08
+backfill,US,UST 2Y yield,close 2026-10-02,%,4.83,,4.81,,,https://fred.stlouisfed.org/series/DGS2,A,✅,backfill_2026-12-08
+backfill,US,UST 2Y yield,close 2026-10-09,%,4.8,,4.83,,,https://fred.stlouisfed.org/series/DGS2,A,✅,backfill_2026-12-08
+backfill,US,UST 2Y yield,close 2026-10-16,%,4.74,,4.8,,,https://fred.stlouisfed.org/series/DGS2,A,✅,backfill_2026-12-08
+backfill,US,UST 2Y yield,close 2026-10-23,%,4.69,,4.74,,,https://fred.stlouisfed.org/series/DGS2,A,✅,backfill_2026-12-08
+backfill,US,UST 2Y yield,close 2026-10-30,%,4.56,,4.69,,,https://fred.stlouisfed.org/series/DGS2,A,✅,backfill_2026-12-08
+backfill,US,UST 2Y yield,close 2026-11-06,%,4.51,,4.56,,,https://fred.stlouisfed.org/series/DGS2,A,✅,backfill_2026-12-08
+backfill,US,UST 2Y yield,close 2026-11-13,%,4.88,,4.51,,,https://fred.stlouisfed.org/series/DGS2,A,✅,backfill_2026-12-08
+backfill,US,UST 2Y yield,close 2026-11-20,%,4.63,,4.88,,,https://fred.stlouisfed.org/series/DGS2,A,✅,backfill_2026-12-08
+backfill,US,UST 2Y yield,close 2026-12-04,%,4.79,,4.69,,,https://fred.stlouisfed.org/series/DGS2,A,✅,backfill_2026-12-08
+backfill,GLB,Brent spot,close 2026-06-05,USD/bbl,97.29,,,,,https://fred.stlouisfed.org/series/DCOILBRENTEU,A,✅,backfill_2026-12-08
+backfill,GLB,Brent spot,close 2026-06-12,USD/bbl,88.64,,97.29,,,https://fred.stlouisfed.org/series/DCOILBRENTEU,A,✅,backfill_2026-12-08
+backfill,GLB,Brent spot,close 2026-06-19,USD/bbl,80.46,,88.64,,,https://fred.stlouisfed.org/series/DCOILBRENTEU,A,✅,backfill_2026-12-08
+backfill,GLB,Brent spot,close 2026-06-26,USD/bbl,70.16,,80.46,,,https://fred.stlouisfed.org/series/DCOILBRENTEU,A,✅,backfill_2026-12-08
+backfill,GLB,Brent spot,close 2026-07-03,USD/bbl,68.68,,70.16,,,https://fred.stlouisfed.org/series/DCOILBRENTEU,A,✅,backfill_2026-12-08
+backfill,GLB,Brent spot,close 2026-07-10,USD/bbl,74.34,,68.68,,,https://fred.stlouisfed.org/series/DCOILBRENTEU,A,✅,backfill_2026-12-08
+backfill,GLB,Brent spot,close 2026-07-17,USD/bbl,85.01,,74.34,,,https://fred.stlouisfed.org/series/DCOILBRENTEU,A,✅,backfill_2026-12-08
+backfill,GLB,Brent spot,close 2026-07-24,USD/bbl,100.31,,85.01,,,https://fred.stlouisfed.org/series/DCOILBRENTEU,A,✅,backfill_2026-12-08
+backfill,GLB,Brent spot,close 2026-07-31,USD/bbl,96.95,,100.31,,,https://fred.stlouisfed.org/series/DCOILBRENTEU,A,✅,backfill_2026-12-08
+backfill,GLB,Brent spot,close 2026-08-07,USD/bbl,87.62,,96.95,,,https://fred.stlouisfed.org/series/DCOILBRENTEU,A,✅,backfill_2026-12-08
+backfill,GLB,Brent spot,close 2026-08-14,USD/bbl,92.02,,87.62,,,https://fred.stlouisfed.org/series/DCOILBRENTEU,A,✅,backfill_2026-12-08
+backfill,GLB,Brent spot,close 2026-08-21,USD/bbl,96.92,,92.02,,,https://fred.stlouisfed.org/series/DCOILBRENTEU,A,✅,backfill_2026-12-08
+backfill,GLB,Brent spot,close 2026-08-28,USD/bbl,89.75,,96.92,,,https://fred.stlouisfed.org/series/DCOILBRENTEU,A,✅,backfill_2026-12-08
+backfill,GLB,Brent spot,close 2026-09-04,USD/bbl,102.24,,89.75,,,https://fred.stlouisfed.org/series/DCOILBRENTEU,A,✅,backfill_2026-12-08
+backfill,GLB,Brent spot,close 2026-09-11,USD/bbl,118.06,,102.24,,,https://fred.stlouisfed.org/series/DCOILBRENTEU,A,✅,backfill_2026-12-08
+backfill,GLB,Brent spot,close 2026-09-18,USD/bbl,119.66,,118.06,,,https://fred.stlouisfed.org/series/DCOILBRENTEU,A,✅,backfill_2026-12-08
+backfill,GLB,Brent spot,close 2026-09-25,USD/bbl,116.01,,119.66,,,https://fred.stlouisfed.org/series/DCOILBRENTEU,A,✅,backfill_2026-12-08
+backfill,GLB,Brent spot,close 2026-10-02,USD/bbl,135.51,,116.01,,,https://fred.stlouisfed.org/series/DCOILBRENTEU,A,✅,backfill_2026-12-08
+backfill,GLB,Brent spot,close 2026-10-09,USD/bbl,130.03,,135.51,,,https://fred.stlouisfed.org/series/DCOILBRENTEU,A,✅,backfill_2026-12-08
+backfill,GLB,Brent spot,close 2026-10-16,USD/bbl,119.33,,130.03,,,https://fred.stlouisfed.org/series/DCOILBRENTEU,A,✅,backfill_2026-12-08
+backfill,GLB,Brent spot,close 2026-10-23,USD/bbl,128.3,,119.33,,,https://fred.stlouisfed.org/series/DCOILBRENTEU,A,✅,backfill_2026-12-08
+backfill,GLB,Brent spot,close 2026-10-30,USD/bbl,120.15,,128.3,,,https://fred.stlouisfed.org/series/DCOILBRENTEU,A,✅,backfill_2026-12-08
+backfill,GLB,Brent spot,close 2026-11-06,USD/bbl,97.83,,120.15,,,https://fred.stlouisfed.org/series/DCOILBRENTEU,A,✅,backfill_2026-12-08
+backfill,GLB,Brent spot,close 2026-11-13,USD/bbl,95.17,,97.83,,,https://fred.stlouisfed.org/series/DCOILBRENTEU,A,✅,backfill_2026-12-08
+backfill,GLB,Brent spot,close 2026-11-20,USD/bbl,92.76,,95.17,,,https://fred.stlouisfed.org/series/DCOILBRENTEU,A,✅,backfill_2026-12-08
+backfill,GLB,Brent spot,close 2026-11-27,USD/bbl,99.91,,92.76,,,https://fred.stlouisfed.org/series/DCOILBRENTEU,A,✅,backfill_2026-12-08
+backfill,GLB,Brent spot,close 2026-12-01,USD/bbl,98.28,,99.91,,,https://fred.stlouisfed.org/series/DCOILBRENTEU,A,✅,backfill_2026-12-08
+backfill,US,S&P 500 close,close 2026-06-05,points,7383.74,,,,,https://fred.stlouisfed.org/series/SP500,A,✅,backfill_2026-12-08
+backfill,US,S&P 500 close,close 2026-06-12,points,7431.46,,7383.74,,,https://fred.stlouisfed.org/series/SP500,A,✅,backfill_2026-12-08
+backfill,US,S&P 500 close,close 2026-06-18,points,7500.58,,7431.46,,,https://fred.stlouisfed.org/series/SP500,A,✅,backfill_2026-12-08
+backfill,US,S&P 500 close,close 2026-06-26,points,7354.02,,7500.58,,,https://fred.stlouisfed.org/series/SP500,A,✅,backfill_2026-12-08
+backfill,US,S&P 500 close,close 2026-07-02,points,7483.24,,7354.02,,,https://fred.stlouisfed.org/series/SP500,A,✅,backfill_2026-12-08
+backfill,US,S&P 500 close,close 2026-07-10,points,7575.39,,7483.24,,,https://fred.stlouisfed.org/series/SP500,A,✅,backfill_2026-12-08
+backfill,US,S&P 500 close,close 2026-07-17,points,7457.69,,7575.39,,,https://fred.stlouisfed.org/series/SP500,A,✅,backfill_2026-12-08
+backfill,US,S&P 500 close,close 2026-07-24,points,7411.98,,7457.69,,,https://fred.stlouisfed.org/series/SP500,A,✅,backfill_2026-12-08
+backfill,US,S&P 500 close,close 2026-07-31,points,7489.72,,7411.98,,,https://fred.stlouisfed.org/series/SP500,A,✅,backfill_2026-12-08
+backfill,US,S&P 500 close,close 2026-08-07,points,7757.64,,7489.72,,,https://fred.stlouisfed.org/series/SP500,A,✅,backfill_2026-12-08
+backfill,US,S&P 500 close,close 2026-08-14,points,7785.76,,7757.64,,,https://fred.stlouisfed.org/series/SP500,A,✅,backfill_2026-12-08
+backfill,US,S&P 500 close,close 2026-08-21,points,7674.37,,7785.76,,,https://fred.stlouisfed.org/series/SP500,A,✅,backfill_2026-12-08
+backfill,US,S&P 500 close,close 2026-08-28,points,7711.76,,7674.37,,,https://fred.stlouisfed.org/series/SP500,A,✅,backfill_2026-12-08
+backfill,US,S&P 500 close,close 2026-09-04,points,7718.6,,7711.76,,,https://fred.stlouisfed.org/series/SP500,A,✅,backfill_2026-12-08
+backfill,US,S&P 500 close,close 2026-09-11,points,7656.98,,7718.6,,,https://fred.stlouisfed.org/series/SP500,A,✅,backfill_2026-12-08
+backfill,US,S&P 500 close,close 2026-09-18,points,7650.5,,7656.98,,,https://fred.stlouisfed.org/series/SP500,A,✅,backfill_2026-12-08
+backfill,US,S&P 500 close,close 2026-09-25,points,7743.41,,7650.5,,,https://fred.stlouisfed.org/series/SP500,A,✅,backfill_2026-12-08
+backfill,US,S&P 500 close,close 2026-10-02,points,7722.72,,7743.41,,,https://fred.stlouisfed.org/series/SP500,A,✅,backfill_2026-12-08
+backfill,US,S&P 500 close,close 2026-10-09,points,7811.54,,7722.72,,,https://fred.stlouisfed.org/series/SP500,A,✅,backfill_2026-12-08
+backfill,US,S&P 500 close,close 2026-10-16,points,7659.44,,7811.54,,,https://fred.stlouisfed.org/series/SP500,A,✅,backfill_2026-12-08
+backfill,US,S&P 500 close,close 2026-10-23,points,7623.68,,7659.44,,,https://fred.stlouisfed.org/series/SP500,A,✅,backfill_2026-12-08
+backfill,US,S&P 500 close,close 2026-10-30,points,7580.07,,7623.68,,,https://fred.stlouisfed.org/series/SP500,A,✅,backfill_2026-12-08
+backfill,US,S&P 500 close,close 2026-11-06,points,7376.86,,7580.07,,,https://fred.stlouisfed.org/series/SP500,A,✅,backfill_2026-12-08
+backfill,US,S&P 500 close,close 2026-11-13,points,7561.67,,7376.86,,,https://fred.stlouisfed.org/series/SP500,A,✅,backfill_2026-12-08
+backfill,US,S&P 500 close,close 2026-11-20,points,6910.39,,7561.67,,,https://fred.stlouisfed.org/series/SP500,A,✅,backfill_2026-12-08
+backfill,US,S&P 500 close,close 2026-11-27,points,7297.49,,6910.39,,,https://fred.stlouisfed.org/series/SP500,A,✅,backfill_2026-12-08
+backfill,US,S&P 500 close,close 2026-12-04,points,7297.07,,7297.49,,,https://fred.stlouisfed.org/series/SP500,A,✅,backfill_2026-12-08
+backfill,VN,Vietcombank USD sell,2026-06-05,VND/USD,26404,,,,,https://www.vietcombank.com.vn/api/exchangerates?date=2026-06-05,A,✅,backfill_2026-12-08
+backfill,VN,Vietcombank USD sell,2026-06-12,VND/USD,26412,,26404,,,https://www.vietcombank.com.vn/api/exchangerates?date=2026-06-12,A,✅,backfill_2026-12-08
+backfill,VN,Vietcombank USD sell,2026-06-19,VND/USD,26440,,26412,,,https://www.vietcombank.com.vn/api/exchangerates?date=2026-06-19,A,✅,backfill_2026-12-08
+backfill,VN,Vietcombank USD sell,2026-06-26,VND/USD,26454,,26440,,,https://www.vietcombank.com.vn/api/exchangerates?date=2026-06-26,A,✅,backfill_2026-12-08
+backfill,VN,Vietcombank USD sell,2026-07-03,VND/USD,26463,,26454,,,https://www.vietcombank.com.vn/api/exchangerates?date=2026-07-03,A,✅,backfill_2026-12-08
+backfill,VN,Vietcombank USD sell,2026-07-10,VND/USD,26470,,26463,,,https://www.vietcombank.com.vn/api/exchangerates?date=2026-07-10,A,✅,backfill_2026-12-08
+backfill,VN,Vietcombank USD sell,2026-07-17,VND/USD,26490,,26470,,,https://www.vietcombank.com.vn/api/exchangerates?date=2026-07-17,A,✅,backfill_2026-12-08
+backfill,VN,Vietcombank USD sell,2026-07-24,VND/USD,26510,,26490,,,https://www.vietcombank.com.vn/api/exchangerates?date=2026-07-24,A,✅,backfill_2026-12-08
+backfill,VN,Vietcombank USD sell,2026-07-31,VND/USD,26490,,26510,,,https://www.vietcombank.com.vn/api/exchangerates?date=2026-07-31,A,✅,backfill_2026-12-08
+backfill,VN,Vietcombank USD sell,2026-08-07,VND/USD,26410,,26490,,,https://www.vietcombank.com.vn/api/exchangerates?date=2026-08-07,A,✅,backfill_2026-12-08
+backfill,VN,Vietcombank USD sell,2026-08-14,VND/USD,26330,,26410,,,https://www.vietcombank.com.vn/api/exchangerates?date=2026-08-14,A,✅,backfill_2026-12-08
+backfill,VN,Vietcombank USD sell,2026-08-21,VND/USD,26280,,26330,,,https://www.vietcombank.com.vn/api/exchangerates?date=2026-08-21,A,✅,backfill_2026-12-08
+backfill,VN,Vietcombank USD sell,2026-08-28,VND/USD,26260,,26280,,,https://www.vietcombank.com.vn/api/exchangerates?date=2026-08-28,A,✅,backfill_2026-12-08
+backfill,VN,Vietcombank USD sell,2026-09-04,VND/USD,26255,,26260,,,https://www.vietcombank.com.vn/api/exchangerates?date=2026-09-04,A,✅,backfill_2026-12-08
+backfill,VN,Vietcombank USD sell,2026-09-11,VND/USD,26110,,26255,,,https://www.vietcombank.com.vn/api/exchangerates?date=2026-09-11,A,✅,backfill_2026-12-08
+backfill,VN,Vietcombank USD sell,2026-09-18,VND/USD,26210,,26110,,,https://www.vietcombank.com.vn/api/exchangerates?date=2026-09-18,A,✅,backfill_2026-12-08
+backfill,VN,Vietcombank USD sell,2026-09-25,VND/USD,26170,,26210,,,https://www.vietcombank.com.vn/api/exchangerates?date=2026-09-25,A,✅,backfill_2026-12-08
+backfill,VN,Vietcombank USD sell,2026-10-02,VND/USD,26170,,26170,,,https://www.vietcombank.com.vn/api/exchangerates?date=2026-10-02,A,✅,backfill_2026-12-08
+backfill,VN,Vietcombank USD sell,2026-10-09,VND/USD,26070,,26170,,,https://www.vietcombank.com.vn/api/exchangerates?date=2026-10-09,A,✅,backfill_2026-12-08
+backfill,VN,Vietcombank USD sell,2026-10-16,VND/USD,26080,,26070,,,https://www.vietcombank.com.vn/api/exchangerates?date=2026-10-16,A,✅,backfill_2026-12-08
+backfill,VN,Vietcombank USD sell,2026-10-23,VND/USD,26020,,26080,,,https://www.vietcombank.com.vn/api/exchangerates?date=2026-10-23,A,✅,backfill_2026-12-08
+backfill,VN,Vietcombank USD sell,2026-10-30,VND/USD,25990,,26020,,,https://www.vietcombank.com.vn/api/exchangerates?date=2026-10-30,A,✅,backfill_2026-12-08
+backfill,VN,Vietcombank USD sell,2026-11-06,VND/USD,25780,,25990,,,https://www.vietcombank.com.vn/api/exchangerates?date=2026-11-06,A,✅,backfill_2026-12-08
+backfill,VN,Vietcombank USD sell,2026-11-13,VND/USD,25910,,25780,,,https://www.vietcombank.com.vn/api/exchangerates?date=2026-11-13,A,✅,backfill_2026-12-08
+backfill,VN,Vietcombank USD sell,2026-11-20,VND/USD,25980,,25910,,,https://www.vietcombank.com.vn/api/exchangerates?date=2026-11-20,A,✅,backfill_2026-12-08
+backfill,VN,Vietcombank USD sell,2026-11-27,VND/USD,26030,,25980,,,https://www.vietcombank.com.vn/api/exchangerates?date=2026-11-27,A,✅,backfill_2026-12-08
+backfill,VN,VN-Index close,2026-10-30,points,1741.62,,,,,CafeF API PriceHistory (kiểm tra tham chiếu),B,✅,backfill_2026-12-08
+backfill,VN,VN-Index close,2026-11-13,points,1734.93,,1725.36,,,CafeF API PriceHistory (kiểm tra tham chiếu),B,✅,backfill_2026-12-08
+backfill,VN,VN-Index close,2026-11-20,points,1688.79,,1734.93,,,CafeF API PriceHistory (kiểm tra tham chiếu),B,✅,backfill_2026-12-08

@@ -28,11 +28,16 @@ UA = "Mozilla/5.0"
 
 
 def get(url, timeout=40):
-    r = subprocess.run(["curl", "-sS", "-L", "-m", str(timeout), "-A", UA, url],
-                       capture_output=True, timeout=timeout + 10)
-    if r.returncode != 0:
-        raise RuntimeError(r.stderr.decode(errors="ignore").strip()[:200])
-    return r.stdout.decode("utf-8", errors="ignore")
+    """curl qua proxy, thử lại 3 lần (lỗi mạng tạm thời)."""
+    err = ""
+    for attempt in range(3):
+        r = subprocess.run(["curl", "-sS", "-L", "-m", "40", "-A", "Mozilla/5.0", url],
+                           capture_output=True, timeout=60)
+        if r.returncode == 0:
+            return r.stdout.decode("utf-8", errors="ignore")
+        err = r.stderr.decode(errors="ignore").strip()[:200]
+        time.sleep(2 * (attempt + 1))
+    raise RuntimeError(err)
 
 
 def weekdays(a, b):
