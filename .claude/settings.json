@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -I scripts/fetch_vn.py:*)",
+      "Bash(python3 -I scripts/backfill_history.py:*)",
+      "Bash(python3 -I scripts/export_dashboard.py:*)",
+      "Bash(scripts/fetch_fred.sh:*)",
+      "Bash(pdftotext:*)",
+      "Bash(git pull:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push origin main:*)"
+    ]
+  }
+}
