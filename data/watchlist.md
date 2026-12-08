@@ -43,3 +43,5 @@
 | 10/12/2026 02:00 | FOMC + dot plot | Dot 2027 ≥ 4,625% hoặc 50 bp → căng thẳng (2Y > 4,95%, DXY > 105,5); ≤ 4,125% → dịu | W1 | 2026-12-07_W2 |
 | 10/12/2026 20:30 | CPI Mỹ T11 (dự báo lõi 0,2%) | Lõi ≥ 0,4% → căng thẳng; ≤ 0,1% → dịu (ngưỡng dịu sửa từ ≤ 0,2% vì 0,2% nay là dự báo) | W1 | 2026-12-07_W2 |
 | 12/12/2026 11:59 (GMT+7) | Hạn chót ngân sách liên bang Mỹ | Đóng cửa > 14 ngày → BLS ngừng công bố, Fed thiếu dữ liệu kỳ T1/2027 | W1 | 2026-12-07_W2 |
+| 09/12/2026 08:30 ⚠️ | CPI/PPI Trung Quốc T11 | PPI ≥ 6% → kênh chi phí đầu vào cho VN lên "mạnh" | W1 | 2026-12-08_W1 |
+| ~06/01/2027 | XK điện tử VN T12 vs XK TQ | Cả hai chậm lại → chu kỳ AI qua đỉnh, trùng thời điểm chốt Mục 301 | W4 | 2026-12-08_W1 |

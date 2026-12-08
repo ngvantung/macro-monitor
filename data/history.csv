@@ -89,3 +89,9 @@ release_date,country,indicator,period,unit,actual,consensus,previous,revised_pre
 2026-11-30,VN,Foreign net selling HoSE,2026-11,bn VND,-10267,,,,,press (TCBS 10271 three exchanges),B,✅,2026-12-06_W4
 2026-11-30,VN,SBV central rate,2026-11-30,VND/USD,25682,,25637,,,press (2 sources),B,✅,2026-12-06_W4
 2026-11-27,VN,Moody's sovereign rating,2026-11-27,rating,Ba1,,Ba2,,,press (4 sources),B,✅,2026-12-06_W4
+2026-12-08,CN,Exports (USD),2026-11,%YoY,30.2,30.5,35.2,,-0.3,Reuters/Bloomberg/AP 08/12/2026,B,✅,2026-12-08_W1
+2026-12-08,CN,Imports (USD),2026-11,%YoY,41.8,40.0,41.6,,+1.8,Reuters/Bloomberg/AP 08/12/2026,B,✅,2026-12-08_W1
+2026-12-08,CN,Trade balance,2026-11,bn USD,117.5,122,105.3,,-4.5,Reuters/Bloomberg/AP 08/12/2026,B,✅,2026-12-08_W1
+2026-12-08,CN,Trade balance,11M 2026 cumulative,tn USD,1.16,,1.04,,,Reuters/Bloomberg/AP 08/12/2026,B,✅,2026-12-08_W1
+2026-12-07,VN,VN-Index close,2026-12-07,points,1657.80,,1659.55,,,press + arithmetic check,C,✅,2026-12-08_W1
+2026-12-07,US,UST 10Y yield,close 2026-12-04,%,5.01,,5.08,,,https://fred.stlouisfed.org/series/DGS10,A,✅,2026-12-08_W1

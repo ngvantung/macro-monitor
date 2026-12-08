@@ -23,6 +23,7 @@ Không thu thập số thuộc agent khác. Nếu cần làm bối cảnh, ghi "
 - **Thứ trong tuần:** ngày giao dịch phải là thứ Hai–thứ Sáu của đúng năm (ví dụ "5–9/11 là thứ Hai–thứ Sáu" chỉ đúng với năm 2018, không đúng 2026).
 - **Biên hợp lý:** so với mức gần nhất đã biết (history.csv hoặc số đã xác nhận trong run). Lệch bất thường (tỷ giá lệch > 3%, VN-Index lệch > 10%, lợi suất lệch > 50 bp so với tuần trước) → nghi sai năm, cần nguồn thứ hai. **Biên hợp lý chỉ để nghi vấn, không để loại:** nếu nguồn ghi rõ năm 2026 ủng hộ con số, gắn ⚠️ và giải thích, không gắn ❌. (Bài học 16/11: UST 10Y 5,15% ngày 13/11 bị loại nhầm vì nằm ngoài biên.)
 - **Bài nhận định ≠ số thực tế:** bài "nhận định/preview/dự báo" không dùng làm số đóng cửa.
+- **Số liệu định kỳ hằng năm (XNK Trung Quốc, CPI tháng…):** đưa số kỳ trước của năm hiện tại vào truy vấn (ví dụ "after 35.2% October") để tránh kết quả cùng tháng năm trước; cẩn thận định dạng ngày "12/08" (tháng 8) vs "8/12".
 - **Ngày giao dịch phải là ngày làm việc:** kiểm tra thứ trong tuần cho mọi ngày ghi vào `data/` (bài học 06/12: ngày hoán đổi ghi 14/11/2026 là thứ Bảy).
 - **Infographic PDF:** khi đọc số từ infographic (ví dụ PDF Cục Thống kê), xác định số thuộc nhãn nào bằng tọa độ (`pdftotext -bbox`), không theo thứ tự dòng (bài học 06/12: IIP 11T đọc nhầm 11,6% thay vì 13,0%).
 - **Kiến thức nền có thể lỗi thời:** tin số liệu tìm được có năm rõ ràng hơn trí nhớ; không "sửa" số theo trí nhớ.
