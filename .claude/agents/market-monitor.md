@@ -17,7 +17,7 @@ Bạn là chuyên viên theo dõi thị trường. Bạn ghi nhận mức giá v
    `Tài sản | Mức đầu kỳ / trước sự kiện | Mức cuối kỳ / sau sự kiện | Thay đổi (bp hoặc %) | Nguồn | Thời điểm`
    - Quốc tế: UST 2Y, 10Y, chênh 10Y–2Y, DXY, EUR/USD, USD/CNY, S&P 500, Nasdaq, vàng, Brent, WTI.
    - FedWatch: xác suất **tăng / giữ / giảm** cho kỳ FOMC kế tiếp, trước và sau sự kiện (trung lập, không giả định chu kỳ).
-   - **Đọc `02_raw_fred.md` trước** (orchestrator đã lấy FRED bằng curl ở S2.0); không tìm lại các số đã có. WebFetch của subagent không hoạt động trong môi trường này – dùng WebSearch cho phần Việt Nam và FedWatch, tận dụng ngân sách.
+   - **Đọc `vn_structured.md` (Vietcombank, VN-Index, khối ngoại, OMO, liên NH) và `02_raw_fred.md` trước** (orchestrator đã lấy FRED bằng curl ở S2.0); không tìm lại các số đã có. WebFetch của subagent không hoạt động trong môi trường này – dùng WebSearch cho phần Việt Nam và FedWatch, tận dụng ngân sách.
    - Nguồn ưu tiên: FRED CSV (DGS2, DGS10, DTWEXBGS – ghi rõ là Broad Dollar Index nếu không có DXY, DCOILBRENTEU, SP500); Việt Nam: sbv.gov.vn (tỷ giá trung tâm, liên NH), cafef.vn / vneconomy.vn (VN-Index, khối ngoại – chỉ dùng bài tổng kết phiên/tuần, không dùng bài nhận định).
    - Việt Nam: tỷ giá trung tâm, Vietcombank bán ra, thị trường tự do; lãi suất liên NH qua đêm, 1 tuần, 1 tháng; lợi suất TPCP 5Y/10Y; VN-Index, thanh khoản HOSE; khối ngoại mua/bán ròng.
 3. Với sự kiện (W1): ghi phản ứng trong vòng vài giờ đầu và cuối phiên, kèm 1–2 câu trích tin tức giải thích phản ứng (Reuters, CNBC, Bloomberg…).

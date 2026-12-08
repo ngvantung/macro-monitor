@@ -14,6 +14,18 @@ Không thu thập số thuộc agent khác. Nếu cần làm bối cảnh, ghi "
 ## 2. Thứ tự nguồn & công cụ
 > **Giới hạn môi trường (xác nhận 29/11/2026):** công cụ WebFetch của subagent KHÔNG đi qua proxy → mọi host báo `ENOTFOUND`, kể cả host đã cho phép. `curl` qua proxy thì truy cập được. Vì vậy dữ liệu có cấu trúc (FRED, Fed, bài gốc CafeF/VnEconomy) do **orchestrator lấy ở bước S2.0** bằng `scripts/fetch_fred.sh` và `curl`, ghi vào `02_raw_fred.md`. Collector: **không tốn lượt cho WebFetch**; đọc `02_raw_fred.md` trước, không tìm lại các số đã có ở đó, dùng WebSearch cho phần còn lại.
 
+**Bản đồ nguồn có cấu trúc (S2.0, orchestrator):**
+| Dữ liệu | Script / nguồn | Tier |
+|---|---|---|
+| UST, USD, dầu, S&P, claims, CPI/PCE/NFP… Mỹ | `scripts/fetch_fred.sh` (FRED CSV) | A |
+| Giá USD Vietcombank theo ngày | `scripts/fetch_vn.py` → API vietcombank.com.vn | A |
+| VN-Index, thanh khoản, khối ngoại ròng theo ngày | `scripts/fetch_vn.py` → API lịch sử CafeF (có tự kiểm tra tham chiếu/đóng cửa) | B |
+| OMO, tín phiếu, liên NH VND/USD, tỷ giá trung tâm, hoán đổi | `scripts/fetch_vn.py` → bản tin tuần Thời báo Ngân hàng qua tag CafeF "thi-truong-mo" (đăng thứ Hai) | B |
+| CPI, IIP, XNK, FDI, bán lẻ tháng | PDF Cục Thống kê (curl nso.gov.vn) | A |
+| Bài báo CafeF | Ngày đăng = mã bài `188YYMMDD…` → kiểm tra năm không cần đọc nội dung | – |
+Không truy cập được: sbv.gov.vn (chặn bot), bls.gov (403), WebFetch của subagent.
+**Collector KHÔNG tìm lại các số đã có trong `vn_structured.md` / `02_raw_fred.md`.**
+
 1. **Nguồn có cấu trúc trước** (do orchestrator lấy ở S2.0): FRED CSV `https://fred.stlouisfed.org/graph/fredgraph.csv?id=<SERIES>&cosd=YYYY-MM-DD&coed=YYYY-MM-DD` (DGS2, DGS10, DTWEXBGS, DCOILBRENTEU, SP500, ICSA, CPIAUCSL, PAYEMS…); trang gốc BLS/DOL/Fed/NHNN/NSO.
 2. WebSearch sau, chỉ khi bước 1 thất bại. Ghi rõ "chỉ có tóm tắt tìm kiếm" → mặc định Tier C.
 3. Ghi kết quả WebFetch theo từng host (được / bị chặn) trong mục ghi chú.

@@ -12,6 +12,10 @@ Tuân theo `WORKFLOW.md` (S1→S7, G1→G4). Bạn là orchestrator.
 - Đọc `data/watchlist.md`, báo cáo W1 gần nhất cùng sự kiện trong `reports/`, mục "Tìm thêm" của chỉ số trong `knowledge/indicators.md`.
 - Tạo `runs/<YYYY-MM-DD>_W1_<slug>/01_scope.md`.
 
+## S2.0 Structured fetch (orchestrator)
+- `python3 -I scripts/fetch_vn.py runs/<run> <ngày trước sự kiện> <hôm nay>` và `scripts/fetch_fred.sh` cho chuỗi liên quan. Số chính lấy từ ≥ 2 nguồn có ghi năm hiện tại (mẹo: đưa số kỳ trước của năm nay vào truy vấn).
+- Nếu chạy giữa phiên VN, ghi rõ phản ứng thị trường VN là "trong phiên"; muốn có số chốt thì chạy sau 16:00.
+
 ## S2 Collect – gọi SONG SONG trong một lượt
 - Collector chính theo sự kiện: `global-data-collector` (Mỹ/QT) **hoặc** `vn-data-collector` (VN) – số liệu chính + các mục "Tìm thêm".
 - `market-monitor` – phản ứng thị trường trước/sau sự kiện.

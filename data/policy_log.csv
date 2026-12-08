@@ -14,3 +14,4 @@ date,authority,instrument,old_value,new_value,change,note,source_url,run_id
 2026-11-27,Moody's,Vietnam sovereign rating,Ba2,Ba1,upgrade,⚠️ details pending; bank ratings adjusted 30/11,news,2026-12-05_W3
 2026-11-30,SBV,OMO net (month Nov),-27.3 tn (Oct ⚠️),+101.2 tn,net injection (⚠️ 1 source),Aug +60.2 tn ⚠️,MBS via search,2026-12-06_W4
 2026-11-01,MoF,Special consumption tax on gasoline,,0% until 31/03/2027,cut (⚠️ 1 source),contributes to CPI Nov -1.41% MoM,press,2026-12-06_W4
+2026-12-04,SBV,OMO week 30/11-04/12,+120228.54 bn (23-27/11),won 69085.80 / matured 80277.23 → net ≈ -11191 bn,net drain,rate 4.5%; no T-bills; outstanding 192161.56 bn,Thời báo Ngân hàng via cafef 07/12/2026,2026-12-08_S1

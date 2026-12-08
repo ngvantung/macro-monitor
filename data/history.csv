@@ -95,3 +95,9 @@ release_date,country,indicator,period,unit,actual,consensus,previous,revised_pre
 2026-12-08,CN,Trade balance,11M 2026 cumulative,tn USD,1.16,,1.04,,,Reuters/Bloomberg/AP 08/12/2026,B,✅,2026-12-08_W1
 2026-12-07,VN,VN-Index close,2026-12-07,points,1657.80,,1659.55,,,press + arithmetic check,C,✅,2026-12-08_W1
 2026-12-07,US,UST 10Y yield,close 2026-12-04,%,5.01,,5.08,,,https://fred.stlouisfed.org/series/DGS10,A,✅,2026-12-08_W1
+2026-12-08,VN,Vietcombank USD sell,2026-12-04,VND/USD,26280,,26490,,,https://www.vietcombank.com.vn/api/exchangerates?date=2026-12-04,A,✅,2026-12-08_S1
+2026-12-08,VN,Vietcombank USD sell,2026-12-08,VND/USD,26200,,26230,,,https://www.vietcombank.com.vn/api/exchangerates?date=2026-12-08,A,✅,2026-12-08_S1
+2026-12-07,VN,Interbank VND overnight,2026-12-04,%,4.5,,6.1,,,Thời báo Ngân hàng via cafef 07/12/2026,B,✅,2026-12-08_S1
+2026-12-07,VN,Interbank USD/VND close,2026-12-04,VND/USD,26110,,25855,,,Thời báo Ngân hàng via cafef 07/12/2026,B,✅,2026-12-08_S1
+2026-12-07,VN,SBV central rate,2026-12-04,VND/USD,25700,,25687,,,Thời báo Ngân hàng via cafef 07/12/2026,B,✅,2026-12-08_S1
+2026-12-08,VN,Foreign net (HOSE index basket),week 2026-11-30..12-04,bn VND,-2566.9,,,,,CafeF API GDKhoiNgoai [tự tính: -247.4-1510.6-973.7+164.8],B,✅,2026-12-08_S1

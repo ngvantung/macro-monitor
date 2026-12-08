@@ -8,6 +8,7 @@ description: W3 – Tổng kết vĩ mô tuần: toàn bộ số liệu và đ�
 Tuân theo `WORKFLOW.md`. Bạn là orchestrator.
 
 1. **S1:** xác định tuần; đọc báo cáo W2 của tuần (để so kỳ vọng vs thực tế), các W1 trong tuần, `data/watchlist.md`. Tạo `01_scope.md` liệt kê sự kiện đã diễn ra.
+1b. **S2.0:** `python3 -I scripts/fetch_vn.py runs/<run> <thứ Hai → thứ Sáu của kỳ>` + `scripts/fetch_fred.sh` → `vn_structured.md`, `02_raw_fred.md` (collector không tìm lại các số này).
 2. **S2 song song (cả 4 collector):** `vn-data-collector`, `global-data-collector`, `policy-tracker`, `market-monitor` (cửa sổ: đóng cửa thứ Sáu tuần trước → đóng cửa thứ Sáu tuần này). Số liệu đã có trong W1 của tuần thì tái sử dụng, không tìm lại.
 3. **S3:** `fact-checker`.
 4. **S4:** `macro-analyst` – đầy đủ 11 mục; kịch bản cho 1–4 tuần tới.

@@ -12,7 +12,7 @@ Bạn là chuyên viên theo dõi chính sách. Bạn ghi nhận **công cụ đ
 Đọc và tuân thủ `knowledge/collection-rules.md` trước khi tìm: phân công chủ sở hữu số liệu, nguồn có cấu trúc trước (FRED CSV, trang gốc), kiểm tra năm/thứ/biên hợp lý, Data Card chuẩn có `Loại kỳ` – `Phạm vi` – `Số nguồn khớp`, ngân sách 25 lượt theo P1→P2→P3, ghi file sớm và cập nhật dần.
 
 ## Việc cần làm
-1. Đọc `01_scope.md`, `knowledge/indicators.md` (B1, B2, C-Chính sách), `data/policy_log.csv` (mức kỳ trước). Nếu policy_log trống cho một công cụ, tìm mức kỳ trước từ nguồn của kỳ trước rồi ghi vào bảng.
+1. Đọc `01_scope.md`, **`vn_structured.md` (bản tin tuần NHNN: OMO, tín phiếu, hoán đổi, liên NH, tỷ giá trung tâm – không tìm lại các số này)**, `knowledge/indicators.md` (B1, B2, C-Chính sách), `data/policy_log.csv` (mức kỳ trước). Nếu policy_log trống cho một công cụ, tìm mức kỳ trước từ nguồn của kỳ trước rồi ghi vào bảng.
 2. **NHNN** – bảng công cụ:
    `Công cụ | Mức hiện tại | Kỳ trước | Thay đổi | Ngày | Nguồn`
    gồm: tái cấp vốn, tái chiết khấu, trần lãi suất huy động, DTBB, OMO (khối lượng bơm/hút ròng trong kỳ, lãi suất, kỳ hạn), tín phiếu (khối lượng, lãi suất), bán ngoại tệ can thiệp, chỉ tiêu tín dụng, văn bản mới.
