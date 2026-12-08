@@ -72,6 +72,7 @@ CLAUDE.md           quy tắc dự án cho Claude
 | Truy cập nguồn gốc | ✅ curl: FRED, PDF Cục Thống kê, **API Vietcombank (Tier A)**, **API CafeF VN-Index & khối ngoại**; ❌ sbv.gov.vn, bls.gov chặn bot |
 | `history.csv` ≥ 150 dòng (giai đoạn 2) | ✅ 262 dòng – bổ sung bằng `scripts/backfill_history.py` (FRED, Vietcombank, CafeF; chỉ Tier A/B) |
 | Dashboard (giai đoạn 4) | ✅ [Macro Monitor Dashboard](https://claude.ai/artifact/RypDdDRp2FGVgY5NKVUTnh) – dữ liệu từ `scripts/export_dashboard.py` |
+| Quyền & thông báo khi chạy tự động (giai đoạn 3) | ✅ `.claude/settings.json` (9 quy tắc, người dùng tạo 08/12) + CLAUDE.md quy tắc 9 (thông báo đẩy) |
 | Tỉ lệ ✅ ≥ 80% | ⏳ Chờ đo ở W3 12/12 (lần đầu dùng fetch_vn.py) – trước đó 48–74% |
 | Không còn ❌ vì sai năm | ⏳ Ngày bài CafeF lấy từ mã bài; mẹo truy vấn có số kỳ trước – chờ đo ở W3 12/12 |
 
