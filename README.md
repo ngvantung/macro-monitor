@@ -73,6 +73,7 @@ CLAUDE.md           quy tắc dự án cho Claude
 | `history.csv` ≥ 150 dòng (giai đoạn 2) | ✅ 262 dòng – bổ sung bằng `scripts/backfill_history.py` (FRED, Vietcombank, CafeF; chỉ Tier A/B) |
 | Dashboard (giai đoạn 4) | ✅ [Macro Monitor Dashboard](https://claude.ai/artifact/RypDdDRp2FGVgY5NKVUTnh) – dữ liệu từ `scripts/export_dashboard.py` |
 | Quyền & thông báo khi chạy tự động (giai đoạn 3) | ✅ `.claude/settings.json` (9 quy tắc, người dùng tạo 08/12) + CLAUDE.md quy tắc 9 (thông báo đẩy) |
+| Lưu báo cáo vào Notion (giai đoạn 4) | ✅ [Macro Monitor – Báo cáo vĩ mô](https://app.notion.com/p/430f1506799f818295cdc133593f7e14) – 6 báo cáo đã có; báo cáo mới tự thêm (CLAUDE.md quy tắc 11) |
 | Tỉ lệ ✅ ≥ 80% | ⏳ Chờ đo ở W3 12/12 (lần đầu dùng fetch_vn.py) – trước đó 48–74% |
 | Không còn ❌ vì sai năm | ⏳ Ngày bài CafeF lấy từ mã bài; mẹo truy vấn có số kỳ trước – chờ đo ở W3 12/12 |
 
