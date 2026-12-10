@@ -261,3 +261,9 @@ backfill,VN,Vietcombank USD sell,2026-11-27,VND/USD,26030,,25980,,,https://www.v
 backfill,VN,VN-Index close,2026-10-30,points,1741.62,,,,,CafeF API PriceHistory (kiểm tra tham chiếu),B,✅,backfill_2026-12-08
 backfill,VN,VN-Index close,2026-11-13,points,1734.93,,1725.36,,,CafeF API PriceHistory (kiểm tra tham chiếu),B,✅,backfill_2026-12-08
 backfill,VN,VN-Index close,2026-11-20,points,1688.79,,1734.93,,,CafeF API PriceHistory (kiểm tra tham chiếu),B,✅,backfill_2026-12-08
+2026-12-10,US,Fed funds target (upper),2026-12-09,%,4.25,4.25,4.00,,0,https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm,A,✅,2026-12-10_W1_fomc-12-2026
+2026-12-10,US,FOMC dot median 2027,SEP 2026-12,%,4.6,,4.1,,,https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm,A,✅,2026-12-10_W1_fomc-12-2026
+2026-12-10,US,FOMC dot median longer run,SEP 2026-12,%,3.4,,3.2,,,https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm,A,✅,2026-12-10_W1_fomc-12-2026
+2026-12-10,US,SEP GDP 2026 median,SEP 2026-12,%,2.9,,2.3,,,https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm,A,✅,2026-12-10_W1_fomc-12-2026
+2026-12-10,US,SEP core PCE 2027 median,SEP 2026-12,%,2.7,,2.5,,,https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm,A,✅,2026-12-10_W1_fomc-12-2026
+2026-12-10,US,10Y breakeven (T10YIE),close 2026-12-09,%,2.11,,2.13,,,https://fred.stlouisfed.org/series/T10YIE,A,✅,2026-12-10_W1_fomc-12-2026

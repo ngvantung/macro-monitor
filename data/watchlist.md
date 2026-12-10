@@ -40,7 +40,8 @@
 | 10/05/2027 | Đáo hạn chân kỳ hạn hoán đổi đợt 1 (2 tỷ USD) | Theo dõi dự trữ, tỷ giá | W4 | 2026-12-06_W4 |
 | Giả thuyết (chấm ở W4 tháng 12 và W5 Q1) | CPI T12 2,7–3,2% YoY; CPI 2026 ~4,3%; GDP 2026 ~9,5% (Q4 10,5–11,5%); tín dụng cả năm 16–17%; đầu tư công ~95–100% đến 31/01/2027 | Chấm ở W4 ~06/01/2027 | W4 | 2026-12-06_W4 |
 | — | **Cập nhật 07/12/2026 (W2 07–13/12)** | VCB hạ về 26.280 (07/12) từ 26.490–26.500 → xác suất căng thẳng 30 → 25% | — | 2026-12-07_W2 |
-| 10/12/2026 02:00 | FOMC + dot plot | Dot 2027 ≥ 4,625% hoặc 50 bp → căng thẳng (2Y > 4,95%, DXY > 105,5); ≤ 4,125% → dịu | W1 | 2026-12-07_W2 |
+| ~~10/12/2026 02:00~~ ĐÃ XẢY RA | FOMC + dot plot | Kết quả: +25 bp lên 4,00–4,25%, dot 2027 4,6 → căng thẳng ở biên; 2Y/DXY sau họp N/A | W1 | 2026-12-10_W1 |
+| Tháng 1/2027 (ngày N/A, cần xác minh lịch Fed) | FOMC tháng 1/2027 | FedWatch > 50% tăng tiếp → căng thẳng (VCB > 26.450); dot thay đổi cách công bố | W1 | 2026-12-10_W1 |
 | 10/12/2026 20:30 | CPI Mỹ T11 (dự báo lõi 0,2%) | Lõi ≥ 0,4% → căng thẳng; ≤ 0,1% → dịu (ngưỡng dịu sửa từ ≤ 0,2% vì 0,2% nay là dự báo) | W1 | 2026-12-07_W2 |
 | 12/12/2026 11:59 (GMT+7) | Hạn chót ngân sách liên bang Mỹ | Đóng cửa > 14 ngày → BLS ngừng công bố, Fed thiếu dữ liệu kỳ T1/2027 | W1 | 2026-12-07_W2 |
 | 09/12/2026 08:30 ⚠️ | CPI/PPI Trung Quốc T11 | PPI ≥ 6% → kênh chi phí đầu vào cho VN lên "mạnh" | W1 | 2026-12-08_W1 |
