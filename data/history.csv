@@ -267,3 +267,8 @@ backfill,VN,VN-Index close,2026-11-20,points,1688.79,,1734.93,,,CafeF API PriceH
 2026-12-10,US,SEP GDP 2026 median,SEP 2026-12,%,2.9,,2.3,,,https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm,A,✅,2026-12-10_W1_fomc-12-2026
 2026-12-10,US,SEP core PCE 2027 median,SEP 2026-12,%,2.7,,2.5,,,https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm,A,✅,2026-12-10_W1_fomc-12-2026
 2026-12-10,US,10Y breakeven (T10YIE),close 2026-12-09,%,2.11,,2.13,,,https://fred.stlouisfed.org/series/T10YIE,A,✅,2026-12-10_W1_fomc-12-2026
+2026-12-10,US,CPI MoM (SA),2026-11,%MoM,-0.08,-0.1,0.35,,0.0,https://fred.stlouisfed.org/series/CPIAUCSL,A,✅,2026-12-10_W1_cpi-my-t11-2026
+2026-12-10,US,CPI YoY (NSA),2026-11,%YoY,3.68,3.7,3.74,,0.0,https://fred.stlouisfed.org/series/CPIAUCNS,A,✅,2026-12-10_W1_cpi-my-t11-2026
+2026-12-10,US,Core CPI MoM (SA),2026-11,%MoM,0.24,0.2,0.30,,0.0,https://fred.stlouisfed.org/series/CPILFESL,A,✅,2026-12-10_W1_cpi-my-t11-2026
+2026-12-10,US,Core CPI YoY,2026-11,%YoY,2.93,2.9,2.57,,0.0,https://fred.stlouisfed.org/series/CPILFESL,A,✅,2026-12-10_W1_cpi-my-t11-2026
+2026-12-10,US,Initial jobless claims,week to 2026-12-05,persons,193000,,181000,,,https://fred.stlouisfed.org/series/ICSA,A,✅,2026-12-10_W1_cpi-my-t11-2026
