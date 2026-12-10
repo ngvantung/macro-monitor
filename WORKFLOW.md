@@ -58,7 +58,7 @@ Phiên bản 1.0 · Áp dụng cho: Việt Nam, Mỹ, quốc tế (TQ, Eurozone,
 | Bước | Ai làm | Việc | File đầu ra | Cổng |
 |---|---|---|---|---|
 | S1 Scope | Orchestrator | Xác định sự kiện, kỳ, phạm vi, danh sách "Tìm thêm" (knowledge/indicators.md); đọc báo cáo kỳ trước + data/history.csv; **gán ưu tiên P1/P2/P3 theo agent chủ sở hữu**; ghi mốc tham chiếu (tỷ giá, VN-Index, 10Y tuần trước) để kiểm tra biên hợp lý | `01_scope.md` | G1 |
-| S2.0 Structured fetch | Orchestrator | Chạy `python3 -I scripts/fetch_vn.py <run> <từ> <đến>` (Vietcombank API, VN-Index & khối ngoại CafeF API, bản tin tuần NHNN về OMO/tín phiếu/liên NH/tỷ giá trung tâm) → `vn_structured.md`; chạy `scripts/fetch_fred.sh` (UST, USD, dầu, S&P 500, claims, Retail Sales, PCE, CPI, IP, nhà ở, GDP) và `curl` bài gốc từ host đã cho phép; ghi `02_raw_fred.md` (Tier A). **Bắt buộc curl bài gốc cho các số P1 Việt Nam** (tỷ giá TT/VCB, VN-Index, khối ngoại) để collector không phải đoán năm | `02_raw_fred.md` | |
+| S2.0 Structured fetch | Orchestrator | Chạy `python3 -I scripts/fetch_vn.py <run> <từ> <đến>` (Vietcombank API, VN-Index & khối ngoại CafeF API, bản tin tuần NHNN về OMO/tín phiếu/liên NH/tỷ giá trung tâm) → `vn_structured.md`; chạy `python3 -I scripts/fetch_ust.py <run>/ust <từ> <đến>` (lợi suất UST Tier A từ Bộ Tài chính Mỹ, sớm hơn FRED 1 ngày); chạy `scripts/fetch_fred.sh` (UST, USD, dầu, S&P 500, claims, Retail Sales, PCE, CPI, IP, nhà ở, GDP) và `curl` bài gốc từ host đã cho phép; ghi `02_raw_fred.md` (Tier A). **Bắt buộc curl bài gốc cho các số P1 Việt Nam** (tỷ giá TT/VCB, VN-Index, khối ngoại) để collector không phải đoán năm | `02_raw_fred.md` | |
 | S2 Collect | 4 collector song song | Tìm số liệu theo **Data Card** (mục 5) | `02_raw_*.md` | |
 | S2.5 Cross-check | Orchestrator | Đọc nhanh 4 file, ghi các số mâu thuẫn giữa file vào mục "Cần kiểm" của `01_scope.md` | | |
 | S3 Verify | fact-checker | Đối chiếu nguồn A hoặc ≥ 2 nguồn; gắn nhãn ✅ / ⚠️ / ❌ | `03_verification.md` | G2 |
@@ -66,6 +66,7 @@ Phiên bản 1.0 · Áp dụng cho: Việt Nam, Mỹ, quốc tế (TQ, Eurozone,
 | S5 Write | Orchestrator | Viết theo knowledge/report-template.md | `report.md` | G4 |
 | S6 Archive | Orchestrator | Ghi số liệu ✅ vào data/history.csv; copy report sang reports/ | | |
 | S7 Follow-up | Orchestrator | Ghi sự kiện cần theo dõi tiếp vào data/watchlist.md; commit + push; gửi file báo cáo; **thông báo đẩy** (CLAUDE.md quy tắc 9) | | |
+| S8 T+1 (chỉ W1) | Orchestrator | Sáng hôm sau ~07:05 GMT+7 (lịch `send_later` tạo ở S7): chạy lại `fetch_ust.py`, `fetch_fred.sh`, `fetch_vn.py`; điền các ô N/A/⚠️ của phần phản ứng thị trường bằng số Tier A; thêm mục "Cập nhật T+1" vào báo cáo; chấm lại tỉ lệ ✅; cập nhật `Tỉ lệ số xác nhận` trên Notion; commit + push | Báo cáo đã cập nhật | |
 
 Thư mục mỗi lần chạy: `runs/YYYY-MM-DD_W#_<slug>/`
 
@@ -85,7 +86,7 @@ Thư mục mỗi lần chạy: `runs/YYYY-MM-DD_W#_<slug>/`
 | Cổng | Tiêu chí đạt | Nếu không đạt |
 |---|---|---|
 | **G1 Scope** | Có kỳ số liệu, danh sách chỉ số chính + liên quan, ngày hôm nay | Hỏi lại người dùng hoặc tra lịch kinh tế |
-| **G2 Verify** | *G2-chặn:* không còn ❌ trong số chính. *G2-cảnh báo:* số chính ⚠️ được dùng nhưng gắn ⚠️; báo cáo ghi tỉ lệ ✅ | Gửi lại collector tìm bổ sung 1 lần; vẫn không được → chuyển vào "Chưa xác minh được" |
+| **G2 Verify** | *G2-chặn:* không còn ❌ trong số chính. *G2-cảnh báo:* số chính ⚠️ được dùng nhưng gắn ⚠️; báo cáo ghi tỉ lệ ✅ theo 3 nhóm (số chính / thị trường T+0 / tổng); tiêu chí giai đoạn 1 tính trên **số chính** | Gửi lại collector tìm bổ sung 1 lần; vẫn không được → chuyển vào "Chưa xác minh được" |
 | **G3 Analysis** | Mỗi chuỗi lan truyền có: cơ chế, bằng chứng số liệu, mức độ, độ trễ; có ít nhất 1 quan điểm ngược (bear case); phân biệt sự kiện/nhận định | Analyst bổ sung |
 | **G4 Report** | Đúng template; kết luận 1 câu ở đầu; có nguồn & mục chưa xác minh; giờ GMT+7 | Orchestrator sửa |
 

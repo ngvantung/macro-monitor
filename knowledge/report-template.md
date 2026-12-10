@@ -5,6 +5,8 @@
 ```
 # [Chỉ số] [Quốc gia] – [Kỳ] | Công bố [ngày]
 
+*Độ tin cậy: ✅ số chính x/y · thị trường T+0 a/b · tổng m/n*
+
 **Kết luận 1 câu:** ...
 
 ## Số liệu
@@ -34,6 +36,9 @@ Sự kiện + ngày
 1. [Tên] – link – ngày truy cập
 
 ## Chưa xác minh được
+
+## Cập nhật T+1 (W1, thêm sáng hôm sau)
+Số phản ứng thị trường Tier A (Treasury, FRED, VCB, CafeF) thay cho các ô N/A/⚠️; tỉ lệ ✅ chấm lại
 ```
 
 ## B. Lịch kinh tế tuần

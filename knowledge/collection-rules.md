@@ -17,6 +17,7 @@ Không thu thập số thuộc agent khác. Nếu cần làm bối cảnh, ghi "
 **Bản đồ nguồn có cấu trúc (S2.0, orchestrator):**
 | Dữ liệu | Script / nguồn | Tier |
 |---|---|---|
+| Lợi suất UST mọi kỳ hạn (cuối ngày, sớm hơn FRED 1 ngày) | `scripts/fetch_ust.py` (home.treasury.gov Daily Par Yield Curve CSV) | A |
 | UST, USD, dầu, S&P, claims, CPI/PCE/NFP… Mỹ | `scripts/fetch_fred.sh` (FRED CSV) | A |
 | Giá USD Vietcombank theo ngày | `scripts/fetch_vn.py` → API vietcombank.com.vn | A |
 | VN-Index, thanh khoản, khối ngoại ròng theo ngày | `scripts/fetch_vn.py` → API lịch sử CafeF (có tự kiểm tra tham chiếu/đóng cửa) | B |

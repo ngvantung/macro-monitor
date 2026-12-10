@@ -27,13 +27,19 @@ Bạn là người kiểm chứng độc lập. Giả định mặc định: **m
 # Kiểm chứng – <run>
 ## Tổng kết: ✅ x | ⚠️ y | ❌ z  → G2: ĐẠT / KHÔNG ĐẠT
 ## Bảng kiểm chứng
-| File | Chỉ số | Số ban đầu | Nhãn | Số đã xác nhận | Nguồn kiểm chứng | Ghi chú |
+| File | Nhóm | Chỉ số | Số ban đầu | Nhãn | Số đã xác nhận | Nguồn kiểm chứng | Ghi chú |
 ## Cần collector tìm lại
 ```
 G2 có hai mức:
 - **G2-chặn (bắt buộc):** không có ❌ nào trong số chính chưa được sửa hoặc loại bỏ. Không đạt → orchestrator gửi lại collector 1 vòng.
 - **G2-cảnh báo:** số chính còn ⚠️ được dùng nhưng phải gắn ⚠️ trong báo cáo. Ghi tỉ lệ ✅ trên số chính.
-Kết luận dạng: `G2-chặn: ĐẠT/KHÔNG ĐẠT · số chính ✅ x/y`.
+
+**Ba nhóm khi chấm tỉ lệ ✅** (mỗi dòng bảng kiểm chứng ghi cột `Nhóm`):
+- **Số chính:** số liệu kinh tế được công bố (actual, kỳ trước, điều chỉnh), quyết định và công cụ chính sách (lãi suất, SEP/dot plot, OMO, tỷ giá trung tâm), chuỗi thị trường Tier A có cấu trúc đã đóng phiên (FRED, Treasury, VCB API). → Dùng cho tiêu chí giai đoạn 1 (≥ 80%).
+- **Thị trường T+0:** phản ứng giá trong ngày công bố chỉ có từ tin tức (lợi suất trong phiên, DXY, vàng, futures, FedWatch). Không tính vào tiêu chí; được chấm lại ở bước T+1 bằng nguồn có cấu trúc.
+- **Bối cảnh:** consensus, nhận định giới phân tích, trích dẫn, số kỳ khác. Ghi nhãn nhưng không tính vào tiêu chí.
+
+Kết luận dạng: `G2-chặn: ĐẠT/KHÔNG ĐẠT · số chính ✅ x/y · thị trường T+0 ✅ a/b · tổng ✅ m/n`.
 Trả về: kết quả G2 + danh sách cần tìm lại (nếu có).
 
 ## Cấm
