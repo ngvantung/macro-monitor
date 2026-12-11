@@ -47,3 +47,23 @@
 | 12/12/2026 11:59 (GMT+7) | Hạn chót ngân sách liên bang Mỹ | Đóng cửa > 14 ngày → BLS ngừng công bố, Fed thiếu dữ liệu kỳ T1/2027 | W1 | 2026-12-07_W2 |
 | 09/12/2026 08:30 ⚠️ | CPI/PPI Trung Quốc T11 | PPI ≥ 6% → kênh chi phí đầu vào cho VN lên "mạnh" | W1 | 2026-12-08_W1 |
 | ~06/01/2027 | XK điện tử VN T12 vs XK TQ | Cả hai chậm lại → chu kỳ AI qua đỉnh, trùng thời điểm chốt Mục 301 | W4 | 2026-12-08_W1 |
+
+## Ngưỡng kịch bản Q1/2027 (W5 11/12/2026 – cơ sở/căng thẳng/dịu 55/27/18)
+| Ngày | Sự kiện | Ngưỡng → kịch bản | Nguồn |
+|---|---|---|---|
+| Hằng ngày | VCB / TT | VCB > 26.700 (3 phiên) hoặc TT > 25.900 → **căng thẳng**; VCB ≥ 26.900 → chờ NHNN bán USD hoặc phát hành tín phiếu; VCB < 26.100 (5 phiên) → **dịu** | 2026-12-11_W5 |
+| Hằng tuần | OMO, tín phiếu, lãi suất qua đêm | Tín phiếu trở lại, hoặc OMO hút ròng 2 tuần, hoặc qua đêm > 7% (ngoài tuần trước Tết) → **căng thẳng** (NHNN thắt) | 2026-12-11_W5 |
+| Hằng phiên | UST 2Y (Treasury) | > 4,95% (2 phiên) → **căng thẳng**; < 4,55% → **dịu** | 2026-12-11_W5 |
+| Hằng phiên | Brent futures (ghi rõ loại giá) | Futures > 100 (3 phiên) → **căng thẳng**; < 85 → **dịu**. Giao ngay FRED chỉ dùng để tham chiếu. | 2026-12-11_W5 |
+| 17–18/12/2026 | BoJ | Tăng lên 1,50% kèm định hướng tăng tiếp trước tháng 3 → cộng 2 điểm % xác suất căng thẳng | 2026-12-11_W5 |
+| 31/12/2026 | VAT 2% | Có gia hạn → hạ cận trên CPI Q1 xuống 3,5%; không gia hạn → giữ 3,0–4,0% | 2026-12-11_W5 |
+| ~06/01/2027 ⚠️ | GDP Q4 / CPI T12 VN | GDP Q4 < 10% → cả năm < 9,4% và dự báo Q1 hạ xuống 7,5–8,5%; CPI T12 > 3,6% → đáy lạm phát đến sớm, cận trên CPI Q1 nâng lên 4,5% | 2026-12-11_W5 |
+| 08/01 ⚠️ | NFP T12 | > 150K kèm thất nghiệp ≤ 4,0% → **căng thẳng**; < 0 kèm thất nghiệp ≥ 4,2% → **dịu** | 2026-12-11_W5 |
+| **13/01 ⚠️** | CPI Mỹ T12 | Core ≥ 0,3% kèm shelter ≥ 0,4% → Fed tăng tháng 1, **căng thẳng**; core ≤ 0,2% → nghiêng **dịu** | 2026-12-11_W5 |
+| 05/01–25/01 | Mục 301 / ART | Ký ART hoặc mức 20% → **dịu**, VN-Index > 1.750; chốt ≥ 25% hoặc 35% → **căng thẳng**, VN-Index < 1.580 | 2026-12-11_W5 |
+| 28/01 (02:00) | FOMC | Tăng → **căng thẳng**; giữ kèm thông điệp "phụ thuộc dữ liệu" → **cơ sở**; báo hiệu kết thúc chu kỳ tăng → **dịu** | 2026-12-11_W5 |
+| 11/02 ⚠️ | CPI Mỹ T1 | Core T12 và T1 bình quân ≥ 0,25% → Fed tăng tháng 3 (vẫn là **cơ sở**); ≤ 0,2% hai tháng → **dịu** | 2026-12-11_W5 |
+| Hằng tuần | Khối ngoại HoSE (tách khớp lệnh và thỏa thuận) | Bán ròng > 3.000 tỷ/tuần → **căng thẳng**; mua ròng 2 tuần liên tiếp → **dịu** | 2026-12-11_W5 |
+| 18/03 (01:00) | FOMC kèm SEP | Dot 2027 > 4,6 hoặc tăng 50 bp → **căng thẳng**; dot 2027 ≤ 4,375 → **dịu** | 2026-12-11_W5 |
+| Tháng 3 ⚠️ | Đợt FTSE | Khối ngoại mua ròng quanh ngày hiệu lực → hỗ trợ VN-Index > 1.700 | 2026-12-11_W5 |
+| 31/03 ⚠️ | Thuế TTĐB xăng 0% | Không gia hạn → CPI T4 cộng thêm (độ lớn N/A); ghi vào W5 Q2 | 2026-12-11_W5 |
