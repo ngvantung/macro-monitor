@@ -274,3 +274,6 @@ backfill,VN,VN-Index close,2026-11-20,points,1688.79,,1734.93,,,CafeF API PriceH
 2026-12-10,US,Initial jobless claims,week to 2026-12-05,persons,193000,,181000,,,https://fred.stlouisfed.org/series/ICSA,A,✅,2026-12-10_W1_cpi-my-t11-2026
 2026-12-10,US,UST 2Y yield (Treasury),close 2026-12-09,%,4.78,,4.83,,,https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve,A,✅,2026-12-10_W1_fomc-12-2026
 2026-12-10,US,UST 10Y yield (Treasury),close 2026-12-09,%,4.92,,5.01,,,https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve,A,✅,2026-12-10_W1_fomc-12-2026
+2026-12-11,US,UST 2Y yield (Treasury),close 2026-12-10,%,4.78,,4.78,,,https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve,A,✅,2026-12-10_W1_cpi-my-t11-2026
+2026-12-11,US,UST 10Y yield (Treasury),close 2026-12-10,%,4.93,,4.92,,,https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve,A,✅,2026-12-10_W1_cpi-my-t11-2026
+2026-12-11,US,S&P 500,close 2026-12-09,points,7258.07,,7257.08,,,https://fred.stlouisfed.org/series/SP500,A,✅,2026-12-10_W1_fomc-12-2026
