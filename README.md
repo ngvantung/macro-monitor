@@ -74,7 +74,7 @@ CLAUDE.md           quy tắc dự án cho Claude
 | Dashboard (giai đoạn 4) | ✅ [Macro Monitor Dashboard](https://claude.ai/artifact/RypDdDRp2FGVgY5NKVUTnh) – dữ liệu từ `scripts/export_dashboard.py` |
 | Quyền & thông báo khi chạy tự động (giai đoạn 3) | ✅ `.claude/settings.json` (9 quy tắc, người dùng tạo 08/12) + CLAUDE.md quy tắc 9 (thông báo đẩy) |
 | Lưu báo cáo vào Notion (giai đoạn 4) | ✅ [Macro Monitor – Báo cáo vĩ mô](https://app.notion.com/p/430f1506799f818295cdc133593f7e14) – 6 báo cáo đã có; báo cáo mới tự thêm (CLAUDE.md quy tắc 11) |
-| Tỉ lệ ✅ trên số chính ≥ 80% | ✅ Flash 10/12: FOMC 38/39 (97%), CPI 28/28 (100%). Tổng (gồm thị trường T+0, bối cảnh) 71% / 64%; phần thị trường chấm lại ở bước T+1. Cần giữ ở W3 12/12 và W2 14/12 |
+| Tỉ lệ ✅ trên số chính ≥ 80% | ✅ Flash 10/12: FOMC 38/39 (97%), CPI 28/28 (100%). Tổng (gồm thị trường T+0, bối cảnh) 71% / 64%; phần thị trường chấm lại ở bước T+1. W5 11/12: 25/29 (86%). ⚠️ W3 12/12: 39/54 (72%) – chưa đạt: dữ liệu tuần NHNN ra thứ Hai, DXY/FedWatch/settle dầu thiếu nguồn Tier A. Chờ W2 14/12 |
 | Không còn ❌ vì sai năm | ⏳ Ngày bài CafeF lấy từ mã bài; mẹo truy vấn có số kỳ trước – chờ đo ở W3 12/12 |
 
 ## Việc còn dở

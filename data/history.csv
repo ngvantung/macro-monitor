@@ -96,7 +96,7 @@ release_date,country,indicator,period,unit,actual,consensus,previous,revised_pre
 2026-12-07,VN,VN-Index close,2026-12-07,points,1657.80,,1659.55,,,press + arithmetic check,C,✅,2026-12-08_W1
 2026-12-07,US,UST 10Y yield,close 2026-12-04,%,5.01,,5.08,,,https://fred.stlouisfed.org/series/DGS10,A,✅,2026-12-08_W1
 2026-12-08,VN,Vietcombank USD sell,2026-12-04,VND/USD,26280,,26490,,,https://www.vietcombank.com.vn/api/exchangerates?date=2026-12-04,A,✅,2026-12-08_S1
-2026-12-08,VN,Vietcombank USD sell,2026-12-08,VND/USD,26200,,26230,,,https://www.vietcombank.com.vn/api/exchangerates?date=2026-12-08,A,✅,2026-12-08_S1
+2026-12-08,VN,Vietcombank USD sell,2026-12-08,VND/USD,26230,,26230,,,https://www.vietcombank.com.vn/api/exchangerates?date=2026-12-08,A,✅,2026-12-08_S1;corrected_2026-12-12_W3(23:00 close)
 2026-12-07,VN,Interbank VND overnight,2026-12-04,%,4.5,,6.1,,,Thời báo Ngân hàng via cafef 07/12/2026,B,✅,2026-12-08_S1
 2026-12-07,VN,Interbank USD/VND close,2026-12-04,VND/USD,26110,,25855,,,Thời báo Ngân hàng via cafef 07/12/2026,B,✅,2026-12-08_S1
 2026-12-07,VN,SBV central rate,2026-12-04,VND/USD,25700,,25687,,,Thời báo Ngân hàng via cafef 07/12/2026,B,✅,2026-12-08_S1
@@ -277,3 +277,30 @@ backfill,VN,VN-Index close,2026-11-20,points,1688.79,,1734.93,,,CafeF API PriceH
 2026-12-11,US,UST 2Y yield (Treasury),close 2026-12-10,%,4.78,,4.78,,,https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve,A,✅,2026-12-10_W1_cpi-my-t11-2026
 2026-12-11,US,UST 10Y yield (Treasury),close 2026-12-10,%,4.93,,4.92,,,https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve,A,✅,2026-12-10_W1_cpi-my-t11-2026
 2026-12-11,US,S&P 500,close 2026-12-09,points,7258.07,,7257.08,,,https://fred.stlouisfed.org/series/SP500,A,✅,2026-12-10_W1_fomc-12-2026
+2026-12-12,US,UST 2Y yield (Treasury),close 2026-12-11,%,4.74,,4.78,,,https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve,A,✅,2026-12-12_W3
+2026-12-12,US,UST 10Y yield (Treasury),close 2026-12-11,%,4.88,,4.93,,,https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve,A,✅,2026-12-12_W3
+2026-12-12,US,UST 30Y yield (Treasury),close 2026-12-11,%,5.26,,,,,https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve,A,✅,2026-12-12_W3
+2026-12-12,US,S&P 500,close 2026-12-10,points,7046.57,,7258.07,,,https://fred.stlouisfed.org/series/SP500,A,✅,2026-12-12_W3
+2026-12-12,US,S&P 500,close 2026-12-11,points,7066.17,,7046.57,,,https://fred.stlouisfed.org/series/SP500,A,✅,2026-12-12_W3
+2026-12-12,US,10Y breakeven (T10YIE),close 2026-12-11,%,2.09,,,,,https://fred.stlouisfed.org/series/T10YIE,A,✅,2026-12-12_W3
+2026-12-11,US,Continuing jobless claims,week to 2026-11-28,persons,1661000,,1712000,,,https://fred.stlouisfed.org/series/CCSA,A,✅,2026-12-12_W3
+2026-12-11,VN,Foreign net buy HoSE,2026-12-11,bn VND,-734.3,,-60.1,,,https://cafef.vn,A,✅,2026-12-12_W3
+2026-12-10,VN,Retail fuel E5 RON92,period 2026-12-10,VND/l,17928,,17844,,+84,https://moit.gov.vn,A,✅,2026-12-12_W3
+2026-12-10,VN,Retail diesel 0.05S,period 2026-12-10,VND/l,23805,,24787,,-982,https://moit.gov.vn,A,✅,2026-12-12_W3
+2026-12-03,VN,State budget revenue 11M,2026-01..11,tn VND,2673,,,,105.7% of plan,https://baodauthau.vn,B,✅,2026-12-12_W3
+2026-12-03,VN,Public investment disbursement 11M,2026-01..11,% of plan,83.55,,,,809386 bn,https://www.vietnamplus.vn,B,✅,2026-12-12_W3
+2026-12-09,CN,CPI,2026-11,%YoY,0.6,,,,,https://www.stats.gov.cn,A-via-search,✅,2026-12-12_W3
+2026-12-09,CN,PPI,2026-11,%YoY,5.3,,5.7,,,https://www.stats.gov.cn,A-via-search,✅,2026-12-12_W3
+2026-12-08,JP,GDP Q3 revised,2026-Q3,%QoQ ann.,-0.8,0.0,-0.1,,-0.8,https://www.esri.cao.go.jp,A-via-search,✅,2026-12-12_W3
+2026-12-11,US,UMich sentiment prelim,2026-12,index,55.7,52.5-53.2,51.5,,+2.5,https://www.sca.isr.umich.edu,A-via-search,✅,2026-12-12_W3
+2026-12-07,VN,Vietcombank USD sell,2026-12-07,VND/USD,26230,,26280,,,https://www.vietcombank.com.vn/api/exchangerates?date=2026-12-07,A,✅,2026-12-12_W3
+2026-12-09,VN,Vietcombank USD sell,2026-12-09,VND/USD,26140,,26230,,,https://www.vietcombank.com.vn/api/exchangerates?date=2026-12-09,A,✅,2026-12-12_W3
+2026-12-10,VN,Vietcombank USD sell,2026-12-10,VND/USD,26180,,26140,,,https://www.vietcombank.com.vn/api/exchangerates?date=2026-12-10,A,✅,2026-12-12_W3
+2026-12-11,VN,Vietcombank USD sell,2026-12-11,VND/USD,26250,,26180,,,https://www.vietcombank.com.vn/api/exchangerates?date=2026-12-11,A,✅,2026-12-12_W3
+2026-12-08,VN,VN-Index close,2026-12-08,points,1642.96,,1657.80,,,CafeF API PriceHistory,B,✅,2026-12-12_W3
+2026-12-09,VN,VN-Index close,2026-12-09,points,1671.98,,1642.96,,,CafeF API PriceHistory,B,✅,2026-12-12_W3
+2026-12-10,VN,VN-Index close,2026-12-10,points,1672.03,,1671.98,,,CafeF API PriceHistory,B,✅,2026-12-12_W3
+2026-12-11,VN,VN-Index close,2026-12-11,points,1660.10,,1672.03,,,CafeF API PriceHistory,B,✅,2026-12-12_W3
+2026-12-12,US,UST 10Y yield,2026-12-10,%,4.93,,4.92,,,https://fred.stlouisfed.org/series/DGS10,A,✅,2026-12-12_W3
+2026-12-12,GLB,Brent spot,2026-12-08,USD/bbl,101.36,,95.19,,,https://fred.stlouisfed.org/series/DCOILBRENTEU,A,✅,2026-12-12_W3
+2026-12-12,VN,SBV central rate,2026-12-10,VND/USD,25692,,25694,,,thitruongtaichinhtiente.vn 10/12/2026,B,⚠️,2026-12-12_W3
