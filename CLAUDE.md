@@ -2,7 +2,7 @@
 
 Dự án theo dõi và phân tích kinh tế vĩ mô Việt Nam, Mỹ, quốc tế; giải thích xu hướng, đánh giá triển vọng, đo tác động lan truyền tới Việt Nam và thị trường tài chính.
 
-- Quy trình chuẩn: `WORKFLOW.md` (bắt buộc tuân theo S1→S7 và cổng G1→G4).
+- Quy trình chuẩn: `WORKFLOW.md` (bắt buộc tuân theo S1→S8 và cổng G1→G4; hướng dẫn sử dụng: `docs/HUONG-DAN.md`).
 - Kiến thức nền: `knowledge/` (nguồn, chỉ số & "Tìm thêm", bản đồ lan truyền, mẫu báo cáo).
 - Agent: `.claude/agents/`. Lệnh workflow: `/flash`, `/week-ahead`, `/week-review`, `/monthly-vn`, `/outlook`.
 

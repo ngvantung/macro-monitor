@@ -1,401 +1,378 @@
 # Macro Monitor – Tài liệu hệ thống & Hướng dẫn sử dụng
 
-*Phiên bản 1.1 · Cập nhật 17/11/2026 · Áp dụng cho repo `ngvantung/macro-monitor`*
+*Phiên bản 2.0 · Cập nhật 13/12/2026 · Áp dụng cho repo `ngvantung/macro-monitor`*
 
 **Mục lục**
 1. Macro Monitor là gì
-2. Hệ sinh thái Claude và vị trí của từng thành phần
+2. Các khái niệm Claude dùng trong hệ thống
 3. Kiến trúc chức năng
 4. Thành phần chi tiết
 5. Một lần chạy diễn ra như thế nào
-6. Hướng dẫn sử dụng & thư viện prompt
-7. Lộ trình triển khai
-8. Xử lý sự cố
-9. Phụ lục: thuật ngữ, cấu trúc thư mục, lịch vận hành
+6. Đầu ra và nơi xem báo cáo
+7. Hướng dẫn sử dụng & thư viện prompt
+8. Lộ trình & KPI
+9. Xử lý sự cố
+10. Phụ lục: thuật ngữ, cấu trúc thư mục, lịch vận hành
 
 ---
 
 ## 1. Macro Monitor là gì
 
-Macro Monitor là một **hệ thống nghiên cứu vĩ mô chạy bằng Claude**. Nó làm thay một nhóm chuyên viên nhỏ với các vai trò: người thu thập số liệu, người theo dõi chính sách, người theo dõi thị trường, người kiểm chứng và chuyên gia phân tích.
+Macro Monitor là một **hệ thống nghiên cứu vĩ mô chạy bằng Claude Code**. Hệ thống làm thay một nhóm chuyên viên nhỏ, gồm người thu thập số liệu, người theo dõi chính sách, người theo dõi thị trường, người kiểm chứng và chuyên gia phân tích.
 
-### Hệ thống trả lời 4 câu hỏi
+### Bốn câu hỏi hệ thống trả lời
 | # | Câu hỏi | Đầu ra |
 |---|---|---|
-| 1 | **Chuyện gì đã xảy ra?** | Số liệu: thực tế, dự báo, kỳ trước, điều chỉnh, mức bất ngờ. Kèm nguồn và mức độ tin cậy. |
-| 2 | **Vì sao?** | Xu hướng 3–6 kỳ và tương quan giữa các chỉ số: chỉ số nào xác nhận, chỉ số nào mâu thuẫn. |
-| 3 | **Ảnh hưởng gì tới Việt Nam?** | Chuỗi lan truyền theo 7 kênh: lãi suất – tỷ giá, dòng vốn, thương mại, thuế quan, dầu, Trung Quốc, tâm lý. Mỗi kênh có mức độ và độ trễ. |
-| 4 | **Sắp tới thế nào?** | 3 kịch bản có xác suất, điều kiện kích hoạt và lịch các ngưỡng cần theo dõi. |
+| 1 | **Chuyện gì đã xảy ra?** | Số liệu thực tế, dự báo, kỳ trước, số điều chỉnh, mức bất ngờ. Kèm nguồn và nhãn tin cậy |
+| 2 | **Vì sao?** | Xu hướng 3–6 kỳ và tương quan: chỉ số nào xác nhận, chỉ số nào mâu thuẫn |
+| 3 | **Ảnh hưởng gì tới Việt Nam?** | Chuỗi lan truyền theo các kênh: lãi suất – tỷ giá, dòng vốn, thương mại, thuế quan, dầu, Trung Quốc, Nhật/Eurozone, tâm lý. Mỗi kênh ghi mức độ và độ trễ |
+| 4 | **Sắp tới thế nào?** | 3 kịch bản có xác suất, điều kiện kích hoạt và lịch các ngưỡng cần theo dõi |
 
 ### Phạm vi theo dõi
-- **Việt Nam:** 7 nhóm chỉ số là tăng trưởng, lạm phát, tín dụng, lãi suất, tỷ giá, thương mại, đầu tư. Thêm chính sách tiền tệ của NHNN (tái cấp vốn, tái chiết khấu, dự trữ bắt buộc, OMO, tín phiếu, room tín dụng, tỷ giá trung tâm) và chính sách tài khóa (thu chi ngân sách, đầu tư công, thuế, trái phiếu chính phủ).
-- **Mỹ:** lạm phát (CPI, PCE, PPI), việc làm (NFP, Jobless Claims), tăng trưởng (GDP, ISM, Retail Sales, sản xuất công nghiệp), nhà ở, Fed (FOMC, dot plot, phát biểu), lợi suất, USD.
-- **Quốc tế:** PMI Trung Quốc và Eurozone, Ifo, báo cáo năng lượng EIA, OPEC+, IMF.
+- **Việt Nam:** 7 nhóm chỉ số: tăng trưởng, lạm phát, tín dụng, lãi suất, tỷ giá, thương mại, đầu tư.
+  - Chính sách tiền tệ NHNN: OMO, tín phiếu, hoán đổi, tỷ giá trung tâm, lãi suất điều hành, dự trữ bắt buộc, room tín dụng.
+  - Chính sách tài khóa: thu chi NSNN, đầu tư công, thuế, TPCP.
+- **Mỹ:** CPI, PCE, PPI; NFP, Jobless Claims; GDP, ISM, Retail Sales, IP; nhà ở; Fed (FOMC, dot plot); lợi suất UST; USD; ngân sách liên bang.
+- **Quốc tế:** Trung Quốc (CPI, PPI, PMI, XNK), Eurozone/ECB, Nhật/BoJ, OPEC+, IMF.
 
 ### Ba nguyên tắc nền tảng
 1. **Không bịa số.** Mỗi con số có nguồn và ngày công bố. Không tìm được thì ghi `N/A`.
-2. **Kiểm chứng độc lập.** Agent kiểm chứng không phải là agent đã thu thập số liệu.
-3. **Có bộ nhớ.** Mỗi lần chạy ghi lại số liệu, thay đổi chính sách và ngưỡng cần theo dõi. Lần sau so sánh với kỳ trước và chấm lại các dự báo cũ.
+2. **Kiểm chứng độc lập.** Agent kiểm chứng không phải agent đã thu thập số liệu.
+3. **Có bộ nhớ.** Mỗi lần chạy ghi lại số liệu, thay đổi chính sách và ngưỡng theo dõi. Lần sau so với kỳ trước và chấm lại dự báo cũ.
 
 ---
 
-## 2. Hệ sinh thái Claude và vị trí của từng thành phần
+## 2. Các khái niệm Claude dùng trong hệ thống
 
-### 2.1 Các khái niệm cần phân biệt
-
-| Khái niệm | Là gì trong Claude | Trong Macro Monitor |
+| Khái niệm | Là gì | Trong Macro Monitor |
 |---|---|---|
-| **Claude Code** | Môi trường để Claude đọc/ghi file, chạy lệnh, gọi tool, tạo subagent. Có trên terminal, app desktop, claude.ai/code (cloud) | Nơi Macro Monitor chạy |
-| **CLAUDE.md** | Hướng dẫn dự án, tự động nạp vào mọi phiên mở thư mục này | 7 quy tắc cứng: không bịa số, chạy song song, bắt buộc kiểm chứng, giờ GMT+7… |
-| **Workflow** | *Quy trình* gồm các bước cố định, có đầu vào/đầu ra và cổng chất lượng. Đây là khái niệm thiết kế, không phải tính năng riêng của Claude | 5 workflow W1–W5, mô tả trong `WORKFLOW.md` |
-| **Skill** | Gói hướng dẫn (`SKILL.md`) Claude nạp khi cần. Gọi bằng `/tên-skill` hoặc tự kích hoạt theo mô tả | Mỗi workflow là một skill: `/flash`, `/week-ahead`, `/week-review`, `/monthly-vn`, `/outlook` |
-| **Orchestrator (điều phối)** | Phiên Claude chính: đang chạy skill, giao việc cho subagent, gộp kết quả | Phiên bạn đang trò chuyện |
-| **Agent / Subagent** | Một Claude phụ có vai trò, công cụ và model riêng, định nghĩa trong `.claude/agents/*.md`. Chạy trong context riêng, trả kết quả về cho orchestrator | 6 agent chuyên trách |
-| **Tool** | Khả năng Claude gọi được: WebSearch, WebFetch, Read, Write, Bash… | Collector dùng WebSearch/WebFetch; analyst chủ yếu đọc file |
-| **Knowledge base** | Tài liệu tham chiếu agent đọc khi làm việc | Thư mục `knowledge/` |
-| **Bộ nhớ dài hạn** | File dữ liệu được ghi lại sau mỗi lần chạy | Thư mục `data/` |
-| **Môi trường cloud** | Container chạy phiên trên claude.ai/code, có danh sách host được phép truy cập | Môi trường Default đã mở 20 host nguồn chính thức |
-| **Scheduled task** | Lịch tự động gửi prompt vào một phiên | Dùng cho W2, W3, W4 định kỳ |
-| **Connector (MCP)** | Kết nối tới dịch vụ ngoài như Notion, Google Drive, Slack | Có thể dùng để lưu hoặc gửi báo cáo (giai đoạn mở rộng) |
-| **GitHub repo** | Nơi lưu bộ công cụ và lịch sử | `ngvantung/macro-monitor` |
+| **Claude Code** | Môi trường để Claude đọc/ghi file, chạy lệnh, gọi tool, tạo subagent (terminal, app desktop, claude.ai/code) | Nơi hệ thống chạy, chủ yếu trên claude.ai/code (cloud) |
+| **CLAUDE.md** | Hướng dẫn dự án, tự nạp vào mọi phiên | 11 quy tắc cứng: không bịa số, chạy song song, bắt buộc kiểm chứng, GMT+7, thông báo, dashboard, Notion… |
+| **Workflow** | Quy trình cố định có đầu vào/đầu ra và cổng chất lượng | W1–W5, mô tả trong `WORKFLOW.md` |
+| **Skill** | Gói hướng dẫn `SKILL.md`, gọi bằng `/tên` | `/flash`, `/week-ahead`, `/week-review`, `/monthly-vn`, `/outlook` |
+| **Orchestrator** | Phiên Claude chính: chạy skill, giao việc, gộp kết quả, viết báo cáo | Phiên bạn đang trò chuyện hoặc phiên chạy theo lịch |
+| **Subagent** | Claude phụ có vai trò, tool, model riêng (`.claude/agents/*.md`) | 6 agent chuyên trách |
+| **Script** | Lệnh Python/Bash lấy dữ liệu có cấu trúc | 5 script trong `scripts/` |
+| **Scheduled task** | Lịch tự gửi prompt vào phiên | W2, W3, W4 định kỳ; W1 và T+1 đặt một lần |
+| **Connector (MCP)** | Kết nối dịch vụ ngoài | Notion (lưu báo cáo) |
+| **Artifact** | Trang web riêng tư trên claude.ai | Dashboard Macro Monitor |
+| **Môi trường cloud** | Container chạy phiên, có chính sách mạng | Môi trường Default, mạng không giới hạn |
 
 > **Workflow, skill, agent khác nhau ở đâu?**
-> - **Workflow** = *làm gì, theo thứ tự nào, đạt chuẩn gì*. Đây là bản thiết kế.
-> - **Skill** = *bản hướng dẫn để orchestrator thực hiện một workflow*. Đây là phần hiện thực hóa workflow.
-> - **Agent (subagent)** = *người làm một bước cụ thể* trong workflow.
+> - **Workflow:** làm gì, theo thứ tự nào, đạt chuẩn gì.
+> - **Skill:** bản hướng dẫn để orchestrator thực hiện workflow.
+> - **Subagent:** người làm một bước cụ thể.
 >
-> Subagent không tự gọi được subagent khác. Vì vậy việc điều phối luôn nằm ở phiên chính, qua skill.
+> Subagent không gọi được subagent khác, nên việc điều phối luôn ở phiên chính.
 
-### 2.2 Hai phiên bản trên hai nền tảng
-
-| | **Macro Monitor (đầy đủ)** | **macro-research (bản nhẹ)** |
-|---|---|---|
-| Nền tảng | Claude Code (máy local, desktop, claude.ai/code) | claude.ai chat (Project + Skill) |
-| Kiến trúc | 1 orchestrator + 6 subagent, chạy song song | 1 luồng duy nhất |
-| Kiểm chứng độc lập | Có (fact-checker) | Không (tự kiểm) |
-| Bộ nhớ dữ liệu | `data/*.csv` | Lịch sử chat trong Project |
-| Tự động định kỳ | Scheduled task | Hạn chế |
-| Phù hợp khi | Báo cáo định kỳ, cần độ tin cậy cao | Hỏi nhanh một chỉ số, dùng trên điện thoại |
-
-### 2.3 Sơ đồ hệ sinh thái
-
+### Sơ đồ
 ```
-┌─────────────────────────────── NGƯỜI DÙNG ───────────────────────────────┐
-│  Gõ lệnh /week-review, /flash …  ·  Hỏi tự do  ·  Duyệt quyền, mạng      │
-└───────────────┬─────────────────────────────────────────────┬────────────┘
-                │                                             │
-   ┌────────────▼─────────────┐                  ┌────────────▼────────────┐
-   │ claude.ai/code · Desktop │                  │ claude.ai chat (Project)│
-   │ · Terminal (Claude Code) │                  │ + Skill macro-research  │
-   └────────────┬─────────────┘                  └─────────────────────────┘
-                │ mở repo ngvantung/macro-monitor
-   ┌────────────▼─────────────────────────────────────────────────────────┐
-   │ CLAUDE.md (quy tắc) ──► ORCHESTRATOR (phiên chính chạy SKILL W1–W5)  │
-   │                              │                                        │
-   │      ┌──────────┬───────────┼───────────┬───────────┐                 │
-   │      ▼          ▼           ▼           ▼           │ SUBAGENTS       │
-   │  vn-data   global-data   policy-     market-        │ (.claude/agents)│
-   │  collector collector     tracker     monitor        │                 │
-   │      └──────────┴─────┬─────┴───────────┘           │                 │
-   │                       ▼                             │                 │
-   │                 fact-checker ──► macro-analyst      │                 │
-   │                                                     │                 │
-   │ knowledge/ (tri thức)   data/ (bộ nhớ)   reports/ (đầu ra)            │
-   └───────┬──────────────────────────────────────────────┬───────────────┘
-           │ WebSearch / WebFetch (qua mạng môi trường)   │ git push
-   ┌───────▼────────────────────────────┐        ┌────────▼────────┐
-   │ Nguồn: BLS, BEA, Fed, FRED, NHNN,   │        │ GitHub repo     │
-   │ Cục Thống kê, BTC, HNX, CafeF…      │        │ (lưu & đồng bộ) │
-   └─────────────────────────────────────┘        └─────────────────┘
-   Tùy chọn: Scheduled tasks (tự chạy) · Notion/Drive (lưu báo cáo)
+NGƯỜI DÙNG ── /lệnh, hỏi tự do ──┐        LỊCH TỰ ĐỘNG ── W2/W3/W4, W1, T+1 ──┐
+                                 ▼                                             ▼
+        ┌──────────────── ORCHESTRATOR (skill W1–W5) + CLAUDE.md ─────────────────┐
+        │ S2.0 scripts: fetch_vn · fetch_ust · fetch_fred (curl, Tier A)           │
+        │ S2  vn-data │ global-data │ policy-tracker │ market-monitor  (song song) │
+        │ S3  fact-checker ── G2      S4 macro-analyst ── G3      S5 báo cáo ── G4  │
+        │ knowledge/ (tri thức) · data/ (bộ nhớ) · runs/ (nháp, không commit)       │
+        └──────┬──────────────┬──────────────┬───────────────┬─────────────────────┘
+               ▼              ▼              ▼               ▼
+         GitHub reports/   Notion DB    Dashboard       Thông báo đẩy + file
+         + data/           (toàn văn)   (Artifact)      báo cáo trong app
 ```
 
 ---
 
 ## 3. Kiến trúc chức năng
 
-Hệ thống chia thành **7 lớp chức năng**:
-
 | Lớp | Chức năng | Thành phần |
 |---|---|---|
-| **1. Điều phối** | Nhận yêu cầu, xác định phạm vi, giao việc, gộp kết quả, viết báo cáo, lưu trữ | Phiên chính + 5 skill |
-| **2. Thu thập** | Tìm số liệu và tin tức theo Data Card chuẩn, mỗi agent một vùng chủ đề riêng | 4 collector |
-| **3. Kiểm chứng** | Đối chiếu nguồn, phát hiện sai năm, sai kỳ, sai đơn vị, mâu thuẫn giữa các file; gắn nhãn ✅ ⚠️ ❌ | `fact-checker` |
-| **4. Phân tích** | Xu hướng, tương quan, chính sách, lan truyền, kịch bản, quan điểm ngược | `macro-analyst` |
-| **5. Tri thức** | Danh sách nguồn, danh mục chỉ số kèm "Tìm thêm", bản đồ lan truyền, mẫu báo cáo, quy tắc thu thập | `knowledge/` |
-| **6. Bộ nhớ** | Lịch sử số liệu, nhật ký chính sách, danh sách theo dõi | `data/` |
-| **7. Vận hành** | Mạng, quyền, hạn mức, lịch tự động, lưu trữ GitHub | Môi trường cloud, scheduled task, repo |
+| **1. Điều phối** | Phạm vi, giao việc, gộp kết quả, viết báo cáo, lưu trữ, phát hành | Phiên chính + 5 skill |
+| **2. Dữ liệu có cấu trúc** | Lấy số Tier A trực tiếp bằng script trước khi tìm web | `scripts/` |
+| **3. Thu thập** | Tìm phần còn lại theo Data Card, mỗi agent một vùng | 4 collector |
+| **4. Kiểm chứng** | Đối chiếu nguồn; bắt sai năm, sai kỳ, sai đơn vị, mâu thuẫn; gắn ✅ ⚠️ ❌ | `fact-checker` |
+| **5. Phân tích** | Xu hướng, tương quan, chính sách, lan truyền, kịch bản, quan điểm ngược, chấm watchlist | `macro-analyst` |
+| **6. Tri thức & bộ nhớ** | Nguồn, chỉ số, lan truyền, mẫu báo cáo; lịch sử số liệu, nhật ký chính sách, watchlist | `knowledge/`, `data/` |
+| **7. Phát hành & vận hành** | GitHub, Notion, dashboard, thông báo; lịch tự động; quyền | CLAUDE.md quy tắc 9–11, `.claude/settings.json` |
 
-### Phân công dữ liệu: mỗi số liệu chỉ một agent phụ trách
-| Loại dữ liệu | Agent phụ trách |
+### Phân công dữ liệu: mỗi số liệu một agent phụ trách
+| Loại dữ liệu | Phụ trách |
 |---|---|
-| Giá thị trường: UST, DXY, tỷ giá USD/VND, lãi suất liên ngân hàng, lợi suất TPCP, VN-Index, khối ngoại, vàng, dầu, FedWatch | `market-monitor` |
-| Công cụ và quyết định chính sách: NHNN, Fed, ECB, PBoC, OPEC+; ngân sách, đầu tư công, thuế, đấu thầu TPCP | `policy-tracker` |
-| Kinh tế thực Việt Nam: GDP, CPI, IIP, bán lẻ, PMI, xuất nhập khẩu, FDI, tín dụng (số thống kê) | `vn-data-collector` |
-| Kinh tế thực Mỹ và quốc tế | `global-data-collector` |
+| UST, USD/VND (VCB), VN-Index, khối ngoại, OMO/tín phiếu/liên NH/tỷ giá trung tâm (bản tin tuần), FRED | **Orchestrator ở S2.0** (script) |
+| Giá thị trường còn lại: DXY, FedWatch, dầu futures, vàng, chứng khoán Mỹ, TPCP VN | `market-monitor` |
+| Quyết định và công cụ chính sách: NHNN, Fed, ECB, BoJ, PBoC, OPEC+; NSNN, đầu tư công, thuế; ngân sách Mỹ | `policy-tracker` |
+| Kinh tế thực Việt Nam: GDP, CPI, IIP, bán lẻ, PMI, XNK, FDI, tín dụng | `vn-data-collector` |
+| Kinh tế thực Mỹ và quốc tế; lịch kinh tế | `global-data-collector` |
 
-Quy tắc này ra đời sau lần chạy thử đầu tiên. Khi đó ba agent cùng lấy tỷ giá và giá dầu, rồi cho ra ba con số khác nhau.
+Collector không tìm lại các số đã có trong `vn_structured.md` và `02_raw_fred.md`.
 
 ---
 
 ## 4. Thành phần chi tiết
 
 ### 4.1 Sáu agent
-
-| Agent | Vai trò | Đầu vào | Đầu ra | Model | Giới hạn |
-|---|---|---|---|---|---|
-| `vn-data-collector` | Thu thập kinh tế thực Việt Nam | `01_scope.md`, `knowledge/`, `history.csv` | `02_raw_vn.md` | Sonnet | 25 lượt tool |
-| `global-data-collector` | Thu thập Mỹ và quốc tế. Có 2 chế độ: lấy số liệu và lấy lịch kinh tế | như trên | `02_raw_global.md` | Sonnet | 25 lượt |
-| `policy-tracker` | Theo dõi công cụ và thông điệp chính sách | như trên + `policy_log.csv` | `02_raw_policy.md` | Sonnet | 25 lượt |
-| `market-monitor` | Ghi mức giá và phản ứng thị trường | `01_scope.md` | `02_raw_market.md` | Sonnet | 25 lượt |
-| `fact-checker` | Kiểm chứng độc lập, đối chiếu chéo giữa các file | Các file `02_raw_*` | `03_verification.md` | Sonnet | 60 lượt |
-| `macro-analyst` | Phân tích theo khung 11 mục | Toàn bộ run + `knowledge/` + `data/` | `04_analysis.md` | Opus | Hầu như không tìm web |
-
-**Vì sao chia model như vậy:** thu thập và kiểm chứng là việc nhiều thao tác nhưng ít suy luận, nên dùng Sonnet để tiết kiệm. Phân tích tương quan và dựng kịch bản cần suy luận sâu, nên dùng Opus.
-
-### 4.2 Năm skill (workflow)
-
-| Lệnh | Workflow | Agent tham gia | Đầu ra chính | Thời hạn |
+| Agent | Vai trò | Đầu ra | Model | Ngân sách |
 |---|---|---|---|---|
-| `/flash <sự kiện>` | W1 – Báo cáo nhanh | 1–2 collector + market-monitor (+ policy-tracker) + fact-checker + analyst (bản ngắn) | Báo cáo 1 trang | ≤ 2 giờ sau công bố |
-| `/week-ahead` | W2 – Lịch tuần tới | global-data-collector (chế độ lịch) + policy-tracker + market-monitor + fact-checker + analyst | Lịch sự kiện kèm dự báo, 3 sự kiện chính và kịch bản phản ứng | Trước phiên thứ Hai |
-| `/week-review` | W3 – Tổng kết tuần | Cả 6 agent | Báo cáo đầy đủ 9 phần | Cuối tuần |
-| `/monthly-vn` | W4 – Vĩ mô Việt Nam tháng | Cả 6 agent, tập trung Việt Nam | Bảng điều khiển 7 nhóm chỉ số, bảng công cụ NHNN | ≤ 2 ngày sau họp báo Cục Thống kê |
-| `/outlook` | W5 – Triển vọng quý | Cả 6 agent, chế độ sâu | Đồng thuận dự báo của các tổ chức, ma trận Fed × NHNN, 3 kịch bản | Mỗi quý |
+| `vn-data-collector` | Kinh tế thực Việt Nam | `02_raw_vn.md` | Sonnet | 25 lượt tool |
+| `global-data-collector` | Mỹ và quốc tế; chế độ lịch kinh tế | `02_raw_global.md` | Sonnet | 25 lượt |
+| `policy-tracker` | Công cụ và thông điệp chính sách | `02_raw_policy.md` | Sonnet | 25 lượt |
+| `market-monitor` | Giá thị trường ngoài phần script | `02_raw_market.md` | Sonnet | 25 lượt |
+| `fact-checker` | Kiểm chứng, chấm 3 nhóm | `03_verification.md` | Sonnet | ~60 lượt |
+| `macro-analyst` | Phân tích 11 mục, checklist G3, mục "Bài học" | `04_analysis.md` | Opus | Chủ yếu đọc file |
 
-### 4.3 Tri thức (`knowledge/`)
-| File | Nội dung | Ai dùng |
-|---|---|---|
-| `sources.md` | Nguồn dữ liệu theo 3 mức tin cậy: A (chính thức), B (tổng hợp có uy tín), C (báo chí) | Collector, fact-checker |
-| `indicators.md` | Danh mục chỉ số. Mỗi chỉ số có cột **"Tìm thêm"**: các chỉ số liên quan phải tìm cùng | Orchestrator (S1), collector |
-| `collection-rules.md` | Quy tắc thu thập: phân công, kiểm tra năm, thứ trong tuần, biên hợp lý, Data Card chuẩn, giới hạn lượt | Mọi collector |
-| `transmission.md` | Bản đồ tương quan, 7 kênh lan truyền, tác động theo ngành, ma trận Fed × NHNN | Analyst |
-| `report-template.md` | Mẫu báo cáo nhanh, lịch tuần, báo cáo tuần/tháng | Orchestrator (S5) |
+Lưu ý môi trường: **WebFetch của subagent không hoạt động** (lỗi `ENOTFOUND`). Collector dùng WebSearch. Trang gốc do orchestrator lấy bằng `curl` ở S2.0.
 
-### 4.4 Bộ nhớ (`data/`)
+### 4.2 Năm script (`scripts/`)
+| Script | Lấy gì | Tier | Dùng ở |
+|---|---|---|---|
+| `fetch_vn.py <run> <từ> <đến>` | Vietcombank API (USD), CafeF API (VN-Index, khối ngoại), bản tin tuần NHNN (OMO, tín phiếu, liên NH, tỷ giá trung tâm) | A/B | S2.0, T+1 |
+| `fetch_ust.py <out> <từ> <đến>` | Lợi suất UST 3M/2Y/10Y/30Y từ Bộ Tài chính Mỹ, sớm hơn FRED 1 ngày | A | S2.0, T+1 |
+| `fetch_fred.sh` | FRED CSV: UST, USD, dầu, S&P 500, breakeven, claims, CPI, PPI, Retail Sales, IP, UMich… | A | S2.0, T+1 |
+| `backfill_history.py` | Bổ sung chuỗi lịch sử vào `history.csv` (FRED, VCB, CafeF) | A/B | Khi cần |
+| `export_dashboard.py <run>/dash` | Xuất `keypoints.csv`, `latest.csv`, `series.csv` cho dashboard | – | S7 |
+
+Các script này đã được cho phép trong `.claude/settings.json`, nên chạy tự động không bị hỏi quyền.
+
+### 4.3 Năm skill (workflow)
+| Lệnh | Workflow | Đầu ra chính | Thời hạn |
+|---|---|---|---|
+| `/flash <sự kiện>` | W1 – Báo cáo nhanh | 1 trang + mục "Cập nhật T+1" sáng hôm sau | ≤ 2 giờ sau công bố (thực tế 10–15 phút) |
+| `/week-ahead` | W2 – Lịch tuần tới | Lịch sự kiện kèm consensus, 3 sự kiện chính và kịch bản phản ứng | Sáng thứ Hai |
+| `/week-review` | W3 – Tổng kết tuần | Báo cáo 9 phần theo mẫu C + "Bài học" + chấm watchlist | Chiều thứ Bảy |
+| `/monthly-vn` | W4 – Vĩ mô VN tháng | Bảng 7 nhóm chỉ số, bảng công cụ NHNN, tài khóa | Sau họp báo Cục Thống kê (~ngày 6) |
+| `/outlook` | W5 – Triển vọng quý | Đồng thuận dự báo, ma trận Fed × NHNN, 3 kịch bản, ngưỡng cho cả quý | Mỗi quý |
+
+### 4.4 Tri thức (`knowledge/`)
+| File | Nội dung |
+|---|---|
+| `sources.md` | Nguồn theo mức tin cậy A (chính thức), B (tổng hợp uy tín), C (báo chí) |
+| `indicators.md` | Danh mục chỉ số, cột **"Tìm thêm"** (chỉ số liên quan phải tìm cùng) |
+| `collection-rules.md` | Phân công, nguồn có cấu trúc trước, kiểm tra năm/thứ/biên hợp lý, Data Card, ngân sách lượt, bản đồ nguồn (gồm Treasury) |
+| `transmission.md` | Bản đồ tương quan, kênh lan truyền, tác động theo ngành, ma trận Fed × NHNN |
+| `report-template.md` | Mẫu A (W1, gồm dòng độ tin cậy và mục T+1), B (W2), C (W3/W4) |
+
+### 4.5 Bộ nhớ (`data/`)
 | File | Nội dung | Ghi khi nào |
 |---|---|---|
-| `history.csv` | Số liệu đã được xác nhận ✅ (ngày công bố, quốc gia, chỉ số, kỳ, thực tế, dự báo, nguồn, nhãn…) | Bước S6 |
-| `policy_log.csv` | Mỗi lần một công cụ chính sách thay đổi | Bước S6 |
-| `watchlist.md` | Sự kiện sắp tới, ngưỡng làm thay đổi nhận định, giả thuyết cần chấm điểm | Bước S7. Đầu mỗi workflow phải đọc file này |
+| `history.csv` | Số liệu đã ✅ (~305 dòng) | S6 |
+| `policy_log.csv` | Mỗi thay đổi công cụ chính sách | S6 |
+| `watchlist.md` | Sự kiện sắp tới, ngưỡng đổi nhận định, giả thuyết cần chấm, ngưỡng kịch bản Q1/2027 | S7; đầu mỗi workflow phải đọc |
+| `keypoints.csv` | Mỗi báo cáo: 1 kết luận (rank 0) và 3–4 ý chính (rank 1–4) | S7, cho dashboard |
 
-### 4.5 Cổng chất lượng & nhãn tin cậy
+### 4.6 Cổng chất lượng & nhãn tin cậy
 | Cổng | Đạt khi |
 |---|---|
-| **G1 Phạm vi** | Xác định được kỳ, danh sách chỉ số kèm mức ưu tiên P1/P2/P3, và các mốc tham chiếu |
-| **G2 Kiểm chứng** | Mức chặn: không còn số ❌ trong các số chính. Mức cảnh báo: số ⚠️ vẫn được dùng nhưng phải gắn nhãn |
-| **G3 Phân tích** | Mỗi chuỗi lan truyền có cơ chế, bằng chứng, mức độ và độ trễ. Có quan điểm ngược. Tách bạch số liệu, nhận định của tổ chức và đánh giá riêng |
-| **G4 Báo cáo** | Đúng mẫu, có kết luận 1 câu ở đầu, có danh sách nguồn và mục "Chưa xác minh được" |
+| **G1 Phạm vi** | Có kỳ, danh sách chỉ số P1/P2/P3, mốc tham chiếu |
+| **G2 Kiểm chứng** | *Chặn:* không còn ❌ trong số chính. *Cảnh báo:* tỉ lệ ✅ số chính < 80% thì vẫn viết, nhưng giữ nhãn ⚠️ và ghi rõ ở đầu báo cáo. Không đạt thì thu thập lại **1 vòng** |
+| **G3 Phân tích** | Mỗi kênh lan truyền có cơ chế, bằng chứng, mức độ, độ trễ; có quan điểm ngược; tách số liệu / nhận định tổ chức / đánh giá riêng |
+| **G4 Báo cáo** | Đúng mẫu, kết luận 1 câu, dòng độ tin cậy, nguồn, mục "Chưa xác minh được", giờ GMT+7 |
 
-**Nhãn tin cậy:**
-- ✅ = nguồn chính thức, hoặc ít nhất 2 nguồn độc lập khớp nhau.
-- ⚠️ = chỉ 1 nguồn, hoặc các nguồn lệch nhẹ.
-- ❌ = sai hoặc không tìm thấy. Không được dùng.
-- `[tự tính]` = số do hệ thống tự tính, có ghi công thức.
+**Nhãn:** ✅ = nguồn chính thức hoặc ≥ 2 nguồn độc lập khớp; ⚠️ = 1 nguồn hoặc lệch nhẹ; ❌ = sai/không tìm thấy, không dùng; `(tự tính)` = phép tính của hệ thống.
+
+**Chấm theo 3 nhóm** (dòng độ tin cậy ở đầu mỗi báo cáo):
+| Nhóm | Gồm | Ghi chú |
+|---|---|---|
+| **Số chính** | Số liệu công bố, quyết định và công cụ chính sách, chuỗi Tier A đã chốt phiên | Tiêu chí giai đoạn 1 (≥ 80%) tính trên nhóm này |
+| **Thị trường T+0** | Phản ứng trong phiên lấy từ tin tức | W1 chấm lại ở bước T+1 bằng số Tier A |
+| **Bối cảnh** | Consensus, dự báo của tổ chức, nhận định | Không tính vào tiêu chí |
+
+Định dạng: `số chính ✅ x/y · thị trường T+0 ✅ a/b · tổng ✅ m/n`.
 
 ---
 
 ## 5. Một lần chạy diễn ra như thế nào
 
-Ví dụ: `/week-review`.
+Ví dụ `/week-review`. File trung gian nằm trong `runs/<ngày>_W3_<tên>/`.
 
-| Bước | Ai làm | Việc | File tạo ra trong `runs/<ngày>_W3_<tên>/` |
+| Bước | Ai làm | Việc | File |
 |---|---|---|---|
-| **S1 Phạm vi** | Orchestrator | Đọc watchlist và báo cáo kỳ trước. Liệt kê sự kiện trong tuần, gán ưu tiên P1/P2/P3, ghi các mốc tham chiếu | `01_scope.md` |
-| **S2 Thu thập** | 4 collector **song song** | Mỗi agent tìm phần của mình theo Data Card | `02_raw_vn.md`, `02_raw_global.md`, `02_raw_policy.md`, `02_raw_market.md` |
-| **S2.5 Đối chiếu** | Orchestrator | Tìm số mâu thuẫn giữa 4 file | Cập nhật `01_scope.md` |
-| **S3 Kiểm chứng** | fact-checker | Gắn nhãn ✅ ⚠️ ❌, xác định G2 đạt hay không. Không đạt thì gửi collector tìm lại 1 vòng | `03_verification.md` |
-| **S4 Phân tích** | macro-analyst | Khung 11 mục và checklist G3 | `04_analysis.md` |
-| **S5 Báo cáo** | Orchestrator | Viết theo mẫu | `report.md` → copy sang `reports/` |
-| **S6 Lưu trữ** | Orchestrator | Ghi số ✅ vào `history.csv`, thay đổi chính sách vào `policy_log.csv` | |
-| **S7 Theo dõi** | Orchestrator | Cập nhật `watchlist.md`, ghi "Bài học" | |
+| **S1 Phạm vi** | Orchestrator | `git pull`; đọc watchlist, W2 cùng tuần, các W1 trong tuần; liệt kê sự kiện, gán P1/P2/P3 | `01_scope.md` |
+| **S2.0 Dữ liệu có cấu trúc** | Orchestrator | `fetch_vn.py`, `fetch_ust.py`, `fetch_fred.sh`; `curl` bài gốc | `vn_structured.md`, `ust/ust.md`, `02_raw_fred.md` |
+| **S2 Thu thập** | 4 collector **song song** | Phần còn lại theo Data Card | `02_raw_*.md` |
+| **S2.5 Đối chiếu** | Orchestrator | Ghi số mâu thuẫn giữa các file | `01_scope.md` |
+| **S3 Kiểm chứng** | fact-checker | Gắn nhãn, chấm 3 nhóm, liệt kê "không được viết". Dưới ngưỡng thì thu thập lại 1 vòng và chấm lại | `03_verification.md` |
+| **S4 Phân tích** | macro-analyst | 11 mục, checklist G3, "Bài học" | `04_analysis.md` |
+| **S5 Báo cáo** | Orchestrator | Viết theo mẫu | `reports/YYYY-MM-DD_W#_<slug>.md` |
+| **S6 Lưu trữ** | Orchestrator | Số ✅ vào `history.csv`; thay đổi chính sách vào `policy_log.csv` | |
+| **S7 Phát hành** | Orchestrator | Cập nhật `watchlist.md`, `keypoints.csv`; chạy `export_dashboard.py` → tải CSV lên dashboard; tạo trang Notion; commit + push (không kèm `runs/`); gửi file báo cáo; thông báo đẩy | |
+| **S8 T+1** (chỉ W1) | Orchestrator, theo lịch ~07:05 sáng hôm sau | Chạy lại 3 script; thay các ô N/A/⚠️ phần thị trường bằng số Tier A; thêm "Cập nhật T+1"; chấm lại; cập nhật Notion; commit | |
 
-**Thời gian và chi phí tham khảo:** lần chạy thử W3 ngày 16/11/2026 mất khoảng 25–30 phút. Bốn collector chạy song song đã chạm giới hạn 5 giờ của gói.
+**Thời gian thực tế:** W1 khoảng 10–15 phút (chưa tính T+1). W3 khoảng 30 phút, chưa tính vòng thu thập lại.
 
 ---
 
-## 6. Hướng dẫn sử dụng & thư viện prompt
+## 6. Đầu ra và nơi xem báo cáo
 
-### 6.1 Chuẩn bị (làm một lần)
-1. **Mở repo bằng Claude Code:**
-   - Trên claude.ai/code: tạo phiên mới và chọn repo `ngvantung/macro-monitor`.
-   - Trên máy: `git clone`, rồi chạy `claude` trong thư mục repo.
-2. **Mạng (cloud):** môi trường phải cho phép các host nguồn trong `knowledge/sources.md`. Môi trường Default đã được mở 20 host.
-3. **Quyền:** ở chế độ auto, một số thao tác như `curl` hay khởi chạy agent có truy cập mạng có thể bị chặn. Nếu muốn chạy tự động trọn vẹn, thêm quy tắc cho phép trong `.claude/settings.json`. Có thể nhờ Claude: *"thêm quyền cho WebFetch tới các host trong sources.md"*.
-4. **Kiểm tra nhanh:** gõ `/flash CPI Mỹ tháng gần nhất` và xem tỉ lệ ✅ trong báo cáo.
+| Nơi | Nội dung | Link |
+|---|---|---|
+| GitHub `reports/` | Toàn văn báo cáo (Markdown) | https://github.com/ngvantung/macro-monitor/tree/main/reports |
+| Notion | Database "Macro Monitor – Báo cáo vĩ mô": Tên, Loại, Ngày lập, Kỳ, Kết luận, Tỉ lệ số xác nhận, GitHub + toàn văn | https://app.notion.com/p/430f1506799f818295cdc133593f7e14 |
+| Dashboard | Key points các báo cáo gần nhất, 14 chỉ số mới nhất, chuỗi theo tuần (USD, VN-Index, UST, Brent) | https://claude.ai/artifact/RypDdDRp2FGVgY5NKVUTnh |
+| App Claude | File báo cáo gửi trong phiên + thông báo đẩy `<Loại> xong: <kết luận> · ✅ x%` | – |
 
-### 6.2 Lệnh workflow và prompt mẫu
+---
 
-**W1 – Báo cáo nhanh theo sự kiện**
-```
-/flash CPI Mỹ tháng 11/2026
-```
-```
-/flash NHNN phát hành tín phiếu trở lại tuần này – đo phản ứng tỷ giá và liên ngân hàng
-```
-```
-/flash FOMC 09/12/2026 – tập trung dot plot 2027 và tác động lên USD/VND
-```
+## 7. Hướng dẫn sử dụng & thư viện prompt
 
-**W2 – Lịch tuần tới**
-```
-/week-ahead
-```
-```
-/week-ahead – ưu tiên các sự kiện ảnh hưởng tỷ giá VND và nhóm cổ phiếu ngân hàng
-```
+### 7.1 Chuẩn bị (đã xong, chỉ cần khi dựng lại)
+1. Trên claude.ai/code, tạo phiên và chọn repo `ngvantung/macro-monitor`. Trên máy: `git clone` rồi chạy `claude` trong thư mục repo.
+2. Môi trường Default đang để mạng không giới hạn.
+3. `.claude/settings.json` đã cho phép 5 script, `pdftotext`, `git pull/add/commit/push origin main`.
+4. Connector Notion phải được bật cho phiên để quy tắc 11 chạy được.
 
-**W3 – Tổng kết tuần**
+### 7.2 Lệnh workflow và prompt mẫu
 ```
-/week-review
+/flash CPI Mỹ tháng 12/2026
 ```
 ```
-/week-review tuần 16–20/11/2026 – so với kỳ vọng trong báo cáo W2 cùng tuần, chấm điểm các giả thuyết trong watchlist
+/flash NHNN phát hành tín phiếu trở lại – đo phản ứng tỷ giá và liên ngân hàng
 ```
-
-**W4 – Vĩ mô Việt Nam tháng**
 ```
-/monthly-vn tháng 11/2026
+/week-ahead – ưu tiên sự kiện ảnh hưởng tỷ giá VND và nhóm ngân hàng
+```
+```
+/week-review tuần 14–18/12/2026 – so với kỳ vọng W2 cùng tuần, chấm watchlist
+```
+```
+/monthly-vn tháng 12/2026
+```
+```
+/outlook Q2/2027 – chấm điểm dự báo Q1 và nhấn mạnh rủi ro tỷ giá
 ```
 
-**W5 – Triển vọng quý**
+### 7.3 Hỏi tự do
 ```
-/outlook Q1/2027 – nhấn mạnh rủi ro tỷ giá và lộ trình lãi suất NHNN
-```
-
-### 6.3 Prompt hỏi tự do (không cần lệnh)
-Nhờ CLAUDE.md và mô tả của các skill, Claude tự chọn workflow phù hợp:
-```
-CPI Việt Nam tháng 10 có gì đáng chú ý? So với mục tiêu năm và tác động tới NHNN.
+Lợi suất UST 2Y vượt 4,95% thì USD/VND và VN-Index thường phản ứng thế nào? Dùng data/history.csv.
 ```
 ```
-Lợi suất UST 10Y vượt 5% thì tỷ giá USD/VND và VN-Index thường phản ứng thế nào? Dùng số liệu đã có trong data/history.csv.
+Tóm tắt các công cụ NHNN đã dùng 3 tháng qua từ data/policy_log.csv và đánh giá NHNN ưu tiên mục tiêu nào.
 ```
 ```
-Tóm tắt các công cụ NHNN đã dùng trong 3 tháng qua từ data/policy_log.csv và đánh giá NHNN đang ưu tiên mục tiêu nào.
+Ngưỡng nào trong data/watchlist.md đang gần kích hoạt nhất?
 ```
 
-### 6.4 Prompt khi bạn đã có số liệu
-Dán số liệu vào để Claude không phải tìm lại. Nhanh hơn và tiết kiệm hạn mức:
+### 7.4 Khi bạn đã có số liệu
 ```
-Số liệu CPI VN tháng 11/2026 (Cục Thống kê, công bố 06/12): CPI +0,15% MoM, 4,95% YoY; lạm phát cơ bản 3,98% YoY.
-Không tìm lại các số này. Hãy tìm thêm các mục "Tìm thêm" trong knowledge/indicators.md, chạy fact-checker cho phần tìm thêm, rồi phân tích theo /flash.
+CPI VN tháng 12/2026 (Cục Thống kê, 06/01): … Không tìm lại các số này. Tìm thêm các mục "Tìm thêm" trong knowledge/indicators.md, kiểm chứng phần tìm thêm, rồi phân tích theo /flash.
 ```
 
-### 6.5 Prompt gọi trực tiếp một agent
-Dùng khi chỉ cần một phần việc:
+### 7.5 Gọi trực tiếp một agent hoặc script
 ```
-Dùng agent market-monitor: lấy UST 2Y/10Y, DXY, Brent, USD/VND trung tâm và VN-Index đóng cửa hôm qua. Ghi vào runs/<hôm nay>_adhoc/02_raw_market.md.
-```
-```
-Dùng agent fact-checker để kiểm lại các số trong reports/2026-11-16_W3_tuan-9-15-11.md đang mang nhãn ⚠️.
+Chạy scripts/fetch_ust.py và fetch_vn.py cho tuần này rồi tóm tắt UST, VCB, VN-Index, khối ngoại.
 ```
 ```
-Dùng agent macro-analyst: với giả định Fed tăng 50 bp ngày 09/12, dựng lại kịch bản cho tỷ giá, lãi suất liên ngân hàng và ngành ngân hàng VN.
-```
-
-### 6.6 Prompt bảo trì và cải tiến
-```
-Đọc mục "Ghi chú cho người thiết kế agent" trong các file runs/ gần nhất, đề xuất sửa .claude/agents và knowledge/collection-rules.md, rồi áp dụng.
+Dùng agent fact-checker kiểm lại các số ⚠️ trong reports/2026-12-12_W3_tuan-07-11-12.md.
 ```
 ```
-Thêm chỉ số "Giá vàng SJC và chênh lệch với vàng thế giới" vào hệ thống: agent phụ trách, nguồn, mục Tìm thêm, kênh lan truyền.
-```
-```
-Chấm điểm các giả thuyết trong data/watchlist.md đã đến hạn. Ghi kết quả đúng/sai và bài học vào báo cáo.
-```
-```
-Đặt scheduled task: thứ Hai 07:15 chạy /week-ahead, thứ Bảy 14:10 chạy /week-review, ngày 6 hằng tháng 15:10 chạy /monthly-vn (giờ Việt Nam).
+Dùng agent macro-analyst: nếu BoJ tăng lên 1,50% kèm định hướng tăng tiếp, dựng lại kịch bản cho VND và khối ngoại.
 ```
 
-### 6.7 Viết prompt hiệu quả
+### 7.6 Bảo trì
+```
+Đọc mục "Bài học" của 4 báo cáo gần nhất, đề xuất sửa .claude/agents và knowledge/collection-rules.md, rồi áp dụng.
+```
+```
+Đặt lịch flash cho CPI Mỹ T12 (giờ công bố + 45 phút, giờ Việt Nam).
+```
+```
+Liệt kê các scheduled task đang chạy và lần chạy gần nhất.
+```
+
+### 7.7 Viết prompt hiệu quả
 | Nên | Không nên |
 |---|---|
-| Nêu **kỳ cụ thể**: "CPI Mỹ tháng 11/2026" | "CPI mới nhất" (dễ lẫn kỳ, lẫn năm) |
-| Nêu **góc quan tâm**: "tác động lên USD/VND và ngân hàng" | Hỏi chung chung "phân tích CPI" |
-| Dán số liệu bạn đã có và dặn "không tìm lại" | Bắt hệ thống tìm lại số bạn đã có |
-| Dùng lệnh `/` cho báo cáo định kỳ | Tự mô tả lại cả quy trình trong prompt |
-| Hỏi tiếp trong cùng phiên: "giải thích mục 6 kỹ hơn" | Mở phiên mới cho mỗi câu hỏi tiếp theo |
-| Yêu cầu "chỉ dùng số ✅" khi cần cho báo cáo gửi người khác | Dùng số ⚠️ mà bỏ mất nhãn |
+| Nêu kỳ cụ thể: "CPI Mỹ tháng 12/2026" | "CPI mới nhất" (dễ lẫn năm) |
+| Nêu góc quan tâm: "tác động lên USD/VND và ngân hàng" | "Phân tích CPI" chung chung |
+| Dán số đã có và dặn "không tìm lại" | Bắt hệ thống tìm lại |
+| Dùng lệnh `/` cho báo cáo định kỳ | Tự mô tả lại cả quy trình |
+| Yêu cầu "chỉ dùng số ✅" khi gửi người khác | Bỏ nhãn ⚠️ |
 
-### 6.8 Mẹo vận hành
-- **Chọn giờ chạy:** W3 nên chạy chiều thứ Bảy, khi công cụ tìm kiếm đã có số đóng cửa thứ Sáu. W1 nên chạy 30–60 phút sau giờ công bố.
-- **Tiết kiệm hạn mức:** bỏ các collector không cần (W1 thường chỉ cần 2–3 agent). Dán sẵn số liệu nếu có. Tránh chạy nhiều workflow cùng lúc.
-- **Đọc báo cáo:** đọc kết luận 1 câu, sau đó đến mục "Chưa xác minh được" để biết giới hạn của báo cáo, rồi mới vào chi tiết.
-- **Sau mỗi lần chạy:** đẩy `reports/` và `data/` lên GitHub để phiên sau có bộ nhớ. Phiên cloud bị xóa khi hết.
+### 7.8 Mẹo đọc báo cáo
+Đọc theo thứ tự: kết luận 1 câu → dòng độ tin cậy → "Chưa xác minh được" → chi tiết. Số ⚠️ dùng được để định hướng, không dùng làm căn cứ duy nhất.
 
 ---
 
-## 7. Lộ trình triển khai
+## 8. Lộ trình & KPI
 
-| Giai đoạn | Thời gian | Việc chính | Tiêu chí hoàn thành |
-|---|---|---|---|
-| **0. Thiết kế & chạy thử** ✅ | Đã xong (16/11/2026) | Xây 6 agent, 5 skill, knowledge, data. Chạy thử W3, chỉnh agent theo kết quả, đẩy lên GitHub | Báo cáo W3 đầu tiên. G3 đạt |
-| **1. Ổn định dữ liệu** | Tuần 1–2 | Kiểm tra WebFetch tới 20 host (FRED CSV, NHNN, Cục Thống kê). Chạy `/flash Retail Sales Mỹ` (17/11) và `/flash` thêm 2–3 sự kiện. Tìm nguồn ổn định cho OMO, tín phiếu, liên ngân hàng. Bổ sung `policy_log` với các mức hiện hành | Tỉ lệ ✅ trên số chính ≥ 80%. Không còn số ❌ vì sai năm. W1 xong trong ≤ 30 phút |
-| **2. Vận hành định kỳ** | Tuần 3–6 | Chạy tay đều đặn W2 (thứ Hai), W3 (thứ Bảy), W4 (ngày ~6). Mỗi lần ghi "Bài học" và chỉnh `collection-rules.md`. Chấm điểm giả thuyết sau ngày 13/12 | 4 tuần liên tiếp đủ W2 và W3. `history.csv` ≥ 150 dòng. Tỉ lệ dự báo đúng hướng được ghi lại |
-| **3. Tự động hóa** | Tháng 2 | Đặt scheduled task cho W2, W3, W4. Thêm quyền để agent không bị chặn khi chạy không có người. Tự động commit `reports/` và `data/` lên GitHub sau mỗi lần chạy. Đặt thông báo khi báo cáo xong | Báo cáo tự xuất hiện đúng lịch 4 tuần liên tục, không cần can thiệp |
-| **4. Mở rộng** | Tháng 3 trở đi | Dashboard từ `history.csv` (biểu đồ xu hướng, bảng 7 nhóm chỉ số). Đồng bộ báo cáo sang Notion hoặc Google Drive. Thêm chỉ số (vàng SJC, tồn kho BĐS, Nhật/BoJ). Chạy W5 Outlook hằng quý và chấm điểm dự báo quý trước. Cân nhắc Claude Agent SDK nếu cần chạy ổn định ở quy mô lớn | Dashboard cập nhật tự động. Báo cáo quý có bảng chấm điểm dự báo |
-
-### Chỉ số đo hiệu quả hệ thống (KPI)
-| KPI | Mục tiêu | Lần chạy thử |
+| Giai đoạn | Tiêu chí | Trạng thái 13/12/2026 |
 |---|---|---|
-| Tỉ lệ ✅ trên số chính | ≥ 80% | 57% |
-| Số ❌ lọt vào bản thô | ≤ 2 | 5 (đã bị chặn ở G2) |
-| Thời gian W1 | ≤ 30 phút | – |
-| Thời gian W3 | ≤ 45 phút | ~30 phút |
-| Tỉ lệ dự báo đúng hướng (kịch bản cơ sở) | ≥ 60% | Chấm lần đầu sau 13/12 |
+| **0. Thiết kế & chạy thử** | Báo cáo W3 đầu tiên, G3 đạt | ✅ 16/11 |
+| **1. Ổn định dữ liệu** | ✅ số chính ≥ 80%; không còn ❌ sai năm lọt vào báo cáo; W1 ≤ 30 phút | W1 đạt (FOMC 97%, CPI 100%, 10–15 phút). W5 đạt (86%). **W3 12/12 chưa đạt (72%)**. Sai năm: 1 mẩu bị chặn ở G2, không lọt vào báo cáo |
+| **2. Vận hành định kỳ** | 4 tuần liên tiếp đủ W2 và W3; `history.csv` ≥ 150 dòng; ghi tỉ lệ dự báo đúng hướng | `history.csv` ~305 dòng ✅. W3 đã có 4 tuần; W2 mới có 1 tuần. Đã chấm dự báo ở W3 12/12 |
+| **3. Tự động hóa** | Báo cáo tự xuất hiện đúng lịch 4 tuần liên tục | Đã có lịch, quyền, tự commit, thông báo. Đang đếm từ 05/12 |
+| **4. Mở rộng** | Dashboard tự cập nhật; báo cáo quý có chấm dự báo | Dashboard ✅, Notion ✅, W5 Q1/2027 ✅. Chấm dự báo quý: ở W5 Q2/2027 |
 
----
-
-## 8. Xử lý sự cố
-
-| Triệu chứng | Nguyên nhân thường gặp | Cách xử lý |
+### KPI
+| KPI | Mục tiêu | Hiện tại |
 |---|---|---|
-| Agent báo WebFetch `ENOTFOUND` / bị chặn | Host chưa có trong danh sách được phép của môi trường | Nhờ Claude thêm host vào môi trường (bạn duyệt trên thẻ hiện ra), hoặc sửa trong cài đặt môi trường cloud |
-| Agent dừng giữa chừng, lỗi 429 "5-hour limit" | Hết hạn mức gói vì chạy nhiều agent song song | Chờ hạn mức reset rồi chạy tiếp. Giảm số collector, dán sẵn số liệu, chạy lần lượt |
-| Số liệu sai năm (ví dụ tỷ giá 24.267 năm 2026) | Kết quả tìm kiếm trộn nhiều năm | Đã có quy tắc kiểm tra năm và biên hợp lý. Ưu tiên FRED CSV và trang gốc |
-| Không có số đóng cửa thứ Sáu | Chạy quá sớm, chỉ mục tìm kiếm chưa cập nhật | Chạy W3 chiều thứ Bảy hoặc muộn hơn |
-| "Permission denied by auto mode classifier" | Chế độ auto chặn thao tác có truy cập mạng | Cho phép thủ công khi được hỏi, hoặc thêm quy tắc quyền |
-| G2 không đạt | Có số ❌ trong số chính | Orchestrator gửi lại collector 1 vòng. Vẫn không được thì chuyển vào "Chưa xác minh được" |
-| Báo cáo thiếu so sánh kỳ trước | `history.csv` hoặc `reports/` trống ở phiên mới | Đảm bảo đã đẩy `data/` và `reports/` lên GitHub sau mỗi lần chạy |
+| Tỉ lệ ✅ số chính | ≥ 80% | W1 97–100% · W5 86% · W3 72% |
+| Số ❌ lọt vào báo cáo | 0 | 0 (❌ đều bị chặn ở G2) |
+| Thời gian W1 | ≤ 30 phút | 10–15 phút |
+| Thời gian W3 | ≤ 45 phút | ~30 phút + 1 vòng thu thập lại |
+| Dự báo kịch bản cơ sở đúng hướng | ≥ 60% | W3 12/12: 9/13 nhận định đúng, 1 đúng một phần, 1 sai một phần, 2 chưa đến hạn hoặc chưa chấm được |
+
+### Việc tiếp theo để W3 đạt 80%
+1. Lấy OMO theo phiên (bản tin tuần NHNN ra thứ Hai, nên W3 thứ Bảy luôn thiếu).
+2. Tìm nguồn Tier A cho DXY đóng cửa, FedWatch có ngày, giá settle dầu ICE/CME.
+3. Tính mọi % thay đổi bằng script từ mức giá; quy đổi giờ ET → GMT+7 bằng script.
 
 ---
 
-## 9. Phụ lục
+## 9. Xử lý sự cố
 
-### 9.1 Thuật ngữ
+| Triệu chứng | Nguyên nhân | Cách xử lý |
+|---|---|---|
+| Subagent báo WebFetch `ENOTFOUND` | WebFetch của subagent không đi qua proxy | Bình thường. Orchestrator lấy trang gốc bằng `curl` ở S2.0; collector dùng WebSearch |
+| 403 / chặn bot | Site chặn: sbv.gov.vn (WAF), bls.gov, opm.gov, cbo.gov, congress.gov | Dùng FRED (thay BLS), bản tin NHNN qua CafeF (thay sbv), báo chí 2 nguồn. Không gửi UA trình duyệt tới FRED |
+| Số liệu sai năm | Kết quả tìm kiếm trộn nhiều năm | Quy tắc kiểm tra năm và biên hợp lý; bài không ghi năm thì loại; ưu tiên script |
+| Giá trong phiên khác giá chốt (VCB, khối ngoại) | Lấy số giữa ngày | Ghi giờ lấy; tổng tuần chỉ dùng số API lấy ở T+1 |
+| Tỉ lệ ✅ thấp vì số thị trường trong phiên | Tin tức chỉ có số giữa phiên | Chấm theo 3 nhóm; W1 có bước T+1 |
+| G2 dưới 80% | Thiếu nguồn thứ hai độc lập | Thu thập lại 1 vòng; vẫn thiếu thì viết với G2-cảnh báo |
+| Lỗi 429 / hết hạn mức | Nhiều agent song song | Chờ reset; dán sẵn số liệu; bớt collector không cần |
+| "Permission denied" khi chạy tự động | Lệnh chưa có trong `settings.json` | Thêm quy tắc cho lệnh đó; đặt lệnh đúng dạng đã cho phép (ví dụ `python3 -I scripts/...`) |
+| Notion lỗi | Connector chưa bật hoặc mất kết nối | Vẫn hoàn tất GitHub và dashboard, ghi lỗi vào thông báo |
+| Báo cáo thiếu so sánh kỳ trước | Phiên mới chưa có `data/`, `reports/` | Luôn push sau mỗi lần chạy; đầu phiên `git pull` |
+
+---
+
+## 10. Phụ lục
+
+### 10.1 Thuật ngữ
 | Thuật ngữ | Nghĩa |
 |---|---|
-| Actual / Consensus / Previous / Revision | Số thực tế / dự báo đồng thuận / kỳ trước / số điều chỉnh của kỳ trước |
+| Actual / Consensus / Previous / Revision | Thực tế / dự báo đồng thuận / kỳ trước / số điều chỉnh |
 | Surprise | Actual − Consensus |
-| Data Card | Bảng chuẩn ghi một số liệu, có đủ các trường bắt buộc |
-| Tier A/B/C | Mức tin cậy của nguồn: chính thức / tổng hợp có uy tín / báo chí |
+| Data Card | Bảng chuẩn ghi một số liệu với đủ trường bắt buộc |
+| Tier A/B/C | Mức tin cậy nguồn: chính thức / tổng hợp uy tín / báo chí |
 | P1/P2/P3 | Mức ưu tiên thu thập |
-| Run | Một lần chạy workflow, lưu trong `runs/<ngày>_<W#>_<tên>/` |
+| T+0 / T+1 | Trong ngày sự kiện / sáng hôm sau |
+| Run | Một lần chạy, lưu trong `runs/<ngày>_<W#>_<tên>/` |
 
-### 9.2 Cấu trúc thư mục
+### 10.2 Cấu trúc thư mục
 ```
 macro-monitor/
-├── CLAUDE.md                 Quy tắc cứng, tự nạp vào mọi phiên
-├── WORKFLOW.md               Quy chuẩn S1–S7, G1–G4, lịch vận hành
-├── README.md                 Tổng quan và việc còn dở
-├── docs/HUONG-DAN.md         Tài liệu này
+├── CLAUDE.md            11 quy tắc cứng, tự nạp vào mọi phiên
+├── WORKFLOW.md          Quy chuẩn S1–S8, G1–G4, lịch vận hành
+├── README.md            Tổng quan và tiến độ
+├── docs/HUONG-DAN.md    Tài liệu này
 ├── .claude/
-│   ├── agents/               6 subagent
-│   └── skills/               5 workflow: flash, week-ahead, week-review, monthly-vn, outlook
-├── knowledge/                sources, indicators, collection-rules, transmission, report-template
-├── data/                     history.csv, policy_log.csv, watchlist.md
-├── reports/                  Báo cáo cuối cùng
-└── runs/                     File trung gian (không đưa lên repo)
+│   ├── agents/          6 subagent
+│   ├── skills/          flash, week-ahead, week-review, monthly-vn, outlook
+│   └── settings.json    Quyền chạy tự động
+├── scripts/             fetch_vn.py, fetch_ust.py, fetch_fred.sh, backfill_history.py, export_dashboard.py
+├── knowledge/           sources, indicators, collection-rules, transmission, report-template
+├── data/                history.csv, policy_log.csv, watchlist.md, keypoints.csv
+├── reports/             Báo cáo cuối cùng
+└── runs/                File trung gian (không đưa lên repo)
 ```
 
-### 9.3 Lịch vận hành mẫu (GMT+7)
-| Thời điểm | Việc |
-|---|---|
-| Thứ Hai 07:15 | `/week-ahead` |
-| Ngày làm việc đầu tháng 08:00 | `/flash PMI VN và PMI Trung Quốc` |
-| Khoảng ngày 6, 15:10 | `/monthly-vn` |
-| 30–60 phút sau CPI, NFP, PCE Mỹ (khoảng 20:30–21:30) | `/flash <sự kiện>` |
-| Sáng sau FOMC | `/flash FOMC` |
-| Thứ Bảy 14:10 | `/week-review` |
-| Đầu quý | `/outlook` |
+### 10.3 Lịch vận hành (GMT+7)
+| Thời điểm | Việc | Hình thức |
+|---|---|---|
+| Thứ Hai 07:21 | `/week-ahead` (W2) | Lịch tự động |
+| Thứ Bảy 14:08 | `/week-review` (W3) | Lịch tự động |
+| Ngày 6 hằng tháng 15:11 | `/monthly-vn` (W4). Tự dừng nếu Cục Thống kê chưa công bố | Lịch tự động |
+| Giờ công bố + 30–60 phút (CPI, NFP, PCE Mỹ ~20:30; FOMC ~02:00 → chạy sáng) | `/flash <sự kiện>` (W1) | Đặt lịch một lần cho từng sự kiện |
+| Sáng hôm sau W1, ~07:05 | Bước T+1 | Tự đặt ở S7 của W1 |
+| Đầu quý / sau FOMC có SEP | `/outlook` (W5) | Đặt lịch một lần |
+
+Repo công khai: không commit khóa API, token hay dữ liệu nhạy cảm; `runs/` luôn để ngoài repo.

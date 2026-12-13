@@ -1,6 +1,6 @@
 # Chuẩn Workflow – Theo dõi & Phân tích Kinh tế Vĩ mô
 
-Phiên bản 1.0 · Áp dụng cho: Việt Nam, Mỹ, quốc tế (TQ, Eurozone, OPEC, IMF)
+Phiên bản 2.0 · Cập nhật 13/12/2026 · Áp dụng cho: Việt Nam, Mỹ, quốc tế (TQ, Eurozone, Nhật, OPEC+, IMF). Hướng dẫn sử dụng: `docs/HUONG-DAN.md`
 
 ## 1. Mục tiêu đầu ra
 1. **Theo dõi:** cập nhật số liệu và động thái chính sách đúng, đủ, kịp thời, có nguồn.
@@ -48,12 +48,12 @@ Phiên bản 1.0 · Áp dụng cho: Việt Nam, Mỹ, quốc tế (TQ, Eurozone,
 | Mã | Tên | Kích hoạt | Agent dùng | Lệnh | Thời hạn |
 |---|---|---|---|---|---|
 | **W1** | Flash – báo cáo nhanh theo sự kiện | Sau công bố chỉ số quan trọng (CPI, NFP, PCE, GDP, FOMC, CPI VN, NHNN điều chỉnh) | 1–2 collector liên quan + market-monitor + fact-checker + analyst (chế độ ngắn) | `/flash <sự kiện>` | ≤ 2 giờ sau công bố |
-| **W2** | Week Ahead – lịch tuần tới | Chủ nhật 19:00 hoặc thứ Hai 07:00 (GMT+7) | global + vn collector (chế độ lịch), policy-tracker, analyst | `/week-ahead` | Trước phiên thứ Hai |
-| **W3** | Week Review – tổng kết tuần | Thứ Bảy 09:00 | cả 6 agent | `/week-review` | Cuối tuần |
-| **W4** | Monthly VN – vĩ mô VN tháng | Sau họp báo Cục Thống kê (≈ ngày 6) | vn-collector, policy-tracker, market-monitor, global (tóm tắt), fact-checker, analyst | `/monthly-vn` | ≤ 2 ngày sau công bố |
+| **W2** | Week Ahead – lịch tuần tới | Thứ Hai 07:21 (GMT+7, lịch tự động) | global + vn collector (chế độ lịch), policy-tracker, analyst | `/week-ahead` | Trước phiên thứ Hai |
+| **W3** | Week Review – tổng kết tuần | Thứ Bảy 14:08 (lịch tự động) | cả 6 agent | `/week-review` | Cuối tuần |
+| **W4** | Monthly VN – vĩ mô VN tháng | Ngày 6, 15:11 (lịch tự động; tự dừng nếu Cục Thống kê chưa công bố) | vn-collector, policy-tracker, market-monitor, global (tóm tắt), fact-checker, analyst | `/monthly-vn` | ≤ 2 ngày sau công bố |
 | **W5** | Outlook – triển vọng quý | Đầu quý / sau GDP quý VN, sau FOMC có SEP | cả 6 agent, chế độ sâu | `/outlook` | 1 lần/quý |
 
-## 4. Các bước chuẩn của mọi workflow (S1 → S7)
+## 4. Các bước chuẩn của mọi workflow (S1 → S8)
 
 | Bước | Ai làm | Việc | File đầu ra | Cổng |
 |---|---|---|---|---|
@@ -64,8 +64,8 @@ Phiên bản 1.0 · Áp dụng cho: Việt Nam, Mỹ, quốc tế (TQ, Eurozone,
 | S3 Verify | fact-checker | Đối chiếu nguồn A hoặc ≥ 2 nguồn; gắn nhãn ✅ / ⚠️ / ❌ | `03_verification.md` | G2 |
 | S4 Analyze | macro-analyst | Xu hướng → tương quan → lan truyền → kịch bản → hàm ý | `04_analysis.md` | G3 |
 | S5 Write | Orchestrator | Viết theo knowledge/report-template.md | `report.md` | G4 |
-| S6 Archive | Orchestrator | Ghi số liệu ✅ vào data/history.csv; copy report sang reports/ | | |
-| S7 Follow-up | Orchestrator | Ghi sự kiện cần theo dõi tiếp vào data/watchlist.md; commit + push; gửi file báo cáo; **thông báo đẩy** (CLAUDE.md quy tắc 9) | | |
+| S6 Archive | Orchestrator | Ghi số liệu ✅ vào data/history.csv, thay đổi chính sách vào data/policy_log.csv; báo cáo lưu ở reports/ | | |
+| S7 Follow-up | Orchestrator | Cập nhật data/watchlist.md; thêm data/keypoints.csv, chạy `export_dashboard.py` và cập nhật dashboard (quy tắc 10); tạo trang Notion (quy tắc 11); commit + push không kèm `runs/`; gửi file báo cáo; **thông báo đẩy** (quy tắc 9); W1: đặt lịch T+1 | | |
 | S8 T+1 (chỉ W1) | Orchestrator | Sáng hôm sau ~07:05 GMT+7 (lịch `send_later` tạo ở S7): chạy lại `fetch_ust.py`, `fetch_fred.sh`, `fetch_vn.py`; điền các ô N/A/⚠️ của phần phản ứng thị trường bằng số Tier A; thêm mục "Cập nhật T+1" vào báo cáo; chấm lại tỉ lệ ✅; cập nhật `Tỉ lệ số xác nhận` trên Notion; commit + push | Báo cáo đã cập nhật | |
 
 Thư mục mỗi lần chạy: `runs/YYYY-MM-DD_W#_<slug>/`
@@ -96,23 +96,22 @@ Thư mục mỗi lần chạy: `runs/YYYY-MM-DD_W#_<slug>/`
 - `data/watchlist.md` – các sự kiện/giả thuyết cần theo dõi; đầu mỗi workflow phải đọc file này.
 - `reports/` – báo cáo cuối cùng, đặt tên `YYYY-MM-DD_W#_<slug>.md`.
 
-## 8. Lịch vận hành mẫu (GMT+7)
+## 8. Lịch vận hành (GMT+7)
 
-| Thời điểm | Việc |
-|---|---|
-| Thứ Hai 07:00 | W2 Week Ahead |
-| Ngày làm việc 1 của tháng, 08:00 | W1 PMI VN + China PMI |
-| ≈ Ngày 6, 15:00 | W4 Monthly VN |
-| Tối ngày CPI Mỹ (≈ 20:30–21:30 tùy giờ mùa hè/đông) | W1 Flash CPI |
-| Tối thứ Sáu đầu tháng | W1 Flash NFP |
-| Sáng sau FOMC (02:00–03:00 GMT+7) | W1 Flash FOMC |
-| Thứ Bảy 14:00 (hoặc thứ Hai 10:00) | W3 Week Review – chạy muộn để công cụ tìm kiếm kịp lập chỉ mục số đóng cửa thứ Sáu |
-| Đầu quý | W5 Outlook |
+| Thời điểm | Việc | Hình thức |
+|---|---|---|
+| Thứ Hai 07:21 | W2 Week Ahead | Lịch tự động |
+| Thứ Bảy 14:08 | W3 Week Review (chạy chiều để có số đóng cửa thứ Sáu) | Lịch tự động |
+| Ngày 6, 15:11 | W4 Monthly VN | Lịch tự động |
+| Giờ công bố + 30–60 phút (CPI/NFP/PCE Mỹ ≈ 20:30; FOMC ≈ 02:00 → chạy sáng) | W1 Flash | Đặt lịch một lần cho từng sự kiện |
+| Sáng hôm sau W1, ~07:05 | S8 T+1 | Tự đặt ở S7 |
+| Đầu quý / sau FOMC có SEP | W5 Outlook | Đặt lịch một lần |
 
 ## 9. Điều kiện vận hành
-- **Mạng:** môi trường phải cho phép WebFetch tới nguồn chính thức (`knowledge/sources.md`); thiếu thì agent chỉ có tóm tắt tìm kiếm → phần lớn số liệu chỉ đạt ⚠️.
-- **Hạn mức:** 4 collector song song tiêu tốn nhiều hạn mức gói; ngân sách 25 lượt/collector, 60 lượt cho fact-checker.
-- **Model:** collector & fact-checker dùng Sonnet; analyst dùng Opus.
+- **Mạng:** môi trường Default không giới hạn mạng. WebFetch của subagent không hoạt động (`ENOTFOUND`), nên trang gốc do orchestrator lấy bằng `curl`/script ở S2.0; collector dùng WebSearch. Site chặn bot: sbv.gov.vn, bls.gov, opm.gov, cbo.gov, congress.gov.
+- **Quyền:** `.claude/settings.json` cho phép 5 script, `pdftotext`, `git pull/add/commit/push origin main`.
+- **Hạn mức:** ngân sách 25 lượt/collector, ~60 lượt cho fact-checker.
+- **Model:** collector và fact-checker dùng Sonnet; analyst dùng Opus.
 
 ## 10. Cải tiến liên tục
-Mỗi báo cáo cuối có mục "Bài học" (1–3 dòng): nguồn nào hỏng, consensus nào khó tìm, nhận định kỳ trước đúng/sai. Hằng tháng rà lại và cập nhật knowledge/sources.md, indicators.md.
+Mỗi báo cáo cuối có mục "Bài học" (3–5 dòng): nguồn nào hỏng, consensus nào khó tìm, nhận định kỳ trước đúng/sai. Hằng tháng rà lại và cập nhật knowledge/sources.md, indicators.md.
