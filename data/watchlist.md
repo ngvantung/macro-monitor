@@ -44,7 +44,7 @@
 | Tháng 1/2027 (ngày N/A, cần xác minh lịch Fed) | FOMC tháng 1/2027 | FedWatch > 50% tăng tiếp → căng thẳng (VCB > 26.450); dot thay đổi cách công bố | W1 | 2026-12-10_W1 |
 | ~~10/12/2026 20:30~~ ĐÃ XẢY RA | CPI Mỹ T11 | Kết quả: headline −0,08% MoM / 3,7% YoY, core +0,24% / 2,9% → cơ sở (không kích hoạt) | W1 | 2026-12-10_W1_cpi |
 | CPI Mỹ T12 (ngày N/A) | CPI Mỹ T12 | Core ≥ 0,3% và shelter ≥ 0,4%, hoặc UST 2Y > 4,95% → Fed tăng tiếp T1/2027 thành cơ sở | W1 | 2026-12-10_W1_cpi |
-| ~~12/12/2026 12:01 (GMT+7)~~ Thượng viện thông qua | Hạn chót ngân sách liên bang Mỹ | Thượng viện thông qua CR 82–14 trước hạn (đến 19/03/2027); **chữ ký chưa xác nhận** → kiểm tra whitehouse.gov ở T+1. Nếu có lapse > 14 ngày → BLS ngừng công bố | W1 | 2026-12-12_W3 |
+| ~~12/12/2026 12:01 (GMT+7)~~ Thượng viện thông qua | Hạn chót ngân sách liên bang Mỹ | Thượng viện thông qua CR 82–14 trước hạn (đến 19/03/2027); **đã ký H.R. 1520 ngày 12/12 ✅ (whitehouse.gov)**. Nếu có lapse > 14 ngày → BLS ngừng công bố | W1 | 2026-12-12_W3 |
 | 19/03/2027 | Hết hạn CR mới | Sát FOMC 18/03 → rủi ro dữ liệu BLS | W5 | 2026-12-12_W3 |
 | 09/12/2026 08:30 ⚠️ | CPI/PPI Trung Quốc T11 | PPI ≥ 6% → kênh chi phí đầu vào cho VN lên "mạnh" | W1 | 2026-12-08_W1 |
 | ~06/01/2027 | XK điện tử VN T12 vs XK TQ | Cả hai chậm lại → chu kỳ AI qua đỉnh, trùng thời điểm chốt Mục 301 | W4 | 2026-12-08_W1 |
@@ -69,3 +69,4 @@
 | Tháng 3 ⚠️ | Đợt FTSE | Khối ngoại mua ròng quanh ngày hiệu lực → hỗ trợ VN-Index > 1.700 | 2026-12-11_W5 |
 | 31/03 ⚠️ | Thuế TTĐB xăng 0% | Không gia hạn → CPI T4 cộng thêm (độ lớn N/A); ghi vào W5 Q2 | 2026-12-11_W5 |
 | — | **Cập nhật 12/12/2026 (W3 07–11/12)** | Kích hoạt: dot 2027 (ở biên); Brent < 85 có điều kiện (84,77 ⚠️, 1 phiên); FedWatch > 50% là kích hoạt giả (VCB cao nhất 26.250). Không kích hoạt: 2Y 4,74–4,83; VCB 26.140–26.250; claims 193K; PPI TQ 5,3%; khối ngoại ~−2.327 tỷ. Không chấm được: OMO 2 tuần, DXY > 105,5, ngân sách. 1–4 tuần: 55/25/20; Q1 giữ 55/27/18 | 2026-12-12_W3 |
+| — | **Cập nhật 14/12/2026 (W2 14–20/12)** | PPI 15/12 20:30 (core ≥ 0,4% → căng thẳng); Retail Sales 16/12 20:30 (> +0,7% diều hâu / < 0 dịu); ECB/BoE 17/12; xăng dầu 17/12; BoJ 18/12 (báo hiệu tăng tiếp → risk-off, khối ngoại > 3.000 tỷ). UST 2Y > 4,83 hoặc VCB > 26.450 → căng thẳng tuần | W1 | 2026-12-14_W2 |
