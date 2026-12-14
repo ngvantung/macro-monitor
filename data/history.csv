@@ -65,8 +65,8 @@ release_date,country,indicator,period,unit,actual,consensus,previous,revised_pre
 2026-12-04,VN,SBV central rate,2026-12-03,VND/USD,25700,,25682,,,cafef.vn 04/12/2026,C,✅,2026-12-05_W3
 2026-12-04,VN,Vietcombank USD sell,close 2026-12-03,VND/USD,26490,,26020,,,cafef.vn 04/12/2026,C,✅,2026-12-05_W3
 2026-12-04,VN,Interbank USD/VND (VIRA),2026-12-02,VND/USD,26177,,25958,,,cafef.vn 04/12/2026,C,✅,2026-12-05_W3
-2026-12-04,VN,VN-Index close,2026-12-04,points,1659.55,,1654,,,cafef.vn 04/12/2026,C,✅,2026-12-05_W3
-2026-12-03,VN,VN-Index close,2026-12-03,points,1650,,1670,,,cafef.vn 03/12/2026,C,✅,2026-12-05_W3
+2026-12-04,VN,VN-Index close,2026-12-04,points,1659.55,,1649.74,,,cafef.vn 04/12/2026,C,✅,2026-12-05_W3;corrected_2026-12-14_update
+2026-12-03,VN,VN-Index close,2026-12-03,points,1649.74,,1670,,,cafef.vn 03/12/2026,B,✅,2026-12-05_W3;corrected_2026-12-14_update
 2026-11-20,VN,Public investment disbursement,to 2026-11-19,% of plan,77.3,,75.3,,,press (2 sources),B,✅,2026-12-05_W3
 2026-12-06,VN,CPI,2026-11,%MoM,-1.41,,0.20,,,https://www.nso.gov.vn/wp-content/uploads/2026/12/Thang-11.2026_VN-final-1.pdf,A,✅,2026-12-06_W4
 2026-12-06,VN,CPI,2026-11,%YoY,3.14,,5.09,,,https://www.nso.gov.vn/wp-content/uploads/2026/12/Thang-11.2026_VN-final-1.pdf,A,✅,2026-12-06_W4
@@ -304,3 +304,54 @@ backfill,VN,VN-Index close,2026-11-20,points,1688.79,,1734.93,,,CafeF API PriceH
 2026-12-12,US,UST 10Y yield,2026-12-10,%,4.93,,4.92,,,https://fred.stlouisfed.org/series/DGS10,A,✅,2026-12-12_W3
 2026-12-12,GLB,Brent spot,2026-12-08,USD/bbl,101.36,,95.19,,,https://fred.stlouisfed.org/series/DCOILBRENTEU,A,✅,2026-12-12_W3
 2026-12-12,VN,SBV central rate,2026-12-10,VND/USD,25692,,25694,,,thitruongtaichinhtiente.vn 10/12/2026,B,⚠️,2026-12-12_W3
+2026-12-01,VN,Vietcombank USD sell,2026-12-01,VND/USD,26170,,,,,https://www.vietcombank.com.vn/api/exchangerates,A,✅,2026-12-14_update
+2026-12-02,VN,Vietcombank USD sell,2026-12-02,VND/USD,26370,,26170,,,https://www.vietcombank.com.vn/api/exchangerates,A,✅,2026-12-14_update
+2026-12-01,VN,VN-Index close,2026-12-01,points,1676.07,,,,,CafeF API PriceHistory,B,✅,2026-12-14_update
+2026-12-02,VN,VN-Index close,2026-12-02,points,1669.74,,1676.07,,,CafeF API PriceHistory,B,✅,2026-12-14_update
+2026-12-01,VN,Foreign net buy HoSE,2026-12-01,bn VND,-247.4,,,,,CafeF API,B,✅,2026-12-14_update
+2026-12-02,VN,Foreign net buy HoSE,2026-12-02,bn VND,-1510.6,,-247.4,,,CafeF API,B,✅,2026-12-14_update
+2026-12-03,VN,Foreign net buy HoSE,2026-12-03,bn VND,-973.7,,-1510.6,,,CafeF API,B,✅,2026-12-14_update
+2026-12-04,VN,Foreign net buy HoSE,2026-12-04,bn VND,164.8,,-973.7,,,CafeF API,B,✅,2026-12-14_update
+2026-12-07,VN,Foreign net buy HoSE,2026-12-07,bn VND,51.0,,164.8,,,CafeF API,B,✅,2026-12-14_update
+2026-12-08,VN,Foreign net buy HoSE,2026-12-08,bn VND,-1990.1,,51.0,,,CafeF API,B,✅,2026-12-14_update
+2026-12-09,VN,Foreign net buy HoSE,2026-12-09,bn VND,406.2,,-1990.1,,,CafeF API,B,✅,2026-12-14_update
+2026-12-10,VN,Foreign net buy HoSE,2026-12-10,bn VND,-60.1,,406.2,,,CafeF API,B,✅,2026-12-14_update
+2026-12-01,US,UST 2Y yield (Treasury),2026-12-01,%,4.84,,,,,https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve,A,✅,2026-12-14_update
+2026-12-02,US,UST 2Y yield (Treasury),2026-12-02,%,4.86,,4.84,,,https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve,A,✅,2026-12-14_update
+2026-12-03,US,UST 2Y yield (Treasury),2026-12-03,%,4.86,,4.86,,,https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve,A,✅,2026-12-14_update
+2026-12-04,US,UST 2Y yield (Treasury),2026-12-04,%,4.79,,4.86,,,https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve,A,✅,2026-12-14_update
+2026-12-07,US,UST 2Y yield (Treasury),2026-12-07,%,4.79,,4.79,,,https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve,A,✅,2026-12-14_update
+2026-12-08,US,UST 2Y yield (Treasury),2026-12-08,%,4.83,,4.79,,,https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve,A,✅,2026-12-14_update
+2026-12-01,US,UST 10Y yield (Treasury),2026-12-01,%,5.06,,,,,https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve,A,✅,2026-12-14_update
+2026-12-02,US,UST 10Y yield (Treasury),2026-12-02,%,5.07,,5.06,,,https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve,A,✅,2026-12-14_update
+2026-12-03,US,UST 10Y yield (Treasury),2026-12-03,%,5.08,,5.07,,,https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve,A,✅,2026-12-14_update
+2026-12-04,US,UST 10Y yield (Treasury),2026-12-04,%,5.01,,5.08,,,https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve,A,✅,2026-12-14_update
+2026-12-07,US,UST 10Y yield (Treasury),2026-12-07,%,5.01,,5.01,,,https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve,A,✅,2026-12-14_update
+2026-12-08,US,UST 10Y yield (Treasury),2026-12-08,%,5.01,,5.01,,,https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve,A,✅,2026-12-14_update
+2026-12-01,US,S&P 500,2026-12-01,points,7404.20,,,,,https://fred.stlouisfed.org/series/SP500,A,✅,2026-12-14_update
+2026-12-02,US,S&P 500,2026-12-02,points,7401.26,,7404.20,,,https://fred.stlouisfed.org/series/SP500,A,✅,2026-12-14_update
+2026-12-03,US,S&P 500,2026-12-03,points,7405.98,,7401.26,,,https://fred.stlouisfed.org/series/SP500,A,✅,2026-12-14_update
+2026-12-04,US,S&P 500,2026-12-04,points,7297.07,,7405.98,,,https://fred.stlouisfed.org/series/SP500,A,✅,2026-12-14_update
+2026-12-07,US,S&P 500,2026-12-07,points,7222.54,,7297.07,,,https://fred.stlouisfed.org/series/SP500,A,✅,2026-12-14_update
+2026-12-08,US,S&P 500,2026-12-08,points,7257.08,,7222.54,,,https://fred.stlouisfed.org/series/SP500,A,✅,2026-12-14_update
+2026-12-02,GLB,Brent spot,2026-12-02,USD/bbl,101.81,,98.28,,,https://fred.stlouisfed.org/series/DCOILBRENTEU,A,✅,2026-12-14_update
+2026-12-03,GLB,Brent spot,2026-12-03,USD/bbl,99.52,,101.81,,,https://fred.stlouisfed.org/series/DCOILBRENTEU,A,✅,2026-12-14_update
+2026-12-04,GLB,Brent spot,2026-12-04,USD/bbl,96.89,,99.52,,,https://fred.stlouisfed.org/series/DCOILBRENTEU,A,✅,2026-12-14_update
+2026-12-07,GLB,Brent spot,2026-12-07,USD/bbl,95.19,,96.89,,,https://fred.stlouisfed.org/series/DCOILBRENTEU,A,✅,2026-12-14_update
+2026-12-01,GLB,WTI spot,2026-12-01,USD/bbl,86.72,,,,,https://fred.stlouisfed.org/series/DCOILWTICO,A,✅,2026-12-14_update
+2026-12-02,GLB,WTI spot,2026-12-02,USD/bbl,87.39,,86.72,,,https://fred.stlouisfed.org/series/DCOILWTICO,A,✅,2026-12-14_update
+2026-12-03,GLB,WTI spot,2026-12-03,USD/bbl,84.71,,87.39,,,https://fred.stlouisfed.org/series/DCOILWTICO,A,✅,2026-12-14_update
+2026-12-04,GLB,WTI spot,2026-12-04,USD/bbl,85.15,,84.71,,,https://fred.stlouisfed.org/series/DCOILWTICO,A,✅,2026-12-14_update
+2026-12-07,GLB,WTI spot,2026-12-07,USD/bbl,83.58,,85.15,,,https://fred.stlouisfed.org/series/DCOILWTICO,A,✅,2026-12-14_update
+2026-12-08,GLB,WTI spot,2026-12-08,USD/bbl,84.21,,83.58,,,https://fred.stlouisfed.org/series/DCOILWTICO,A,✅,2026-12-14_update
+2026-12-01,US,Broad USD index (DTWEXBGS),2026-12-01,index,124.3031,,,,,https://fred.stlouisfed.org/series/DTWEXBGS,A,✅,2026-12-14_update
+2026-12-02,US,Broad USD index (DTWEXBGS),2026-12-02,index,124.4114,,124.3031,,,https://fred.stlouisfed.org/series/DTWEXBGS,A,✅,2026-12-14_update
+2026-12-03,US,Broad USD index (DTWEXBGS),2026-12-03,index,124.6154,,124.4114,,,https://fred.stlouisfed.org/series/DTWEXBGS,A,✅,2026-12-14_update
+2026-12-04,US,Broad USD index (DTWEXBGS),2026-12-04,index,124.5892,,124.6154,,,https://fred.stlouisfed.org/series/DTWEXBGS,A,✅,2026-12-14_update
+2026-12-01,US,10Y breakeven (T10YIE),2026-12-01,%,2.18,,,,,https://fred.stlouisfed.org/series/T10YIE,A,✅,2026-12-14_update
+2026-12-02,US,10Y breakeven (T10YIE),2026-12-02,%,2.16,,2.18,,,https://fred.stlouisfed.org/series/T10YIE,A,✅,2026-12-14_update
+2026-12-03,US,10Y breakeven (T10YIE),2026-12-03,%,2.13,,2.16,,,https://fred.stlouisfed.org/series/T10YIE,A,✅,2026-12-14_update
+2026-12-04,US,10Y breakeven (T10YIE),2026-12-04,%,2.11,,2.13,,,https://fred.stlouisfed.org/series/T10YIE,A,✅,2026-12-14_update
+2026-12-07,US,10Y breakeven (T10YIE),2026-12-07,%,2.12,,2.11,,,https://fred.stlouisfed.org/series/T10YIE,A,✅,2026-12-14_update
+2026-12-08,US,10Y breakeven (T10YIE),2026-12-08,%,2.13,,2.12,,,https://fred.stlouisfed.org/series/T10YIE,A,✅,2026-12-14_update
+2026-12-10,US,10Y breakeven (T10YIE),2026-12-10,%,2.13,,2.11,,,https://fred.stlouisfed.org/series/T10YIE,A,✅,2026-12-14_update
