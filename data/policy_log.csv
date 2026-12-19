@@ -17,3 +17,7 @@ date,authority,instrument,old_value,new_value,change,note,source_url,run_id
 2026-12-04,SBV,OMO week 30/11-04/12,+120228.54 bn (23-27/11),won 69085.80 / matured 80277.23 → net ≈ -11191 bn,net drain,rate 4.5%; no T-bills; outstanding 192161.56 bn,Thời báo Ngân hàng via cafef 07/12/2026,2026-12-08_S1
 2026-12-09,Fed,Fed funds target range,3.75-4.00%,4.00-4.25%,+25bp,"vote 12-0; dot 2027 median 4.6 (Sep 4.1), longer run 3.4",https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm,2026-12-10_W1_fomc-12-2026
 2026-12-12,US Congress/President,Continuing resolution H.R. 1520,funding to 2026-12-12,funding to 2027-03-19,signed,"full-year approps for leg. branch, MilCon-VA",https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-1520-signed-into-law/,2026-12-14_W2
+2026-12-17,ECB,Deposit facility rate,2.50,2.75,+25bp,hiệu lực 23/12,https://www.ecb.europa.eu/,2026-12-19_W3
+2026-12-17,BoE,Bank Rate,4.00,4.00,giữ,phiếu 5–4,https://www.bankofengland.co.uk/,2026-12-19_W3
+2026-12-18,BoJ,Uncollateralized overnight call rate,N/A,~1.50,tăng,"phiếu 7–2, hiệu lực 21/12",https://www.boj.or.jp/,2026-12-19_W3
+2026-12-16,SBV,FX swap USD/VND,,1 tỷ USD 63 ngày,bơm ~24.465 tỷ,Tier B ⚠️,https://thoibaotaichinhvietnam.vn/,2026-12-19_W3

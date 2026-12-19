@@ -355,3 +355,17 @@ backfill,VN,VN-Index close,2026-11-20,points,1688.79,,1734.93,,,CafeF API PriceH
 2026-12-07,US,10Y breakeven (T10YIE),2026-12-07,%,2.12,,2.11,,,https://fred.stlouisfed.org/series/T10YIE,A,✅,2026-12-14_update
 2026-12-08,US,10Y breakeven (T10YIE),2026-12-08,%,2.13,,2.12,,,https://fred.stlouisfed.org/series/T10YIE,A,✅,2026-12-14_update
 2026-12-10,US,10Y breakeven (T10YIE),2026-12-10,%,2.13,,2.11,,,https://fred.stlouisfed.org/series/T10YIE,A,✅,2026-12-14_update
+2026-12-15,US,PPI final demand,2026-11,%MoM SA,-0.1,,,0.1,,https://www.bls.gov/news.release/ppi.htm,A-via-search,✅,2026-12-19_W3
+2026-12-15,US,PPI ex food energy trade,2026-11,%MoM SA,0.4,,,,,https://www.bls.gov/news.release/ppi.htm,A,✅,2026-12-19_W3
+2026-12-16,US,Retail sales,2026-11,%MoM SA,0.0,,,,,https://www.census.gov/retail/,B,✅,2026-12-19_W3
+2026-12-16,US,Industrial production,2026-11,%MoM SA,-0.1,,-0.4,,,https://www.federalreserve.gov/releases/g17/20261216/,A,✅,2026-12-19_W3
+2026-12-16,US,Capacity utilization,2026-11,%,76.7,,,,,https://www.federalreserve.gov/releases/g17/20261216/,A,✅,2026-12-19_W3
+2026-12-17,EA,ECB deposit facility rate,2026-12,%,2.75,,2.50,,,https://www.ecb.europa.eu/,B,✅,2026-12-19_W3
+2026-12-17,UK,BoE Bank Rate,2026-12,%,4.00,,4.00,,,https://www.bankofengland.co.uk/,B,✅,2026-12-19_W3
+2026-12-18,JP,BoJ policy rate,2026-12,%,1.50,,,,,https://www.boj.or.jp/en/mopo/mpmdeci/,A,✅,2026-12-19_W3
+2026-12-18,US,UST 2Y,2026-12-18,%,4.81,,4.74,,,https://home.treasury.gov/,A,✅,2026-12-19_W3
+2026-12-18,US,UST 10Y,2026-12-18,%,4.98,,4.88,,,https://home.treasury.gov/,A,✅,2026-12-19_W3
+2026-12-18,US,S&P 500,2026-12-18,index,7301.33,,,,,press,B,✅,2026-12-19_W3
+2026-12-18,VN,VN-Index,2026-12-18,index,1643.33,,1662.02,,,https://cafef.vn/,A,✅,2026-12-19_W3
+2026-12-18,VN,USD/VND VCB sell,2026-12-18,VND,26250,,,,,https://www.vietcombank.com.vn/,A,✅,2026-12-19_W3
+2026-12-18,VN,USD/VND central rate,2026-12-18,VND,25725,,25717,,,https://cafef.vn/,B,✅,2026-12-19_W3
