@@ -26,7 +26,7 @@
 | Giả thuyết (chấm sau 31/12) | Cơ sở 50%: Fed +25 bp; TT 25.650–25.780; VCB 25.950–26.150; UST 10Y 4,75–5,05%; VN-Index 1.600–1.720; CPI VN T11 4,8–5,1% | Chấm điểm ở W3 cuối tháng 12 | W3 | 2026-11-29_W3 |
 | — | **Cập nhật 05/12/2026 (W3 30/11–04/12)** | Đã kích hoạt: VCB > 26.200 (26.490 ngày 03/12); UST 10Y > 5,05% (5,08%); NFP < 50K (−6K, nhưng không dịu). Không kích hoạt: Brent > 100 (đỉnh 99,91), khối ngoại > 3.000 tỷ/tuần | — | 2026-12-05_W3 |
 | Hằng ngày | TT / VCB / liên NH | VCB > 26.700 hoặc TT > 25.850 → căng thẳng; VCB < 26.200 trong 5 phiên → dịu | W1 | 2026-12-05_W3 |
-| Hằng tuần | OMO, tín phiếu, qua đêm | Tín phiếu trở lại, OMO hút ròng 2 tuần, hoặc qua đêm > 7% → NHNN đổi ưu tiên sang tỷ giá | W3 | 2026-12-05_W3 |
+| Hằng tuần | OMO, tín phiếu, qua đêm | Tín phiếu trở lại, OMO hút ròng 2 tuần **kèm qua đêm > 4% hoặc không có hoán đổi bù** (sửa 20/12), hoặc qua đêm > 7% → NHNN đổi ưu tiên sang tỷ giá | W3 | 2026-12-05_W3 |
 | Hằng phiên | Brent futures (ghi rõ giao ngay hay futures) | > 100 trong 3 phiên → căng thẳng | W1 | 2026-12-05_W3 |
 | 10/12/2026 | FOMC + SEP; CPI Mỹ T11 | 50 bp hoặc median 2027 thêm ≥ 2 lần tăng, hoặc core ≥ 0,4% → căng thẳng; báo hiệu dừng / core ≤ 0,2% → dịu | W1 | 2026-12-05_W3 |
 | 17–18/12/2026 | ECB; BoJ (1,25→1,50 ⚠️) | BoJ tăng diều hâu → nguy cơ rút carry trade | W1 | 2026-12-05_W3 |
@@ -52,8 +52,8 @@
 ## Ngưỡng kịch bản Q1/2027 (W5 11/12/2026 – cơ sở/căng thẳng/dịu 55/27/18)
 | Ngày | Sự kiện | Ngưỡng → kịch bản | Nguồn |
 |---|---|---|---|
-| Hằng ngày | VCB / TT | VCB > 26.700 (3 phiên) hoặc TT > 25.900 → **căng thẳng**; VCB ≥ 26.900 → chờ NHNN bán USD hoặc phát hành tín phiếu; VCB < 26.100 (5 phiên) → **dịu** | 2026-12-11_W5 |
-| Hằng tuần | OMO, tín phiếu, lãi suất qua đêm | Tín phiếu trở lại, hoặc OMO hút ròng 2 tuần, hoặc qua đêm > 7% (ngoài tuần trước Tết) → **căng thẳng** (NHNN thắt) | 2026-12-11_W5 |
+| Hằng ngày | VCB / TT | VCB > 26.700 (3 phiên) hoặc TT > 25.900 → **căng thẳng** (TT > 25.800 = cảnh báo sớm, thêm 20/12); DXY > 107 → cộng điểm căng thẳng (thêm 20/12); VCB ≥ 26.900 → chờ NHNN bán USD hoặc phát hành tín phiếu; VCB < 26.100 (5 phiên) → **dịu** | 2026-12-11_W5 |
+| Hằng tuần | OMO, tín phiếu, lãi suất qua đêm | Tín phiếu trở lại, hoặc OMO hút ròng 2 tuần kèm qua đêm > 4%/không có hoán đổi bù (sửa 20/12), hoặc qua đêm > 7% (ngoài tuần trước Tết) → **căng thẳng** (NHNN thắt) | 2026-12-11_W5 |
 | Hằng phiên | UST 2Y (Treasury) | > 4,95% (2 phiên) → **căng thẳng**; < 4,55% → **dịu** | 2026-12-11_W5 |
 | Hằng phiên | Brent futures (ghi rõ loại giá) | Futures > 100 (3 phiên) → **căng thẳng**; < 85 **trong 3 phiên** → **dịu** (sửa 12/12: 84,77 ⚠️ ngày 11/12 mới là 1 phiên). Giao ngay FRED chỉ dùng để tham chiếu. | 2026-12-11_W5 · sửa 2026-12-12_W3 |
 | 17–18/12/2026 | BoJ | Tăng lên 1,50% kèm định hướng tăng tiếp trước tháng 3 → cộng 2 điểm % xác suất căng thẳng | 2026-12-11_W5 |
@@ -71,3 +71,4 @@
 | — | **Cập nhật 12/12/2026 (W3 07–11/12)** | Kích hoạt: dot 2027 (ở biên); Brent < 85 có điều kiện (84,77 ⚠️, 1 phiên); FedWatch > 50% là kích hoạt giả (VCB cao nhất 26.250). Không kích hoạt: 2Y 4,74–4,83; VCB 26.140–26.250; claims 193K; PPI TQ 5,3%; khối ngoại ~−2.327 tỷ. Không chấm được: OMO 2 tuần, DXY > 105,5, ngân sách. 1–4 tuần: 55/25/20; Q1 giữ 55/27/18 | 2026-12-12_W3 |
 | — | **Cập nhật 14/12/2026 (W2 14–20/12)** | PPI 15/12 20:30 (core ≥ 0,4% → căng thẳng); Retail Sales 16/12 20:30 (> +0,7% diều hâu / < 0 dịu); ECB/BoE 17/12; xăng dầu 17/12; BoJ 18/12 (báo hiệu tăng tiếp → risk-off, khối ngoại > 3.000 tỷ). UST 2Y > 4,83 hoặc VCB > 26.450 → căng thẳng tuần | W1 | 2026-12-14_W2 |
 | — | **Cập nhật 19/12/2026 (W3 14–18/12)** | Kích hoạt: OMO hút ròng 3 tuần ⚠️ (kỹ thuật, có hoán đổi bù), DXY đỉnh 106,35 ⚠️. Chưa: 2Y>4,83 (max 4,81), VCB>26.450 (max 26.290). Đề xuất: OMO chỉ tính căng thẳng khi qua đêm >4%; thêm tỷ giá TT >25.800; 2Y tuần → 4,90; DXY >107. Kịch bản 1–4 tuần 55/28/17 | W2 | 2026-12-19_W3 |
+| — | **Sửa 20/12/2026 (sau W3 19/12)** | Áp dụng 4 đề xuất: OMO hút ròng chỉ tính khi qua đêm > 4% hoặc không hoán đổi bù; TT > 25.800 cảnh báo sớm; ngưỡng 2Y tuần 4,83 → **4,90**; DXY > 107 vào kịch bản căng thẳng. **Đính chính:** Brent < 85 trong 3 phiên ĐÃ kích hoạt theo EIA (Tier A): 84,37 (11/12), 84,28 (14/12), 83,33 (15/12); W3 19/12 ghi "không kích hoạt" là sai do thiếu số; giá đã bật lên ~90 ⚠️ sau đó | — | 2026-12-20_fix |

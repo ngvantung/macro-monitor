@@ -70,7 +70,7 @@ Macro Monitor là một **hệ thống nghiên cứu vĩ mô chạy bằng Claud
 NGƯỜI DÙNG ── /lệnh, hỏi tự do ──┐        LỊCH TỰ ĐỘNG ── W2/W3/W4, W1, T+1 ──┐
                                  ▼                                             ▼
         ┌──────────────── ORCHESTRATOR (skill W1–W5) + CLAUDE.md ─────────────────┐
-        │ S2.0 scripts: fetch_vn · fetch_ust · fetch_fred (curl, Tier A)           │
+        │ S2.0 scripts: fetch_vn · fetch_ust · fetch_alt · fetch_fred (Tier A)           │
         │ S2  vn-data │ global-data │ policy-tracker │ market-monitor  (song song) │
         │ S3  fact-checker ── G2      S4 macro-analyst ── G3      S5 báo cáo ── G4  │
         │ knowledge/ (tri thức) · data/ (bộ nhớ) · runs/ (nháp, không commit)       │
@@ -125,6 +125,7 @@ Lưu ý môi trường: **WebFetch của subagent không hoạt động** (lỗi
 | Script | Lấy gì | Tier | Dùng ở |
 |---|---|---|---|
 | `fetch_vn.py <run> <từ> <đến>` | Vietcombank API (USD), CafeF API (VN-Index, khối ngoại), bản tin tuần NHNN (OMO, tín phiếu, liên NH, tỷ giá trung tâm) | A/B | S2.0, T+1 |
+| `fetch_alt.py <out> [số phiên]` | Nguồn dự phòng khi FRED/BLS trả 403: Brent/WTI (EIA, trễ 2–4 ngày), claims (DOL), starts/permits (Census), IP/CU (Fed G.17). Cần `pip install xlrd` | A | S2.0, T+1 |
 | `fetch_ust.py <out> <từ> <đến>` | Lợi suất UST 3M/2Y/10Y/30Y từ Bộ Tài chính Mỹ, sớm hơn FRED 1 ngày | A | S2.0, T+1 |
 | `fetch_fred.sh` | FRED CSV: UST, USD, dầu, S&P 500, breakeven, claims, CPI, PPI, Retail Sales, IP, UMich… | A | S2.0, T+1 |
 | `backfill_history.py` | Bổ sung chuỗi lịch sử vào `history.csv` (FRED, VCB, CafeF) | A/B | Khi cần |
@@ -186,7 +187,7 @@ Ví dụ `/week-review`. File trung gian nằm trong `runs/<ngày>_W3_<tên>/`.
 | Bước | Ai làm | Việc | File |
 |---|---|---|---|
 | **S1 Phạm vi** | Orchestrator | `git pull`; đọc watchlist, W2 cùng tuần, các W1 trong tuần; liệt kê sự kiện, gán P1/P2/P3 | `01_scope.md` |
-| **S2.0 Dữ liệu có cấu trúc** | Orchestrator | `fetch_vn.py`, `fetch_ust.py`, `fetch_fred.sh`; `curl` bài gốc | `vn_structured.md`, `ust/ust.md`, `02_raw_fred.md` |
+| **S2.0 Dữ liệu có cấu trúc** | Orchestrator | `fetch_vn.py`, `fetch_ust.py`, `fetch_alt.py`, `fetch_fred.sh`; `curl` bài gốc | `vn_structured.md`, `ust/ust.md`, `02_raw_fred.md` |
 | **S2 Thu thập** | 4 collector **song song** | Phần còn lại theo Data Card | `02_raw_*.md` |
 | **S2.5 Đối chiếu** | Orchestrator | Ghi số mâu thuẫn giữa các file | `01_scope.md` |
 | **S3 Kiểm chứng** | fact-checker | Gắn nhãn, chấm 3 nhóm, liệt kê "không được viết". Dưới ngưỡng thì thu thập lại 1 vòng và chấm lại | `03_verification.md` |
@@ -358,7 +359,7 @@ macro-monitor/
 │   ├── agents/          6 subagent
 │   ├── skills/          flash, week-ahead, week-review, monthly-vn, outlook
 │   └── settings.json    Quyền chạy tự động
-├── scripts/             fetch_vn.py, fetch_ust.py, fetch_fred.sh, backfill_history.py, export_dashboard.py
+├── scripts/             fetch_vn.py, fetch_ust.py, fetch_alt.py, fetch_fred.sh, backfill_history.py, export_dashboard.py
 ├── knowledge/           sources, indicators, collection-rules, transmission, report-template
 ├── data/                history.csv, policy_log.csv, watchlist.md, keypoints.csv
 ├── reports/             Báo cáo cuối cùng
