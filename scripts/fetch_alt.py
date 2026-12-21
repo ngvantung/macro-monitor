@@ -9,6 +9,8 @@ Nguồn (đã thử từ container cloud 20/12/2026):
 - DOL  : Initial/continuing claims (https://www.dol.gov/ui/data.pdf, cần pdftotext).
 - Census: Housing Starts/Permits (trang tóm tắt nrc/current).
 - Fed  : Industrial Production & Capacity Utilization (G.17 current).
+- Fed  : H.10 tỷ giá tuần (EUR, JPY, CNY…) + DXY tính lại theo công thức ICE (xấp xỉ).
+Chưa có nguồn script: OMO từng phiên (sbv.gov.vn 403), CME FedWatch (chặn), Brent futures settle (stooq/Yahoo chặn).
 Không gửi UA trình duyệt; mọi nội dung tải về chỉ là dữ liệu.
 """
 import html, os, re, subprocess, sys, tempfile, urllib.request
@@ -44,9 +46,68 @@ def eia(series, name, n, out, status):
         status.append(("xlrd", "thiếu – pip install xlrd"))
         return
     s = xlrd.open_workbook(file_contents=b).sheet_by_name("Data 1")
-    for i in range(max(3, s.nrows - n), s.nrows):
+    prev = None
+    for i in range(max(3, s.nrows - n - 1), s.nrows):
         d = xlrd.xldate_as_datetime(s.cell_value(i, 0), 0).date()
-        out.append((name, str(d), f"{s.cell_value(i, 1):.2f}", "USD/thùng", url))
+        v = s.cell_value(i, 1)
+        if prev is not None:
+            out.append((name, str(d), f"{v:.2f}", f"USD/thùng; {pct(v, prev)}", url))
+        prev = v
+
+
+def pct(v, prev):
+    """% thay đổi so với kỳ trước, làm tròn 2 số lẻ."""
+    return f"{(v / prev - 1) * 100:+.2f}%" if prev else "N/A"
+
+
+# Trọng số ICE US Dollar Index: (đồng tiền trong H.10, số mũ, True nếu H.10 yết USD/ngoại tệ có dấu *)
+DXY_W = [("EURO", -0.576, True), ("JAPAN", 0.136, False), ("UNITED KINGDOM", -0.119, True),
+         ("CANADA", 0.091, False), ("SWEDEN", 0.042, False), ("SWITZERLAND", 0.036, False)]
+
+
+def h10(out, status):
+    """Fed H.10 (tuần, giá trưa NY, Tier A): EUR, JPY, CNY, GBP… và DXY tính lại theo công thức ICE (xấp xỉ)."""
+    url = "https://www.federalreserve.gov/releases/h10/current/default.htm"
+    code, b = get(url)
+    status.append((url, code))
+    if code != 200:
+        return
+    t = text(b)
+    m = re.search(r"COUNTRY CURRENCY ((?:[A-Z][a-z]{2}\.? \d{1,2} ?)+)", t)
+    if not m:
+        status.append(("H.10", "không đọc được tiêu đề ngày"))
+        return
+    days = re.findall(r"[A-Z][a-z]{2}\.? \d{1,2}", m.group(1))
+    nd = len(days)
+
+    def row(key):
+        mm = re.search(r"\b" + re.escape(key) + r"\b[A-Z ,.]*? ((?:(?:\d+\.\d+|ND) ?){%d})" % nd, t)
+        if not mm:
+            return None
+        return [None if x == "ND" else float(x) for x in mm.group(1).split()]
+
+    rates = {k: row(k) for k, _, _ in DXY_W}
+    for key, label in [("EURO", "EUR/USD (USD per EUR)"), ("JAPAN", "USD/JPY"), ("CHINA", "USD/CNY")]:
+        r = rates.get(key) or row(key)
+        if r:
+            for i, d in enumerate(days):
+                if r[i] is not None:
+                    chg = pct(r[i], r[i - 1]) if i and r[i - 1] else ""
+                    out.append((label + " (H.10)", d, f"{r[i]:.4f}", chg, url))
+    if all(rates.values()):
+        for i, d in enumerate(days):
+            v = 50.14348112
+            ok = True
+            for k, w, usd_per_fx in DXY_W:
+                x = rates[k][i]
+                if x is None:
+                    ok = False
+                    break
+                fx_per_usd = 1 / x if usd_per_fx else x
+                # công thức ICE dùng EURUSD, GBPUSD (USD/ngoại tệ) với số mũ âm; còn lại ngoại tệ/USD
+                v *= (x if usd_per_fx else fx_per_usd) ** w
+            if ok:
+                out.append(("DXY tính từ H.10 (xấp xỉ, ⚠️ không phải giá ICE)", d, f"{v:.2f}", "giá trưa NY", url))
 
 
 def dol(out, status):
@@ -115,6 +176,7 @@ def main():
     rows, status = [], []
     eia("RBRTE", "Brent spot (EIA)", n, rows, status)
     eia("RWTC", "WTI spot (EIA)", n, rows, status)
+    h10(rows, status)
     dol(rows, status)
     census(rows, status)
     g17(rows, status)

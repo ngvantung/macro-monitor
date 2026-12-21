@@ -45,18 +45,18 @@ reports/            báo cáo cuối cùng (10 báo cáo đến 12/12/2026)
 runs/               file trung gian (không đưa lên repo)
 ```
 
-## Tiến độ (13/12/2026)
+## Tiến độ (21/12/2026)
 | Giai đoạn | Trạng thái |
 |---|---|
-| 1. Ổn định dữ liệu: ✅ số chính ≥ 80%, không ❌ sai năm, W1 ≤ 30 phút | W1 đạt (FOMC 97%, CPI 100%; 10–15 phút) · W5 86% · **W3 12/12: 72%, chưa đạt** · 0 số ❌ lọt vào báo cáo |
-| 2. Vận hành định kỳ: 4 tuần đủ W2 + W3, `history.csv` ≥ 150 dòng | ✅ ~305 dòng · W3 đã có 4 tuần, W2 mới có 1 tuần (chờ 14/12) |
-| 3. Tự động hóa | ✅ Lịch W2/W3/W4, quyền, tự commit, thông báo đẩy · đang đếm 4 tuần liên tục |
+| 1. Ổn định dữ liệu: ✅ số chính ≥ 80%, không ❌ sai năm, W1 ≤ 30 phút | W1 đạt (FOMC 97%, CPI 100%; 10–15 phút) · W5 86% · W3 12/12 72%, W3 19/12 72%, **W2 21/12 79%** (chưa đạt 80%) · 0 số ❌ lọt vào báo cáo |
+| 2. Vận hành định kỳ: 4 tuần đủ W2 + W3, `history.csv` ≥ 150 dòng | ✅ ~305 dòng · W3 đã có 5 tuần, W2 có 3 tuần (07, 14, 21/12) |
+| 3. Tự động hóa | ✅ Lịch W2/W3/W4, quyền, tự commit, thông báo đẩy · đang đếm 4 tuần liên tục từ 05/12 → **chấm GĐ3 ở W3 26/12** |
 | 4. Mở rộng | ✅ Dashboard, Notion, W5 Q1/2027 · chấm dự báo quý ở W5 Q2/2027 |
 
 ## Việc tiếp theo
-1. **Đưa W3 lên ≥ 80%:** lấy OMO theo phiên (bản tin tuần NHNN ra thứ Hai); tìm nguồn Tier A cho DXY đóng cửa, FedWatch có ngày, giá settle dầu.
-2. **Chuẩn hóa tính toán bằng script:** % thay đổi từ mức giá; quy đổi giờ ET → GMT+7.
-3. **Đặt lịch W1** cho các sự kiện lớn sắp tới (PPI Mỹ 15/12, BoJ 18/12, CPI Mỹ T12).
+1. **Đưa W2/W3 lên ≥ 80%:** S2.0 đã có `fetch_alt.py` (EIA dầu, DOL claims, Census nhà ở, Fed G.17, Fed H.10 tỷ giá + DXY tính lại) và `calc.py` (%, bp, đổi giờ). Còn thiếu nguồn script cho OMO từng phiên (sbv.gov.vn 403), CME FedWatch (chặn) và Brent futures settle.
+2. **W3 26/12:** chấm GĐ3 (4 tuần liên tục từ 05/12: W3 05, 12, 19, 26/12; W2 07, 14, 21/12) và tỉ lệ ✅ khi dùng script mới.
+3. **Đặt lịch W1** cho CPI Mỹ T12 (13/01) và FOMC tháng 1.
 
 ## Lưu ý
 Repo công khai. Không commit khóa API, token hay dữ liệu nhạy cảm. `runs/` chứa bản nháp có lẫn số đã bị loại, nên để ngoài repo.

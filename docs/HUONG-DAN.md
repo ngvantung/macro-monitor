@@ -125,7 +125,8 @@ Lưu ý môi trường: **WebFetch của subagent không hoạt động** (lỗi
 | Script | Lấy gì | Tier | Dùng ở |
 |---|---|---|---|
 | `fetch_vn.py <run> <từ> <đến>` | Vietcombank API (USD), CafeF API (VN-Index, khối ngoại), bản tin tuần NHNN (OMO, tín phiếu, liên NH, tỷ giá trung tâm) | A/B | S2.0, T+1 |
-| `fetch_alt.py <out> [số phiên]` | Nguồn dự phòng khi FRED/BLS trả 403: Brent/WTI (EIA, trễ 2–4 ngày), claims (DOL), starts/permits (Census), IP/CU (Fed G.17). Cần `pip install xlrd` | A | S2.0, T+1 |
+| `calc.py tz/pct/bp/series` | Đổi giờ ET/CET/JST → GMT+7 (tự xử lý giờ mùa hè); % thay đổi; chênh lệch bp; % từng phiên. Dùng thay tính tay | – | S4–S5 |
+| `fetch_alt.py <out> [số phiên]` | Nguồn dự phòng khi FRED/BLS trả 403: Brent/WTI (EIA, trễ 2–4 ngày), claims (DOL), starts/permits (Census), IP/CU (Fed G.17), tỷ giá EUR/JPY/CNY và DXY tính lại theo công thức ICE (Fed H.10, trễ ~1 tuần, DXY ghi ⚠️). Có cột % thay đổi. Cần `pip install xlrd` | A | S2.0, T+1 |
 | `fetch_ust.py <out> <từ> <đến>` | Lợi suất UST 3M/2Y/10Y/30Y từ Bộ Tài chính Mỹ, sớm hơn FRED 1 ngày | A | S2.0, T+1 |
 | `fetch_fred.sh` | FRED CSV: UST, USD, dầu, S&P 500, breakeven, claims, CPI, PPI, Retail Sales, IP, UMich… | A | S2.0, T+1 |
 | `backfill_history.py` | Bổ sung chuỗi lịch sử vào `history.csv` (FRED, VCB, CafeF) | A/B | Khi cần |
@@ -294,18 +295,18 @@ Liệt kê các scheduled task đang chạy và lần chạy gần nhất.
 
 ## 8. Lộ trình & KPI
 
-| Giai đoạn | Tiêu chí | Trạng thái 13/12/2026 |
+| Giai đoạn | Tiêu chí | Trạng thái 21/12/2026 |
 |---|---|---|
 | **0. Thiết kế & chạy thử** | Báo cáo W3 đầu tiên, G3 đạt | ✅ 16/11 |
-| **1. Ổn định dữ liệu** | ✅ số chính ≥ 80%; không còn ❌ sai năm lọt vào báo cáo; W1 ≤ 30 phút | W1 đạt (FOMC 97%, CPI 100%, 10–15 phút). W5 đạt (86%). **W3 12/12 chưa đạt (72%)**. Sai năm: 1 mẩu bị chặn ở G2, không lọt vào báo cáo |
-| **2. Vận hành định kỳ** | 4 tuần liên tiếp đủ W2 và W3; `history.csv` ≥ 150 dòng; ghi tỉ lệ dự báo đúng hướng | `history.csv` ~305 dòng ✅. W3 đã có 4 tuần; W2 mới có 1 tuần. Đã chấm dự báo ở W3 12/12 |
-| **3. Tự động hóa** | Báo cáo tự xuất hiện đúng lịch 4 tuần liên tục | Đã có lịch, quyền, tự commit, thông báo. Đang đếm từ 05/12 |
+| **1. Ổn định dữ liệu** | ✅ số chính ≥ 80%; không còn ❌ sai năm lọt vào báo cáo; W1 ≤ 30 phút | W1 đạt (FOMC 97%, CPI 100%, 10–15 phút). W5 đạt (86%). **W3 12/12 72%, W3 19/12 72%, W2 21/12 79%: chưa đạt**. Sai năm: 1 mẩu bị chặn ở G2, không lọt vào báo cáo |
+| **2. Vận hành định kỳ** | 4 tuần liên tiếp đủ W2 và W3; `history.csv` ≥ 150 dòng; ghi tỉ lệ dự báo đúng hướng | `history.csv` ~305 dòng ✅. W3 đã có 5 tuần; W2 có 3 tuần. Đã chấm dự báo ở W3 12/12 |
+| **3. Tự động hóa** | Báo cáo tự xuất hiện đúng lịch 4 tuần liên tục | Đã có lịch, quyền, tự commit, thông báo. Đang đếm từ 05/12; **chấm ở W3 26/12** |
 | **4. Mở rộng** | Dashboard tự cập nhật; báo cáo quý có chấm dự báo | Dashboard ✅, Notion ✅, W5 Q1/2027 ✅. Chấm dự báo quý: ở W5 Q2/2027 |
 
 ### KPI
 | KPI | Mục tiêu | Hiện tại |
 |---|---|---|
-| Tỉ lệ ✅ số chính | ≥ 80% | W1 97–100% · W5 86% · W3 72% |
+| Tỉ lệ ✅ số chính | ≥ 80% | W1 97–100% · W5 86% · W3 72% · W2 79% |
 | Số ❌ lọt vào báo cáo | 0 | 0 (❌ đều bị chặn ở G2) |
 | Thời gian W1 | ≤ 30 phút | 10–15 phút |
 | Thời gian W3 | ≤ 45 phút | ~30 phút + 1 vòng thu thập lại |
