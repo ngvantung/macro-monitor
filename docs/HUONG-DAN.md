@@ -368,6 +368,55 @@ Mục đích: chốt mẫu số trước khi chạy, để tỉ lệ ✅ đo đ�
 
 **Bối cảnh (không tính tỉ lệ):** DXY, CME FedWatch, Brent/WTI futures chốt phiên, Consumer Confidence (ngày chưa chắc), consensus, OMO từng phiên, liên ngân hàng (chưa có Tier A).
 
+### Danh sách số chính dự kiến – W2 28/12/2026 (lịch tuần 28/12–03/01, viết 22/12)
+W2 là báo cáo lịch, nên số chính gồm **mốc thị trường đầu tuần** và **số đã công bố tuần trước** dùng làm điểm xuất phát. Ngày giờ và consensus của sự kiện là bối cảnh, nhưng ngày giờ sự kiện mức "cao" phải có 1 nguồn chính thức (lịch BEA/BLS/Census/DOL/Fed).
+
+| # | Số chính | Nguồn Tier A | Script / cách lấy | Rủi ro N/A |
+|---|---|---|---|---|
+| 1–2 | UST 2Y, 10Y đóng cửa 24/12 (Mỹ đóng sớm, nghỉ 25/12) | Bộ Tài chính Mỹ | `fetch_ust.py` | Thấp |
+| 3 | Biên lãi suất Fed | Fed | FRED DFEDTARU/DFEDTARL | Thấp |
+| 4 | Xác suất Fed tăng (cửa sổ gần nhất) | Atlanta Fed MPT | `fetch_mpt.py` | Trung bình: MPT có thể không cập nhật trong tuần lễ |
+| 5–6 | Brent, WTI giao ngay | EIA | `fetch_alt.py` | Trung bình: EIA trễ 2–4 ngày, tuần lễ có thể trễ hơn |
+| 7–9 | EUR/USD, USD/JPY, USD/CNY | Fed H.10 | `fetch_alt.py` | Trung bình: H.10 ra thứ Hai, có thể dời vì lễ |
+| 10 | Tỷ giá trung tâm sáng 28/12 | NHNN qua CafeF | `fetch_vn.py` + curl bài gốc | Thấp |
+| 11 | VCB bán USD 28/12 | Vietcombank API | `fetch_vn.py` | Thấp |
+| 12–13 | VN-Index 25/12, khối ngoại tuần 22–26/12 | CafeF API | `fetch_vn.py` | Thấp |
+| 14 | OMO ròng tuần 22–26/12 | Bản tin tuần NHNN | `fetch_vn.py` | Thấp nếu bản tin ra sáng thứ Hai |
+| 15–18 | PCE core/headline T11 (y/y), GDP Q3 lần 3, claims 24/12 | BEA, DOL | FRED; `fetch_alt.py` (DOL) | Thấp |
+| 19 | Ngày giờ: claims 31/12, biên bản FOMC 30/12 (02:00 GMT+7 ngày 31/12) | DOL, Fed | curl lịch dol.gov, federalreserve.gov; đổi giờ `calc.py tz` | Thấp |
+
+**Bối cảnh:** consensus, Case-Shiller, Chicago PMI, Pending Home Sales, PMI Trung Quốc chính thức 31/12, DXY, FedWatch. ISM Manufacturing T12 rơi vào thứ Hai 04/01, ngoài tuần.
+
+### Danh sách số chính dự kiến – W4 vĩ mô VN tháng 12/2026 (chạy ~06/01/2027, viết 22/12)
+Lịch công bố: Cục Thống kê (nso.gov.vn) họp báo quý IV và cả năm 2026 thường ~ngày 6 tháng sau; W2 21/12 ghi CPI T12 ngày 03/01 và GDP ngày 06/01 (nguồn Stockbiz ⚠️, cần đối chiếu lịch của Cục Thống kê). Nếu họp báo dời, W4 chạy sau họp báo; số chưa ra ghi N/A và không tính mẫu số.
+
+| # | Số chính | Nguồn Tier A | Script / cách lấy | Rủi ro N/A |
+|---|---|---|---|---|
+| 1–3 | GDP Q4 (% y/y), GDP cả năm 2026, đóng góp theo khu vực | Cục Thống kê | PDF họp báo (curl nso.gov.vn + pdftotext) | Thấp nếu họp báo ~06/01 |
+| 4–7 | CPI T12 (% m/m, % y/y), CPI bình quân 2026, lạm phát cơ bản | Cục Thống kê | PDF họp báo | Thấp |
+| 8 | IIP T12 (% y/y) | Cục Thống kê | PDF họp báo | Thấp |
+| 9 | Bán lẻ hàng hóa & dịch vụ T12, cả năm | Cục Thống kê | PDF họp báo | Thấp |
+| 10–12 | Xuất khẩu, nhập khẩu, cán cân thương mại T12 và cả năm | Cục Thống kê (sơ bộ); Hải quan | PDF họp báo; customs.gov.vn bị chặn (000) | Thấp (dùng số Cục Thống kê) |
+| 13–14 | FDI đăng ký, FDI giải ngân cả năm | Cục Thống kê / Bộ Tài chính | PDF họp báo; mof.gov.vn (200) | Thấp |
+| 15 | Giải ngân đầu tư công cả năm | Bộ Tài chính | mof.gov.vn | Trung bình: có thể chỉ có ước tính |
+| 16–17 | Thu, chi NSNN cả năm (ước) | Bộ Tài chính | mof.gov.vn | Trung bình |
+| 18 | Tăng trưởng tín dụng cả năm | NHNN | sbv.gov.vn 403 → WebSearch 2 nguồn | **Cao**: nếu chỉ có báo chí thì ⚠️, chuyển bối cảnh |
+| 19 | Tăng trưởng huy động / M2 | NHNN | như trên | **Cao**: thường ra muộn → N/A |
+| 20 | Lãi suất điều hành (tái cấp vốn, chiết khấu) | NHNN | WebSearch 2 nguồn | Thấp (ít thay đổi) |
+| 21 | OMO ròng tháng 12 (cộng các tuần) | Bản tin tuần NHNN | `fetch_vn.py` cho 4–5 tuần | Thấp |
+| 22–23 | Tỷ giá trung tâm cuối tháng 12, % thay đổi cả năm | NHNN qua CafeF | `fetch_vn.py` + `calc.py pct` | Thấp |
+| 24 | VCB bán USD cuối tháng 12, % cả năm | Vietcombank API | `fetch_vn.py` | Thấp |
+| 25 | VN-Index cuối năm, % cả năm | CafeF API | `fetch_vn.py` | Thấp |
+| 26 | PMI sản xuất VN T12 (S&P Global, ~02/01) | S&P Global | pmi.spglobal.com bị chặn (403) | **Cao**: chỉ có báo chí → ⚠️, chuyển bối cảnh |
+| 27–28 | Giá xăng E5 RON92, RON95-III cuối tháng | Bộ Công Thương / Petrolimex | curl petrolimex.com.vn | Trung bình: trang không luôn đăng giá dạng văn bản |
+| 29 | VAT 8%: gia hạn hay hết hạn 31/12 | Công báo / Quốc hội | WebSearch 2 nguồn + tra văn bản | Trung bình |
+
+**Bối cảnh:** dự báo của tổ chức (WB, ADB, IMF), consensus, lãi suất liên ngân hàng, lợi suất TPCP (hnx.vn bị chặn), PMI, nhận định.
+
+### Kết quả thử host 22/12/2026 (cho W2/W4)
+- Chạy được: nso.gov.vn (200), mof.gov.vn (200), bea.gov (200), stat.go.jp (200), FRED (200, đã hết 403).
+- Bị chặn: gso.gov.vn (000), customs.gov.vn (000), hnx.vn (000), pmi.spglobal.com (403), sbv.gov.vn (403); vbma.org.vn chuyển hướng (302, chưa thử tiếp).
+
 ## 9. Xử lý sự cố
 
 | Triệu chứng | Nguyên nhân | Cách xử lý |
