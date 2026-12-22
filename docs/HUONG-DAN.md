@@ -341,6 +341,33 @@ Kết quả thử nguồn 22/12 từ container cloud:
 
 Ước tính tổng hợp nếu áp dụng cả 4: W3 từ ~72% lên ~82–88%, W2 từ ~79% lên ~85%. Đây là ước tính theo số lượng chỉ tiêu thay đổi, chưa đo trên báo cáo thật. Người dùng đã duyệt 22/12; quy tắc ghi ở `WORKFLOW.md` (G2) và `.claude/agents/fact-checker.md`. Đo lại ở W3 26/12.
 
+### Danh sách số chính dự kiến – W3 26/12/2026 (tuần 22–26/12, viết trước 22/12)
+Mục đích: chốt mẫu số trước khi chạy, để tỉ lệ ✅ đo đúng quy tắc mới. Số thực tế có thể ít hơn nếu sự kiện bị dời; khi đó ghi N/A và loại khỏi mẫu số, nêu lý do.
+
+| # | Số chính | Nguồn Tier A | Script / cách lấy |
+|---|---|---|---|
+| 1–2 | GDP Q3/2026 lần 3 (% q/q SAAR); điều chỉnh so với lần 2 | BEA | FRED (`fetch_fred.sh` GDPC1/A191RL1Q225SBEA) hoặc curl bea.gov |
+| 3–6 | PCE T11 headline & core (% m/m, % y/y) | BEA | FRED PCEPI, PCEPILFE; dự phòng curl bea.gov |
+| 7–8 | Thu nhập cá nhân, chi tiêu cá nhân T11 (% m/m) | BEA | FRED PI, PCE |
+| 9 | Durable goods T11 (% m/m) | Census | FRED DGORDER; dự phòng curl census.gov |
+| 10–11 | Initial claims tuần đến 19/12; continuing claims | DOL | `fetch_alt.py` (DOL PDF) |
+| 12 | New Home Sales T11 | Census | FRED HSN1F; dự phòng curl census.gov |
+| 13 | Tokyo CPI T12 core (% y/y) | Cục Thống kê Nhật | curl stat.go.jp; không có → N/A |
+| 14 | LPR Trung Quốc 1Y/5Y (21–22/12) | PBoC | WebSearch 2 nguồn; không có Tier A → bối cảnh |
+| 15 | Fed funds (biên mục tiêu) | Fed | FRED DFEDTARU/DFEDTARL |
+| 16 | Xác suất Fed tăng (cửa sổ gần nhất) | Atlanta Fed MPT | `fetch_mpt.py` |
+| 17–18 | UST 2Y, 10Y đóng cửa 26/12 và thay đổi tuần (bp) | Bộ Tài chính Mỹ | `fetch_ust.py` + `calc.py bp` |
+| 19–20 | Brent, WTI giao ngay (phiên mới nhất có) | EIA | `fetch_alt.py` |
+| 21–23 | EUR/USD, USD/JPY, USD/CNY (tuần mới nhất có) | Fed H.10 | `fetch_alt.py` |
+| 24–28 | Tỷ giá trung tâm 22–26/12 (5 phiên) | NHNN qua CafeF | `fetch_vn.py` + curl bài gốc |
+| 29 | VCB bán USD cuối tuần và thay đổi tuần | Vietcombank API | `fetch_vn.py` + `calc.py pct` |
+| 30 | VN-Index đóng cửa 26/12, % tuần | HoSE qua CafeF API | `fetch_vn.py` + `calc.py series` |
+| 31 | Khối ngoại ròng HoSE cả tuần | CafeF API | `fetch_vn.py` |
+| 32 | OMO NHNN ròng cả tuần 22–26/12 | Bản tin tuần NHNN | `fetch_vn.py`; chưa ra → N/A, không tính mẫu số |
+| 33 | Giá xăng E5 RON92, RON95-III kỳ ~24/12 | Bộ Công Thương / Petrolimex | curl petrolimex.com.vn |
+
+**Bối cảnh (không tính tỉ lệ):** DXY, CME FedWatch, Brent/WTI futures chốt phiên, Consumer Confidence (ngày chưa chắc), consensus, OMO từng phiên, liên ngân hàng (chưa có Tier A).
+
 ## 9. Xử lý sự cố
 
 | Triệu chứng | Nguyên nhân | Cách xử lý |
