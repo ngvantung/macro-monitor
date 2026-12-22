@@ -125,6 +125,7 @@ Lưu ý môi trường: **WebFetch của subagent không hoạt động** (lỗi
 | Script | Lấy gì | Tier | Dùng ở |
 |---|---|---|---|
 | `fetch_vn.py <run> <từ> <đến>` | Vietcombank API (USD), CafeF API (VN-Index, khối ngoại), bản tin tuần NHNN (OMO, tín phiếu, liên NH, tỷ giá trung tâm) | A/B | S2.0, T+1 |
+| `fetch_mpt.py <out> [số ngày]` | Xác suất Fed tăng/giảm/giữ (thay CME FedWatch) từ Atlanta Fed Market Probability Tracker, tính từ quyền chọn SOFR. Là xác suất cho trung bình SOFR cả cửa sổ 3 tháng, không phải từng cuộc họp | A | S2.0 |
 | `calc.py tz/pct/bp/series` | Đổi giờ ET/CET/JST → GMT+7 (tự xử lý giờ mùa hè); % thay đổi; chênh lệch bp; % từng phiên. Dùng thay tính tay | – | S4–S5 |
 | `fetch_alt.py <out> [số phiên]` | Nguồn dự phòng khi FRED/BLS trả 403: Brent/WTI (EIA, trễ 2–4 ngày), claims (DOL), starts/permits (Census), IP/CU (Fed G.17), tỷ giá EUR/JPY/CNY và DXY tính lại theo công thức ICE (Fed H.10, trễ ~1 tuần, DXY ghi ⚠️). Có cột % thay đổi. Cần `pip install xlrd` | A | S2.0, T+1 |
 | `fetch_ust.py <out> <từ> <đến>` | Lợi suất UST 3M/2Y/10Y/30Y từ Bộ Tài chính Mỹ, sớm hơn FRED 1 ngày | A | S2.0, T+1 |
@@ -318,6 +319,27 @@ Liệt kê các scheduled task đang chạy và lần chạy gần nhất.
 3. Tính mọi % thay đổi bằng script từ mức giá; quy đổi giờ ET → GMT+7 bằng script.
 
 ---
+
+### Đề xuất (22/12/2026, CHƯA áp dụng): chuỗi chưa có nguồn Tier A tự động
+Kết quả thử nguồn 22/12 từ container cloud:
+
+| Chuỗi | Nguồn đã thử | Kết quả |
+|---|---|---|
+| Xác suất lãi suất Fed | CME FedWatch, Barchart, Investing, MarketWatch | Chặn (000/202/401/403) |
+| | **Atlanta Fed MPT (xlsx)** | ✅ chạy được → `fetch_mpt.py` (dữ liệu tới 18/12, trễ ~2 ngày) |
+| Brent/WTI chốt phiên futures | ICE, stooq, Yahoo, EIA RCLC1 | Chặn hoặc dữ liệu cũ (RCLC1 dừng ở 04/2024) |
+| | EIA giá giao ngay RBRTE/RWTC | ✅ đã có trong `fetch_alt.py` (trễ 2–4 ngày) |
+| OMO/tín phiếu từng phiên | sbv.gov.vn, thitruongtaichinhtiente.vn | 403 |
+| | thoibaonganhang.vn, vietstock.vn | Truy cập được nhưng chưa tìm được trang tin OMO theo phiên ổn định |
+| DXY (ICE) | ICE, Yahoo, stooq | Chặn → dùng DXY tính lại từ Fed H.10 (⚠️, trễ ~1 tuần) |
+
+Đề xuất:
+1. **Xác suất Fed:** thay "FedWatch (CME)" bằng "Atlanta Fed MPT" trong nhóm số chính; ghi rõ là xác suất cho cửa sổ 3 tháng. Ảnh hưởng: +1 số chính ✅ mỗi báo cáo W2/W3.
+2. **Brent/WTI:** dùng giá giao ngay EIA làm số chính (✅, có ngày); giá futures chốt phiên chuyển sang nhóm "bối cảnh" (⚠️ được phép). Ảnh hưởng: +1–2 ✅, giảm mẫu số 1–2.
+3. **DXY:** chuyển DXY khỏi nhóm số chính sang "bối cảnh"; số chính về USD dùng EUR/USD, USD/JPY, USD/CNY của Fed H.10 (✅). Ảnh hưởng: giảm mẫu số 1, +2–3 ✅.
+4. **OMO từng phiên:** giữ trong số chính nhưng chỉ yêu cầu **tổng tuần** (bản tin tuần, đã có ở `fetch_vn.py`); số từng phiên chuyển sang "bối cảnh". Nếu bản tin tuần ra muộn (thứ Hai), W3 ghi N/A và không tính vào mẫu số; W2 kế tiếp bổ sung.
+
+Ước tính tổng hợp nếu áp dụng cả 4: W3 từ ~72% lên ~82–88%, W2 từ ~79% lên ~85%. Đây là ước tính theo số lượng chỉ tiêu thay đổi, chưa đo trên báo cáo thật; cần người dùng duyệt trước khi sửa quy tắc chấm điểm ở `WORKFLOW.md`.
 
 ## 9. Xử lý sự cố
 
