@@ -320,7 +320,7 @@ Liệt kê các scheduled task đang chạy và lần chạy gần nhất.
 
 ---
 
-### Đề xuất (22/12/2026, CHƯA áp dụng): chuỗi chưa có nguồn Tier A tự động
+### Quy tắc phân nhóm số chính (đề xuất 22/12/2026, **ĐÃ ÁP DỤNG** từ 22/12): chuỗi chưa có nguồn Tier A tự động
 Kết quả thử nguồn 22/12 từ container cloud:
 
 | Chuỗi | Nguồn đã thử | Kết quả |
@@ -339,7 +339,7 @@ Kết quả thử nguồn 22/12 từ container cloud:
 3. **DXY:** chuyển DXY khỏi nhóm số chính sang "bối cảnh"; số chính về USD dùng EUR/USD, USD/JPY, USD/CNY của Fed H.10 (✅). Ảnh hưởng: giảm mẫu số 1, +2–3 ✅.
 4. **OMO từng phiên:** giữ trong số chính nhưng chỉ yêu cầu **tổng tuần** (bản tin tuần, đã có ở `fetch_vn.py`); số từng phiên chuyển sang "bối cảnh". Nếu bản tin tuần ra muộn (thứ Hai), W3 ghi N/A và không tính vào mẫu số; W2 kế tiếp bổ sung.
 
-Ước tính tổng hợp nếu áp dụng cả 4: W3 từ ~72% lên ~82–88%, W2 từ ~79% lên ~85%. Đây là ước tính theo số lượng chỉ tiêu thay đổi, chưa đo trên báo cáo thật; cần người dùng duyệt trước khi sửa quy tắc chấm điểm ở `WORKFLOW.md`.
+Ước tính tổng hợp nếu áp dụng cả 4: W3 từ ~72% lên ~82–88%, W2 từ ~79% lên ~85%. Đây là ước tính theo số lượng chỉ tiêu thay đổi, chưa đo trên báo cáo thật. Người dùng đã duyệt 22/12; quy tắc ghi ở `WORKFLOW.md` (G2) và `.claude/agents/fact-checker.md`. Đo lại ở W3 26/12.
 
 ## 9. Xử lý sự cố
 

@@ -39,6 +39,12 @@ G2 có hai mức:
 - **Thị trường T+0:** phản ứng giá trong ngày công bố chỉ có từ tin tức (lợi suất trong phiên, DXY, vàng, futures, FedWatch). Không tính vào tiêu chí; được chấm lại ở bước T+1 bằng nguồn có cấu trúc.
 - **Bối cảnh:** consensus, nhận định giới phân tích, trích dẫn, số kỳ khác. Ghi nhãn nhưng không tính vào tiêu chí.
 
+**Quy tắc phân nhóm áp dụng từ 22/12/2026** (đã duyệt; chi tiết `docs/HUONG-DAN.md` mục 8):
+1. **Xác suất lãi suất Fed:** số chính là xác suất của Atlanta Fed MPT (`mpt/mpt.md`, Tier A, cửa sổ 3 tháng). CME FedWatch từ tin tức chỉ là **bối cảnh**.
+2. **Dầu:** số chính là giá giao ngay EIA Brent/WTI (`alt/alt.md`, có ngày). Giá futures chốt phiên từ tin tức là **bối cảnh**.
+3. **USD:** số chính là EUR/USD, USD/JPY, USD/CNY của Fed H.10 (`alt/alt.md`). DXY (ICE hoặc DXY tính lại từ H.10) là **bối cảnh**.
+4. **OMO NHNN:** số chính chỉ là **tổng ròng của tuần** (bản tin tuần). Số từng phiên là **bối cảnh**. Nếu bản tin tuần chưa ra khi chấm (thường thứ Hai), ghi N/A và **không tính vào mẫu số**; W2 kế tiếp bổ sung.
+
 Kết luận dạng: `G2-chặn: ĐẠT/KHÔNG ĐẠT · số chính ✅ x/y · thị trường T+0 ✅ a/b · tổng ✅ m/n`.
 Trả về: kết quả G2 + danh sách cần tìm lại (nếu có).
 

@@ -39,7 +39,7 @@ Phiên bản 2.0 · Cập nhật 13/12/2026 · Áp dụng cho: Việt Nam, Mỹ,
 | `vn-data-collector` | GDP, CPI, IIP, bán lẻ, PMI VN, tín dụng, M2, XNK, FDI | sonnet | `02_raw_vn.md` |
 | `global-data-collector` | Lạm phát, việc làm, tăng trưởng, nhà ở Mỹ; PMI TQ/EU, Ifo, EIA, IMF | sonnet | `02_raw_global.md` |
 | `policy-tracker` | Công cụ CSTT NHNN, CSTK (NSNN, đầu tư công, thuế, TPCP), FOMC/dot plot/phát biểu Fed, ECB, PBoC, OPEC+ | sonnet | `02_raw_policy.md` |
-| `market-monitor` | UST 2Y/10Y, DXY, FedWatch, vàng, dầu, USD/VND, liên NH, TPCP VN, VN-Index, khối ngoại | sonnet | `02_raw_market.md` |
+| `market-monitor` | UST 2Y/10Y, DXY (bối cảnh), FedWatch (bối cảnh; số chính lấy `fetch_mpt.py`), vàng, dầu, USD/VND, liên NH, TPCP VN, VN-Index, khối ngoại | sonnet | `02_raw_market.md` |
 | `fact-checker` | Kiểm chứng mọi con số trong 02_raw_* | sonnet | `03_verification.md` |
 | `macro-analyst` | Xu hướng, tương quan, lan truyền, kịch bản, hàm ý ngành | opus | `04_analysis.md` |
 
@@ -86,7 +86,7 @@ Thư mục mỗi lần chạy: `runs/YYYY-MM-DD_W#_<slug>/`
 | Cổng | Tiêu chí đạt | Nếu không đạt |
 |---|---|---|
 | **G1 Scope** | Có kỳ số liệu, danh sách chỉ số chính + liên quan, ngày hôm nay | Hỏi lại người dùng hoặc tra lịch kinh tế |
-| **G2 Verify** | *G2-chặn:* không còn ❌ trong số chính. *G2-cảnh báo:* số chính ⚠️ được dùng nhưng gắn ⚠️; báo cáo ghi tỉ lệ ✅ theo 3 nhóm (số chính / thị trường T+0 / tổng); tiêu chí giai đoạn 1 tính trên **số chính** | Gửi lại collector tìm bổ sung 1 lần; vẫn không được → chuyển vào "Chưa xác minh được" |
+| **G2 Verify** | *G2-chặn:* không còn ❌ trong số chính. *G2-cảnh báo:* số chính ⚠️ được dùng nhưng gắn ⚠️; báo cáo ghi tỉ lệ ✅ theo 3 nhóm (số chính / thị trường T+0 / tổng); tiêu chí giai đoạn 1 tính trên **số chính**. Từ 22/12/2026: xác suất Fed = Atlanta Fed MPT; dầu = giá giao ngay EIA; USD = EUR/JPY/CNY Fed H.10; OMO = tổng tuần (bản tin chưa ra → N/A, không tính mẫu số). FedWatch, futures dầu, DXY, OMO từng phiên → bối cảnh | Gửi lại collector tìm bổ sung 1 lần; vẫn không được → chuyển vào "Chưa xác minh được" |
 | **G3 Analysis** | Mỗi chuỗi lan truyền có: cơ chế, bằng chứng số liệu, mức độ, độ trễ; có ít nhất 1 quan điểm ngược (bear case); phân biệt sự kiện/nhận định | Analyst bổ sung |
 | **G4 Report** | Đúng template; kết luận 1 câu ở đầu; có nguồn & mục chưa xác minh; giờ GMT+7 | Orchestrator sửa |
 
