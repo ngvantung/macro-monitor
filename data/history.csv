@@ -378,3 +378,11 @@ backfill,VN,VN-Index close,2026-11-20,points,1688.79,,1734.93,,,CafeF API PriceH
 2026-12-23,US,Real GDP (3rd est.),2026-Q3,%SAAR,4.3,4.3,4.3,,0.0,https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd,A,✅,2026-12-23_W1
 2026-12-22,US,UST 2Y,2026-12-22,%,4.85,,4.86,,,https://home.treasury.gov/,A,✅,2026-12-23_W1
 2026-12-23,VN,USD/VND VCB sell,2026-12-23,VND,26250,,26270,,,https://www.vietcombank.com.vn/,A,✅,2026-12-23_W1
+2026-12-26,US,UST 2Y,2026-12-24,%,4.85,,4.81,,,https://home.treasury.gov/,A,✅,2026-12-26_W3
+2026-12-26,US,UST 10Y,2026-12-24,%,5.04,,4.98,,,https://home.treasury.gov/,A,✅,2026-12-26_W3
+2026-12-26,US,Durable goods m/m,2026-11,%,-1.6,-0.6,0.1,,,https://fred.stlouisfed.org/series/DGORDER,A,✅,2026-12-26_W3
+2026-12-26,US,New Home Sales,2026-11,K SAAR,562,655,632,,,https://fred.stlouisfed.org/series/HSN1F,A,✅,2026-12-26_W3
+2026-12-26,US,Initial claims,2026-12-19,K,181,,,,,https://www.dol.gov/,A,✅,2026-12-26_W3
+2026-12-26,US,Fed hike prob (MPT) Mar-27 window,2026-12-23,%,94.31,,94.42,,,https://www.atlantafed.org/,A,✅,2026-12-26_W3
+2026-12-26,GL,Brent spot EIA,2026-12-22,USD/bbl,93.05,,90.39,,,https://www.eia.gov/,A,✅,2026-12-26_W3
+2026-12-26,VN,USD/VND VCB sell,2026-12-25,VND,26100,,26250,,,https://www.vietcombank.com.vn/,A,✅,2026-12-26_W3

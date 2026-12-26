@@ -21,3 +21,5 @@ date,authority,instrument,old_value,new_value,change,note,source_url,run_id
 2026-12-17,BoE,Bank Rate,4.00,4.00,giữ,phiếu 5–4,https://www.bankofengland.co.uk/,2026-12-19_W3
 2026-12-18,BoJ,Uncollateralized overnight call rate,N/A,~1.50,tăng,"phiếu 7–2, hiệu lực 21/12",https://www.boj.or.jp/,2026-12-19_W3
 2026-12-16,SBV,FX swap USD/VND,,1 tỷ USD 63 ngày,bơm ~24.465 tỷ,Tier B ⚠️,https://thoibaotaichinhvietnam.vn/,2026-12-19_W3
+2026-12-25,SBV,OMO tổng tuần 21–25/12,,bơm ròng,+36.555,48 tỷ; dư nợ 188.408,34 tỷ,Tier B ⚠️,https://thoibaotaichinhvietnam.vn/,2026-12-26_W3
+2026-12-24,MOF/MOIT,Điều hành xăng dầu 15:00,,E5 17.903 ⚠️,tăng,Tier A (kỳ) / ⚠️ (giá),https://www.petrolimex.com.vn/,2026-12-26_W3
