@@ -8,6 +8,7 @@ Nguồn:
      /du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx
      /du-lieu/Ajax/PageNew/DataHistory/GDKhoiNgoai.ashx
   3. Bản tin tuần NHNN (OMO, tín phiếu, liên NH, tỷ giá trung tâm) – bài trên trang tag
+  4. Nguồn thứ hai: thoibaonganhang.vn/ngan-hang/thi-truong-tien-te (đối chiếu OMO tuần → đủ 2 nguồn cho ✅)
      CafeF "thi-truong-mo" và "ty-gia-trung-tam" (nguồn gốc: Thời báo Ngân hàng).
      Ngày đăng lấy từ MÃ BÀI CafeF (188YYMMDD...) → không bị bẫy năm.
 
@@ -130,13 +131,46 @@ def cafef_tag_articles(tag, start, end, keep=6):
     return out
 
 
+TBNH_KEY = re.compile(r"ty-gia-trung-tam|thi-truong-mo|omo|bom-rong|hut-rong|tin-phieu|lien-ngan-hang|ty-gia-ha-nhiet|ty-gia-tang|ty-gia-giam|thi-truong-tien-te-tuan")
+TBNH_PARA = re.compile(r"niêm yết|thị trường mở|OMO|tín phiếu|bơm ròng|hút ròng|qua đêm|tỷ giá trung tâm|hoán đổi")
+
+
+def tbnh_articles(start, end, keep=10):
+    """Nguồn thứ hai cho OMO/liên NH/tỷ giá TT: chuyên mục Thị trường tiền tệ của Thời báo Ngân hàng."""
+    page = get("https://thoibaonganhang.vn/ngan-hang/thi-truong-tien-te")
+    links = sorted({u for u in re.findall(r'href="(https://thoibaonganhang\.vn/[a-z0-9-]+-\d{5,}\.html)"', page) if TBNH_KEY.search(u)},
+                   key=lambda u: -int(re.search(r"-(\d+)\.html$", u).group(1)))
+    out = []
+    for url in links[:keep * 2]:
+        t = get(url)
+        m = re.search(r'article:published_time" content="(\d{4}-\d{2}-\d{2})', t)
+        if not m:
+            continue
+        d = dt.date.fromisoformat(m.group(1))
+        if not (start <= d <= end):
+            continue
+        title = re.search(r"<title>(.*?)</title>", t, re.S)
+        body = re.sub(r"<script.*?</script>|<style.*?</style>", "", t, flags=re.S)
+        paras = []
+        for p in re.findall(r"<(?:p|h2)[^>]*>(.*?)</(?:p|h2)>", body, re.S):
+            p = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", p))).strip()
+            if 40 < len(p) < 800 and re.search(r"\d", p) and TBNH_PARA.search(p):
+                paras.append(p)
+        out.append({"date": d.isoformat(), "url": url,
+                     "title": html.unescape(title.group(1).strip()) if title else "", "paragraphs": paras[:8]})
+        if len(out) >= keep:
+            break
+    return sorted(out, key=lambda a: a["date"], reverse=True)
+
+
 def main():
     out_dir, a, b = sys.argv[1], dt.date.fromisoformat(sys.argv[2]), dt.date.fromisoformat(sys.argv[3])
     os.makedirs(out_dir, exist_ok=True)
     res = {}
     for name, fn in [("vcb", lambda: vcb(a, b)), ("vnindex", lambda: cafef_hist(a, b)),
                      ("omo", lambda: cafef_tag_articles("thi-truong-mo", a, b + dt.timedelta(days=4))),
-                     ("ty_gia_tt", lambda: cafef_tag_articles("ty-gia-trung-tam", a, b + dt.timedelta(days=4)))]:
+                     ("ty_gia_tt", lambda: cafef_tag_articles("ty-gia-trung-tam", a, b + dt.timedelta(days=4))),
+                     ("tbnh", lambda: tbnh_articles(a, b + dt.timedelta(days=4)))]:
         try:
             res[name] = fn()
         except Exception as e:  # noqa: BLE001
@@ -155,7 +189,8 @@ def main():
             note = (note + " · " if note else "") + "⚠️ " + r["check"]
         L.append(f"| {r['date']} | {r['close']} | {r['change']} | {r['match_value_bn']} | {r['foreign_net_bn']} | {note} |")
     for key, head in [("omo", "Bản tin thị trường mở / liên NH (CafeF, nguồn Thời báo Ngân hàng)"),
-                      ("ty_gia_tt", "Tỷ giá trung tâm (CafeF)")]:
+                      ("ty_gia_tt", "Tỷ giá trung tâm (CafeF)"),
+                      ("tbnh", "Nguồn thứ hai: Thời báo Ngân hàng – Thị trường tiền tệ (OMO tuần, liên NH, tỷ giá TT)")]:
         L += ["", f"## {head} – ngày theo mã bài", ""]
         if isinstance(res[key], dict):
             L.append(f"Lỗi: {res[key]['error']}")

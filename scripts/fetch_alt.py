@@ -123,7 +123,10 @@ def dol(out, status):
     m = re.search(r"In the week ending (\w+ \d+), the advance figure for seasonally adjusted initial claims was (\d[\d,]*\d)", t)
     if m:
         out.append(("Initial claims (SA)", m.group(1), m.group(2), "người", url))
-    m = re.search(r"previous week's level was revised (?:up|down) by [\d,]+ from [\d,]+ to (\d[\d,]*\d)", t)
+    # Chỉ tìm trong câu ngay sau số initial claims (tránh bắt nhầm câu của continuing claims).
+    seg = t[m0.end():m0.end() + 400] if (m0 := re.search(r"advance figure for seasonally adjusted initial claims was", t)) else ""
+    seg = re.split(r"4-week moving average", seg)[0]
+    m = re.search(r"previous week's level was (?:revised (?:up|down) by [\d,]+ from [\d,]+ to|unrevised at) (\d[\d,]*\d)", seg)
     if m:
         out.append(("Initial claims tuần trước (điều chỉnh)", "", m.group(1), "người", url))
     m = re.search(r"4-week moving average was (\d[\d,]*\d)", t)
@@ -149,6 +152,10 @@ def census(out, status):
         m = re.search(pat, t)
         if m:
             out.append((label, m.group(1), m.group(2), f"SAAR; {m.group(3)} kỳ trước", url))
+    vals = {r[0]: r[2] for r in out if r[4] == url}
+    if vals.get("Building Permits") and vals.get("Building Permits") == vals.get("Housing Starts"):
+        out.append(("⚠️ Permits = Starts trên trang Census", "", vals["Building Permits"],
+                    "nghi trang tóm tắt lỗi – đối chiếu FRED PERMIT trước khi dùng", url))
 
 
 def g17(out, status):
