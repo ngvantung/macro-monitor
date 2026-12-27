@@ -413,6 +413,32 @@ Lịch công bố: Cục Thống kê (nso.gov.vn) họp báo quý IV và cả n�
 
 **Bối cảnh:** dự báo của tổ chức (WB, ADB, IMF), consensus, lãi suất liên ngân hàng, lợi suất TPCP (hnx.vn bị chặn), PMI, nhận định.
 
+### Phân tích nguyên nhân 6/8 báo cáo GĐ3 chưa đạt 80% số chính (viết 27/12/2026)
+Cửa sổ GĐ3: 05/12–26/12, 8 báo cáo theo lịch. Đạt ≥ 80%: W1 PCE 23/12 (100%) và W3 26/12 (86%). Chưa đạt:
+
+| Báo cáo | Số chính ✅ | Nhóm số hay rơi ⚠️/N/A | Nguyên nhân chính |
+|---|---|---|---|
+| W3 05/12 | 21/33 (64%) | OMO từng phiên, DXY, futures dầu, FedWatch | Quy tắc cũ tính chuỗi không có nguồn Tier A; OMO chỉ 1 nguồn |
+| W2 07/12 | 12/25 (48%) | consensus, giờ họp NHTW, DXY | Consensus về bản chất chỉ có nguồn tổng hợp (1 nguồn) |
+| W3 12/12 | 39/54 (72%) | OMO (11 lần), FedWatch, DXY | OMO từng phiên tính vào số chính; CME bị chặn |
+| W2 14/12 | 9/17 (53%) | DXY (8 lần), consensus, giờ CB | DXY/ICE bị chặn; consensus 1 nguồn |
+| W3 19/12 | 18/25 → 26/46 (≈ 57–72%) | DXY, OMO, Brent, claims, vàng | FRED 403 cả tuần; OMO bản tin tuần 1 nguồn; dữ liệu trễ |
+| W2 21/12 | 11/14 (79%) | ECB, CPI VN T11, liên NH qua đêm | Thiếu nguồn thứ hai cho liên NH; nguồn ECB/CPI VN bị chặn |
+
+**Nguyên nhân gộp (tần suất trong 6 báo cáo):**
+1. **Chuỗi không có nguồn Tier A tự động** (DXY, FedWatch, futures dầu): xuất hiện ở 6/6 báo cáo. → **Đã xử lý** bằng quy tắc 22/12 (chuyển sang bối cảnh; thay bằng H.10, Atlanta Fed MPT, EIA giao ngay).
+2. **OMO / liên NH / tỷ giá TT chỉ 1 nguồn** (CafeF dẫn Thời báo Ngân hàng; thitruongtaichinhtiente.vn và sbv.gov.vn bị chặn): 6/6. → **Đã xử lý 27/12**: `fetch_vn.py` thêm nguồn thứ hai (Thời báo Ngân hàng: OMO tuần, liên NH, tỷ giá TT từng ngày).
+3. **FRED 403** (19–21/12): 2/6. → Đã có dự phòng `fetch_ust.py`, `fetch_alt.py`, `fetch_mpt.py`; FRED chạy lại từ 22/12.
+4. **Consensus và giờ họp ngân hàng trung ương (W2)**: 3/3 báo cáo W2. Consensus chỉ có nguồn tổng hợp, ít khi có 2 nguồn độc lập. → **Chưa xử lý, là điểm nghẽn còn lại của W2.**
+5. **Nguồn VN chính thức bị chặn** (gso.gov.vn, customs.gov.vn, sbv.gov.vn): CPI VN, ECB… phải lấy báo. → Ưu tiên nso.gov.vn, mof.gov.vn (đã chạy được).
+6. **Dữ liệu trễ** (H.10 trễ ~1 tuần, EIA trễ 2–4 ngày): ít khi làm rơi tỉ lệ vì đã ghi "phiên mới nhất có".
+
+**Đề xuất (không đổi quy tắc chấm):**
+- W2: lấy **giờ công bố** từ lịch chính thức (BLS/BEA/Census schedule, ECB/BoJ/BoE calendar) bằng curl ở S2.0 → Tier A; consensus vẫn ⚠️ nhưng **2 nguồn tổng hợp khác nhau** (ví dụ báo VN + Reuters/Investing tóm tắt) thì ✅. Dự kiến W2 lên ≥ 85%.
+- W3: kiểm tác dụng nguồn thứ hai OMO/tỷ giá TT ở W3 02/01; nếu OMO tuần ✅ ổn định, tỉ lệ W3 dự kiến 88–92%.
+- Lãi suất liên NH qua đêm: dùng đoạn liên NH trong bài tuần của Thời báo Ngân hàng (đã có trong `vn_structured.md`) làm nguồn thứ hai.
+- Không cần sửa thêm script lúc này: các thay đổi cần thiết đã có ở 33d9d73 và ba58d2c; phần lịch công bố chính thức cho W2 làm bằng curl ở S2.0, chưa cần script riêng.
+
 ### Kết quả thử host 22/12/2026 (cho W2/W4)
 - Chạy được: nso.gov.vn (200), mof.gov.vn (200), bea.gov (200), stat.go.jp (200), FRED (200, đã hết 403).
 - Bị chặn: gso.gov.vn (000), customs.gov.vn (000), hnx.vn (000), pmi.spglobal.com (403), sbv.gov.vn (403); vbma.org.vn chuyển hướng (302, chưa thử tiếp).
