@@ -124,10 +124,10 @@ Lưu ý môi trường: **WebFetch của subagent không hoạt động** (lỗi
 ### 4.2 Năm script (`scripts/`)
 | Script | Lấy gì | Tier | Dùng ở |
 |---|---|---|---|
-| `fetch_vn.py <run> <từ> <đến>` | Vietcombank API (USD), CafeF API (VN-Index, khối ngoại), bản tin tuần NHNN (OMO, tín phiếu, liên NH, tỷ giá trung tâm) | A/B | S2.0, T+1 |
+| `fetch_vn.py <run> <từ> <đến>` | Vietcombank API (USD), CafeF API (VN-Index, khối ngoại), bản tin tuần NHNN (OMO, tín phiếu, liên NH, tỷ giá trung tâm) qua CafeF; **nguồn thứ hai từ 27/12:** Thời báo Ngân hàng (chuyên mục Thị trường tiền tệ): bản tin OMO tuần và bảng tỷ giá trung tâm từng ngày. OMO tuần và tỷ giá TT có đủ 2 nguồn khớp → ✅ | A/B | S2.0, T+1 |
 | `fetch_mpt.py <out> [số ngày]` | Xác suất Fed tăng/giảm/giữ (thay CME FedWatch) từ Atlanta Fed Market Probability Tracker, tính từ quyền chọn SOFR. Là xác suất cho trung bình SOFR cả cửa sổ 3 tháng, không phải từng cuộc họp | A | S2.0 |
 | `calc.py tz/pct/bp/series` | Đổi giờ ET/CET/JST → GMT+7 (tự xử lý giờ mùa hè); % thay đổi; chênh lệch bp; % từng phiên. Dùng thay tính tay | – | S4–S5 |
-| `fetch_alt.py <out> [số phiên]` | Nguồn dự phòng khi FRED/BLS trả 403: Brent/WTI (EIA, trễ 2–4 ngày), claims (DOL), starts/permits (Census), IP/CU (Fed G.17), tỷ giá EUR/JPY/CNY và DXY tính lại theo công thức ICE (Fed H.10, trễ ~1 tuần, DXY ghi ⚠️). Có cột % thay đổi. Cần `pip install xlrd` | A | S2.0, T+1 |
+| `fetch_alt.py <out> [số phiên]` | Nguồn dự phòng khi FRED/BLS trả 403: Brent/WTI (EIA, trễ 2–4 ngày), claims (DOL), starts/permits (Census; nếu permits = starts, script thêm dòng ⚠️ → dùng FRED PERMIT), IP/CU (Fed G.17), tỷ giá EUR/JPY/CNY và DXY tính lại theo công thức ICE (Fed H.10, trễ ~1 tuần, DXY ghi ⚠️). Có cột % thay đổi. Cần `pip install xlrd` | A | S2.0, T+1 |
 | `fetch_ust.py <out> <từ> <đến>` | Lợi suất UST 3M/2Y/10Y/30Y từ Bộ Tài chính Mỹ, sớm hơn FRED 1 ngày | A | S2.0, T+1 |
 | `fetch_fred.sh` | FRED CSV: UST, USD, dầu, S&P 500, breakeven, claims, CPI, PPI, Retail Sales, IP, UMich… | A | S2.0, T+1 |
 | `backfill_history.py` | Bổ sung chuỗi lịch sử vào `history.csv` (FRED, VCB, CafeF) | A/B | Khi cần |
@@ -337,7 +337,7 @@ Kết quả thử nguồn 22/12 từ container cloud:
 1. **Xác suất Fed:** thay "FedWatch (CME)" bằng "Atlanta Fed MPT" trong nhóm số chính; ghi rõ là xác suất cho cửa sổ 3 tháng. Ảnh hưởng: +1 số chính ✅ mỗi báo cáo W2/W3.
 2. **Brent/WTI:** dùng giá giao ngay EIA làm số chính (✅, có ngày); giá futures chốt phiên chuyển sang nhóm "bối cảnh" (⚠️ được phép). Ảnh hưởng: +1–2 ✅, giảm mẫu số 1–2.
 3. **DXY:** chuyển DXY khỏi nhóm số chính sang "bối cảnh"; số chính về USD dùng EUR/USD, USD/JPY, USD/CNY của Fed H.10 (✅). Ảnh hưởng: giảm mẫu số 1, +2–3 ✅.
-4. **OMO từng phiên:** giữ trong số chính nhưng chỉ yêu cầu **tổng tuần** (bản tin tuần, đã có ở `fetch_vn.py`); số từng phiên chuyển sang "bối cảnh". Nếu bản tin tuần ra muộn (thứ Hai), W3 ghi N/A và không tính vào mẫu số; W2 kế tiếp bổ sung.
+4. **OMO từng phiên:** giữ trong số chính nhưng chỉ yêu cầu **tổng tuần** (bản tin tuần, `fetch_vn.py` lấy từ CafeF và Thời báo Ngân hàng → 2 nguồn); số từng phiên chuyển sang "bối cảnh". Nếu bản tin tuần ra muộn (thứ Hai), W3 ghi N/A và không tính vào mẫu số; W2 kế tiếp bổ sung.
 
 Ước tính tổng hợp nếu áp dụng cả 4: W3 từ ~72% lên ~82–88%, W2 từ ~79% lên ~85%. Đây là ước tính theo số lượng chỉ tiêu thay đổi, chưa đo trên báo cáo thật. Người dùng đã duyệt 22/12; quy tắc ghi ở `WORKFLOW.md` (G2) và `.claude/agents/fact-checker.md`. Đo lại ở W3 26/12.
 
@@ -471,6 +471,9 @@ macro-monitor/
 | Thứ Hai 07:21 | `/week-ahead` (W2) | Lịch tự động |
 | Thứ Bảy 14:08 | `/week-review` (W3) | Lịch tự động |
 | Ngày 6 hằng tháng 15:11 | `/monthly-vn` (W4). Tự dừng nếu Cục Thống kê chưa công bố | Lịch tự động |
+| Thứ Sáu 08/01/2027 21:05 | `/flash` NFP T12 (W1) + T+1 sáng 09/01 | Lịch một lần |
+| Thứ Tư 13/01/2027 21:05 | `/flash` CPI Mỹ T12 (W1) + T+1 sáng 14/01 | Lịch một lần |
+| Thứ Năm 31/12/2026 08:41 | Nhắc kiểm tra ngày họp báo quý IV Cục Thống kê (03/01/2027 là Chủ nhật) → dời W4 nếu cần | Lịch một lần |
 | Giờ công bố + 30–60 phút (CPI, NFP, PCE Mỹ ~20:30; FOMC ~02:00 → chạy sáng) | `/flash <sự kiện>` (W1) | Đặt lịch một lần cho từng sự kiện |
 | Sáng hôm sau W1, ~07:05 | Bước T+1 | Tự đặt ở S7 của W1 |
 | Đầu quý / sau FOMC có SEP | `/outlook` (W5) | Đặt lịch một lần |

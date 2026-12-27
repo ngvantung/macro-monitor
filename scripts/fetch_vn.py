@@ -135,7 +135,7 @@ TBNH_KEY = re.compile(r"ty-gia-trung-tam|thi-truong-mo|omo|bom-rong|hut-rong|tin
 TBNH_PARA = re.compile(r"niêm yết|thị trường mở|OMO|tín phiếu|bơm ròng|hút ròng|qua đêm|tỷ giá trung tâm|hoán đổi")
 
 
-def tbnh_articles(start, end, keep=10):
+def tbnh_articles(start, end, keep=14):
     """Nguồn thứ hai cho OMO/liên NH/tỷ giá TT: chuyên mục Thị trường tiền tệ của Thời báo Ngân hàng."""
     page = get("https://thoibaonganhang.vn/ngan-hang/thi-truong-tien-te")
     links = sorted({u for u in re.findall(r'href="(https://thoibaonganhang\.vn/[a-z0-9-]+-\d{5,}\.html)"', page) if TBNH_KEY.search(u)},
@@ -156,7 +156,13 @@ def tbnh_articles(start, end, keep=10):
             p = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", p))).strip()
             if 40 < len(p) < 800 and re.search(r"\d", p) and TBNH_PARA.search(p):
                 paras.append(p)
-        out.append({"date": d.isoformat(), "url": url,
+        desc = re.search(r'<meta name="description" content="([^"]+)', t)
+        if desc:
+            dtext = html.unescape(desc.group(1)).strip()
+            if dtext.rstrip(".") not in " ".join(paras):
+                paras.insert(0, dtext)
+        rate = re.search(r"tỷ giá trung tâm (?:ở mức|là|được NHNN công bố ở mức) (\d{2}\.\d{3})", " ".join(paras))
+        out.append({"date": d.isoformat(), "url": url, "central_rate": rate.group(1) if rate else "",
                      "title": html.unescape(title.group(1).strip()) if title else "", "paragraphs": paras[:8]})
         if len(out) >= keep:
             break
@@ -200,6 +206,12 @@ def main():
         for art in res[key]:
             L += [f"### {art['date']} – {art['title']}", art["url"], ""]
             L += [f"- {p}" for p in art["paragraphs"]] + [""]
+    tb = res.get("tbnh") if isinstance(res.get("tbnh"), list) else []
+    rows = [a for a in tb if a.get("central_rate") and a["title"].lower().startswith("sáng")]
+    if rows:
+        L += ["", "## Tỷ giá trung tâm từng ngày – nguồn thứ hai (Thời báo Ngân hàng, đối chiếu với CafeF)",
+              "| Ngày | Tỷ giá TT | URL |", "|---|---|---|"]
+        L += [f"| {a['date']} | {a['central_rate']} | {a['url']} |" for a in sorted(rows, key=lambda a: a["date"])]
     with open(os.path.join(out_dir, "vn_structured.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(L))
     print("\n".join(L[:40]))
