@@ -413,6 +413,42 @@ Lịch công bố: Cục Thống kê (nso.gov.vn) họp báo quý IV và cả n�
 
 **Bối cảnh:** dự báo của tổ chức (WB, ADB, IMF), consensus, lãi suất liên ngân hàng, lợi suất TPCP (hnx.vn bị chặn), PMI, nhận định.
 
+### Danh sách số chính dự kiến – W1 NFP T12 (08/01/2027) và W1 CPI Mỹ T12 (13/01/2027) (viết 31/12/2026)
+**Thử 31/12: bls.gov/news.release trả 403** (cùng download.bls.gov). Nguồn Tier A là **FRED** (cập nhật vài phút đến ~1 giờ sau 20:30): lịch W1 chạy 21:05, nếu FRED chưa có thì chạy lại `fetch_fred.sh` mỗi 15 phút tới 22:30; số chỉ có trong bản tin (điều chỉnh tháng trước, shelter/năng lượng) lấy từ 2 bài báo độc lập (⚠️ nếu 1). 
+
+**W1 NFP (bản tin Employment Situation, 20:30 GMT+7 08/01):**
+
+| # | Số chính | Nguồn Tier A | Cách lấy | Rủi ro N/A |
+|---|---|---|---|---|
+| 1–3 | NFP T12; điều chỉnh T11, T10 | BLS | FRED PAYEMS (hiệu 2 kỳ = NFP; so vintage để ra điều chỉnh) | Thấp |
+| 4 | Tỷ lệ thất nghiệp | BLS | FRED UNRATE | Thấp |
+| 5–6 | Lương giờ m/m, y/y | BLS | FRED CES0500000003 + `calc.py pct` | Thấp |
+| 7–8 | Giờ làm bình quân; tham gia LĐ | BLS | FRED AWHAETP, CIVPART | Thấp |
+| 9 | NFP tư nhân | BLS | FRED USPRIV | Thấp |
+| 10–11 | UST 2Y, 10Y trước công bố (07/01) | Treasury | `fetch_ust.py` | Thấp |
+| 12 | Xác suất Fed tăng 27/01 trước & sau | Atlanta Fed MPT | `fetch_mpt.py` (số sau: T+1) | Trung bình |
+| 13 | Biên lãi suất Fed | Fed | FRED DFEDTARU/L | Thấp |
+| 14–15 | VCB bán, tỷ giá TT 08/01 | VCB API; CafeF + Thời báo NH | `fetch_vn.py` | Thấp |
+| 16–17 | VN-Index, khối ngoại 08/01 | CafeF API | `fetch_vn.py` | Thấp |
+
+**Thị trường T+0 (chấm lại ở T+1):** UST 2Y/10Y đóng cửa 08/01, S&P 500, MPT sau công bố. **Bối cảnh:** consensus (✅ chỉ khi 2 nguồn tổng hợp độc lập), ADP, JOLTS, DXY, FedWatch.
+
+**W1 CPI (20:30 GMT+7 13/01):**
+
+| # | Số chính | Nguồn Tier A | Cách lấy | Rủi ro N/A |
+|---|---|---|---|---|
+| 1–4 | CPI headline, core: m/m, y/y | BLS | FRED CPIAUCSL, CPILFESL (+ CPIAUCNS, CPILFENS cho y/y; `calc.py pct`) | Thấp |
+| 5–7 | Shelter, năng lượng, thực phẩm m/m | BLS qua FRED | CUSR0000SAH1, CPIENGSL, CPIUFDSL | Thấp |
+| 8 | Dịch vụ trừ năng lượng (hoặc supercore nếu bản tin có) | BLS qua FRED | CUSR0000SASLE | Trung bình |
+| 9 | Breakeven 10Y | FRED | T10YIE | Thấp |
+| 10–11 | UST 2Y, 10Y trước công bố (12/01) | Treasury | `fetch_ust.py` | Thấp |
+| 12 | Xác suất Fed tăng 27/01 | Atlanta Fed MPT | `fetch_mpt.py` | Trung bình |
+| 13 | Brent giao ngay | EIA | `fetch_alt.py` | Trung bình (trễ 2–4 ngày) |
+| 14–17 | VCB, tỷ giá TT, VN-Index, khối ngoại 13/01 | VCB/CafeF/Thời báo NH | `fetch_vn.py` | Thấp |
+
+**Thị trường T+0:** như W1 NFP. **Bối cảnh:** consensus, Cleveland Fed nowcast, DXY, FedWatch, futures dầu.
+**Ngưỡng (watchlist):** NFP < 50K hoặc thất nghiệp ≥ 4,5% → dịu; core CPI ≥ 0,3% m/m hoặc 2Y > 4,90 → căng thẳng (cần xác nhận lại ở W2 04/01 và 11/01).
+
 ### Phân tích nguyên nhân 6/8 báo cáo GĐ3 chưa đạt 80% số chính (viết 27/12/2026)
 Cửa sổ GĐ3: 05/12–26/12, 8 báo cáo theo lịch. Đạt ≥ 80%: W1 PCE 23/12 (100%) và W3 26/12 (86%). Chưa đạt:
 
