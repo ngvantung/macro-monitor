@@ -17,12 +17,15 @@ URL = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rat
 SRC = "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve"
 
 
-def fetch_year(y):
+def fetch_year(y, required=True):
     for _ in range(3):
         r = subprocess.run(["curl", "-sS", "-m", "40", "--retry", "2", URL.format(y=y)],
                            capture_output=True, text=True)
         if r.returncode == 0 and r.stdout.startswith("Date"):
             return list(csv.DictReader(io.StringIO(r.stdout)))
+    if not required:  # năm mới chưa có phiên nào (đầu tháng 1) → bỏ qua
+        print(f"Lưu ý: năm {y} chưa có dữ liệu UST, bỏ qua.", file=sys.stderr)
+        return []
     raise SystemExit(f"LỖI: không tải được lợi suất UST năm {y}: {r.stderr.strip()[:200]}")
 
 
@@ -31,7 +34,7 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
     rows = []
     for y in range(a.year - (1 if a.month == 1 else 0), b.year + 1):
-        for r in fetch_year(y):
+        for r in fetch_year(y, required=not (y == b.year and b.month == 1 and b.day <= 7 and y > a.year)):
             d = dt.datetime.strptime(r["Date"], "%m/%d/%Y").date()
             r["Date"] = d.isoformat()
             rows.append(r)

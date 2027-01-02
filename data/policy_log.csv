@@ -23,3 +23,6 @@ date,authority,instrument,old_value,new_value,change,note,source_url,run_id
 2026-12-16,SBV,FX swap USD/VND,,1 tỷ USD 63 ngày,bơm ~24.465 tỷ,Tier B ⚠️,https://thoibaotaichinhvietnam.vn/,2026-12-19_W3
 2026-12-25,SBV,OMO tổng tuần 21–25/12,,bơm ròng,+36.555,48 tỷ; dư nợ 188.408,34 tỷ,Tier B ⚠️,https://thoibaotaichinhvietnam.vn/,2026-12-26_W3
 2026-12-24,MOF/MOIT,Điều hành xăng dầu 15:00,,E5 17.903 ⚠️,tăng,Tier A (kỳ) / ⚠️ (giá),https://www.petrolimex.com.vn/,2026-12-26_W3
+2026-12-31,SBV,OMO tổng tuần 28–31/12,,bơm ròng,+82.423 tỷ; dư nợ 270.831,6 tỷ,Tier B ⚠️ 1 nguồn,https://thoibaotaichinhvietnam.vn/,2027-01-02_W3
+2026-12-31,MOF/MOIT,Điều hành xăng dầu 15:00,,E5 18.140 (+240); DO 21.510 (−840),hỗn hợp,Tier B ⚠️,https://www.petrolimex.com.vn/,2027-01-02_W3
+2026-12-30,Fed,Biên bản FOMC 8–9/12,,gần như tất cả ủng hộ tăng tiếp,diều hâu,Tier A,https://www.federalreserve.gov/,2027-01-02_W3

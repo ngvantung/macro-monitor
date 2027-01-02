@@ -386,3 +386,10 @@ backfill,VN,VN-Index close,2026-11-20,points,1688.79,,1734.93,,,CafeF API PriceH
 2026-12-26,US,Fed hike prob (MPT) Mar-27 window,2026-12-23,%,94.31,,94.42,,,https://www.atlantafed.org/,A,✅,2026-12-26_W3
 2026-12-26,GL,Brent spot EIA,2026-12-22,USD/bbl,93.05,,90.39,,,https://www.eia.gov/,A,✅,2026-12-26_W3
 2026-12-26,VN,USD/VND VCB sell,2026-12-25,VND,26100,,26250,,,https://www.vietcombank.com.vn/,A,✅,2026-12-26_W3
+2027-01-02,US,UST 2Y,2026-12-31,%,4.98,,4.85,,,https://home.treasury.gov/,A,✅,2027-01-02_W3
+2027-01-02,US,UST 10Y,2026-12-31,%,5.21,,5.04,,,https://home.treasury.gov/,A,✅,2027-01-02_W3
+2027-01-02,US,Initial claims,2026-12-26,K,188,,182,,,https://www.dol.gov/,A,✅,2027-01-02_W3
+2027-01-02,US,Fed hike prob (MPT) Mar-27 window,2026-12-30,%,94.06,,94.50,,,https://www.atlantafed.org/,A,✅,2027-01-02_W3
+2027-01-02,GL,Brent spot EIA,2026-12-29,USD/bbl,88.09,,90.11,,,https://www.eia.gov/,A,✅,2027-01-02_W3
+2027-01-02,VN,USD/VND VCB sell,2026-12-31,VND,26200,,26100,,,https://www.vietcombank.com.vn/,A,✅,2027-01-02_W3
+2027-01-02,VN,Tỷ giá trung tâm,2026-12-31,VND,25706,,25701,,,https://thoibaonganhang.vn/,B,✅,2027-01-02_W3
